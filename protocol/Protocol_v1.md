@@ -140,4 +140,15 @@ Public NLST via IDC (idc-index, s5cmd). Alternate DICOM streamed to /media/smart
 DLCS stays local. No funding. Ethics: public de-identified data; standard sentence.
 
 ## Amendment log
-(none)
+### Amendment 1 — 2026-11-29, after cropping the pilot and BEFORE any alternate member was scored (no score or label seen)
+Findings of the pilot crop (129 nodules, 55 original series; data/pilot_checks.csv):
+- P1 as written failed narrowly (112/119 = 94.1% exact). The 7 others equal the paper-1 block after a single 1-voxel shift: the
+  NIfTI copy stores the geometry in float32, so a world point lying half-way between voxels can round the other way. Change: the
+  original member is the paper-1 block itself (~/nlst/blocks); the NIfTI re-cut is kept only as a check (P1 = equal or 1-voxel shift).
+  The alternate member is cut from DICOM (float64 geometry), as the paper-1 block was.
+- 10 nodules (5 series): the alternate series does not contain the nodule location. Excluded (pair not available).
+- P2 as written failed (109/119 = 91.6%). The 10 failures come from 3 series with non-uniform slice positions (SimpleITK spacing
+  0.48, 2.01 and 2.93 mm against a nominal 1.8–2.5 mm); one paper-1 original volume (103359, series ...0898699881) is visibly
+  scrambled. Change (image-only, label- and score-blind QC): a pair is analysed only if NCC0 >= 0.80 and the best integer shift is 0.
+  For the full cohort the crop step also flags non-uniform slice spacing; the QC rule is unchanged.
+- Consequence: the pilot is analysed on 109 pairs. The go/no-go signal rule is unchanged. P1 (with shift tolerance) and P3 gate the pipeline.

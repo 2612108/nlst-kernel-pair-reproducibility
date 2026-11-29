@@ -24,8 +24,22 @@ for m in ("orig", "alt"): W[f"brock_{m}"] = np.where(hasb, brock(Wb[f"seg_dl_{m}
 res = dict(n_pairs=int(len(W)), n_malignant=int((W.label == 1).sum()), n_benign=int((W.label == 0).sum()), n_patients=int(W.PatientID.nunique()),
            kernel_combos={k: int(v) for k, v in (W.k0 + "->" + W.k1).value_counts().items()},
            vendor={k: int(v) for k, v in W.man.value_counts().items()}, thresholds=thr)
-ok = Ck[Ck.ok]
-res["checks"] = dict(P1_recut_equal_frac=float(ok.p1_equal.mean()), P1_n=int(len(ok)), crop_fail=int((~Ck.ok).sum()),
+ok = Ck[Ck.ok.astype(str) == "True"].copy()
+# P1 per amendment 1: re-cut original equals the paper-1 block, or equals it after a single 1-voxel shift (float32 NIfTI geometry)
+import numpy as _np
+from common import BLK
+def _p1(a):
+    z = _np.load(f"{BLK}/{a}.npz")["orig"]; e = _np.load(f"{HOME}/nlst/blocks/image/{a}.npy")
+    if _np.array_equal(z, e): return "equal"
+    for s in [(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]:
+        A = e[2 + s[0]:62 + s[0], 2 + s[1]:126 + s[1], 2 + s[2]:126 + s[2]]
+        if _np.array_equal(A, z[2:62, 2:126, 2:126]): return "shift1"
+    return "different"
+ok["p1"] = ok.aid.map(_p1)
+qc = (ok.ncc0 >= 0.80) & (ok.best_shift == "0/0/0")
+res["checks"] = dict(P1_recut_equal_frac=float((ok.p1 == "equal").mean()), P1_equal_or_1voxel_shift_frac=float((ok.p1 != "different").mean()),
+                     P1_n=int(len(ok)), crop_fail_alt_does_not_contain_nodule=int((Ck.ok.astype(str) != "True").sum()),
+                     QC_excluded_misaligned=int((~qc).sum()), QC_excluded_series=int(ok.series[~qc].nunique()),
                      P2_ncc0_median=float(ok.ncc0.median()), P2_ncc0_min=float(ok.ncc0.min()),
                      P2_frac_ncc_ge_0p80_and_shift0=float(((ok.ncc0 >= 0.80) & (ok.best_shift == "0/0/0")).mean()),
                      alt_frame_of_reference_present=float((ok.alt_for.astype(str).str.len() > 5).mean()), **sc)
@@ -51,7 +65,8 @@ res["cnn_flip_by_annotated_family"] = {"sharp_annotated": [int(fc[sharp0].sum())
 res["cnn_flip_by_vendor"] = {v: [int(fc[(W.man == v).values].sum()), int((W.man == v).sum())] for v in W.man.unique()}
 res["models"] = models
 c = res["checks"]
-pipe = c["P1_recut_equal_frac"] >= 0.95 and c["P2_frac_ncc_ge_0p80_and_shift0"] >= 0.95 and c.get("P3_cnn_frac_lt_1e-3", 0) >= 0.95 and c.get("P3_fmcib_frac_lt_1e-3", 0) >= 0.95
+# P2 as specified is reported; after amendment 1 misaligned pairs are excluded, so the pipeline gate uses P1 (with shift) and P3
+pipe = c["P1_equal_or_1voxel_shift_frac"] >= 0.95 and c.get("P3_cnn_frac_lt_1e-3", 0) >= 0.95 and c.get("P3_fmcib_frac_lt_1e-3", 0) >= 0.95
 sig = max(models["cnn"]["flip_frac"], models["fmcib"]["flip_frac"]) >= 0.03 or max(models["cnn"]["median_abs_dlogit"], models["fmcib"]["median_abs_dlogit"]) > 0.30
 cond = models["lungrads_binary_6mm"]["flip_frac"] >= 0.03
 res["pipeline_checks_pass"] = bool(pipe)

@@ -48,6 +48,9 @@ def seg_measure(X07):
 
 P = pd.read_csv(a.pairs, dtype={"PatientID": str})
 P = P[P.aid.map(lambda x: os.path.exists(f"{BLK}/{x}.npz"))].reset_index(drop=True)
+# Amendment 1 QC (image-only, label- and score-blind): alternate must contain the nodule and be aligned (NCC0 >= 0.80, best shift 0)
+Q = pd.read_csv(a.pairs.replace("_pairs.csv", "_checks.csv")); Q = Q[Q.ok.astype(str) == "True"]
+keep = set(Q.aid[(Q.ncc0 >= 0.80) & (Q.best_shift == "0/0/0")]); P = P[P.aid.isin(keep)].reset_index(drop=True)
 if a.limit: P = P.iloc[:a.limit]
 log(f"score start: {len(P)} pairs on {DEV}")
 C, Fm, R, S07, rows = [], [], [], [], []
@@ -56,8 +59,10 @@ for r in P.itertuples():
     # original member: spacing from the paper-1 block metadata (read from DICOM); the NIfTI copy stores it in float32
     sp_o = np.load(f"{HOME}/nlst/blocks/metadata/{r.aid}.npy", allow_pickle=True).item()["spacing"]
     assert np.allclose(sp_o, z["sp_orig"], atol=1e-5)
+    # Amendment 1: original member = the paper-1 block itself (the NIfTI re-cut can differ by a 1-voxel rounding shift)
+    bo = np.load(f"{HOME}/nlst/blocks/image/{r.aid}.npy")
     for mem in ("orig", "alt"):
-        cnn, fm, raw = one(z[mem], sp_o if mem == "orig" else z["sp_alt"]); C.append(cnn); Fm.append(fm); R.append(raw); S07.append(z[f"seg_{mem}"])
+        cnn, fm, raw = one(bo if mem == "orig" else z["alt"], sp_o if mem == "orig" else z["sp_alt"]); C.append(cnn); Fm.append(fm); R.append(raw); S07.append(z[f"seg_{mem}"])
         rows.append(dict(aid=r.aid, member=mem, kernel=r.k0 if mem == "orig" else r.k1))
 C, Fm, R = np.stack(C), np.stack(Fm), np.stack(R); O = pd.DataFrame(rows)
 # P1b: original-member inputs vs the paper-1 arrays
