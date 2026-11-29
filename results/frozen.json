@@ -1,0 +1,42 @@
+{
+ "rule": "5th percentile of malignant scores, independent NLST nodules, original series (fixed 95% sensitivity); paper 4 rule",
+ "n_malignant": 745,
+ "n_benign": 1872,
+ "thresholds": {
+  "cnn": 0.06905289739370347,
+  "fmcib": 0.07742076516151428,
+  "ctfm": 0.19315115213394166
+ },
+ "lung_rads_size_cut_mm": {
+  "cat3": 6.0,
+  "cat4A": 8.0,
+  "cat4B": 15.0,
+  "rule": "mean diameter, solid baseline, v2022; binary positive = >=6 mm"
+ },
+ "md5": {
+  "~/paper_pathology/exp/ckpt_luna25/cv_s1_fold0.pt": "9afcd2671cf90c73b554d88de75fcb34",
+  "~/paper_pathology/exp/ckpt_luna25/cv_s1_fold1.pt": "8021019a8ba1be750a76831628cc4fbd",
+  "~/paper_pathology/exp/ckpt_luna25/cv_s1_fold2.pt": "2a56493a34c4544029d43025eaef65ff",
+  "~/paper_pathology/exp/ckpt_luna25/cv_s1_fold3.pt": "a99f6bbb59f2f531e0c1ca41291b93f6",
+  "~/paper_pathology/exp/ckpt_luna25/cv_s1_fold4.pt": "4273063cb6be30f0624e7eed10ee85aa",
+  "~/paper_pathology/exp/ckpt_luna25/cv_s2_fold0.pt": "f46a26f7112fabea877d5e0249322112",
+  "~/paper_pathology/exp/ckpt_luna25/cv_s2_fold1.pt": "7665b5591c9e170e24c7ff4e48a4b1af",
+  "~/paper_pathology/exp/ckpt_luna25/cv_s2_fold2.pt": "a66fde783ef0957f3587323cc100fcb2",
+  "~/paper_pathology/exp/ckpt_luna25/cv_s2_fold3.pt": "fcc1cec67842aff19297f3ff5fbff40e",
+  "~/paper_pathology/exp/ckpt_luna25/cv_s2_fold4.pt": "36abd4f49beb2d3e7ccfd8b388dc41ae",
+  "~/paper_pathology/exp/ckpt_luna25/cvck_fold0.pt": "a870fb6c94c6e6bcd8d2bd0e4f3b9dd3",
+  "~/paper_pathology/exp/ckpt_luna25/cvck_fold1.pt": "1913b37011206d100a46be0273e67471",
+  "~/paper_pathology/exp/ckpt_luna25/cvck_fold2.pt": "125b39c5af20231fd85358c2a60e0318",
+  "~/paper_pathology/exp/ckpt_luna25/cvck_fold3.pt": "3d242dc6fb9f5d9a4c54146be2d03988",
+  "~/paper_pathology/exp/ckpt_luna25/cvck_fold4.pt": "1041fb80abd1877a6c1bca88d0f6f035",
+  "~/paper_fm/weights/fmcib.torch": "b645e4d99c12adbabd198c12f22efaa4",
+  "~/paper_fm/feats/fmcib_luna25.npy": "b3a3e49113f7c71a4e3fb1e2d13d8341",
+  "~/paper_fm/feats/ctfm_luna25_l4.npy": "4948d55643c6ba91d031f751daa3b222",
+  "~/paper_fm/check_results.json": "41d6fe96acaf3140478226cc97b3ab43",
+  "~/paper_fm/ctfm_results.json": "977d0fc3b2e9a9c45e560be3ab2e1da7",
+  "~/paper_pathology/exp/luna25_meta.npz": "376e6d415965a49d1a9b6c7d439e6d8e",
+  "~/paper_seg/weights/w16_s0.pt": "3c32bb4287f83f4b16e76acfc10d6098",
+  "~/paper4/data/thresholds.json": "5a962ebfce4cb4a9b924de9232db67ab",
+  "~/paper_fm/feats/nlst_scores.npz": "8ff03c7532c22fafae521ecbf61d8be7"
+ }
+}

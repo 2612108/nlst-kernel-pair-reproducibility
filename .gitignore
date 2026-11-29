@@ -1,0 +1,24 @@
+# never commit images, per-patient tables, ID lists, weights, DLCS
+data/
+*.npy
+*.npz
+*.nii
+*.nii.gz
+*.dcm
+*.pt
+*.pth
+*.torch
+*.onnx
+*.png
+*.jpg
+*.tif
+*.csv
+*.pkl
+*.parquet
+*ids*.txt
+*series*.txt
+*DLCS*
+*dlcs*
+pylib/
+__pycache__/
+logs/*.log

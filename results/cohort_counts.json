@@ -1,0 +1,72 @@
+{
+ "independent_nodules_eligible": 2613,
+ "primary_kernel_pairs": {
+  "nodules": 1452,
+  "malignant": 431,
+  "benign": 1021,
+  "patients": 360,
+  "original_series": 522,
+  "alternate_series": 521,
+  "alternate_GB": 44.9,
+  "combos": {
+   "B50f->B30f": 462,
+   "BONE->STANDARD": 452,
+   "B30f->B50f": 129,
+   "D->C": 105,
+   "STANDARD->BONE": 94,
+   "LUNG->STANDARD": 89,
+   "FC51->FC10": 33,
+   "C->D": 23,
+   "STANDARD->LUNG": 18,
+   "D->B": 17,
+   "B80f->B30f": 10,
+   "B30f->B80f": 6,
+   "FC10->FC51": 5,
+   "FC01->FC30": 2,
+   "FC30->FC01": 2,
+   "B->D": 2,
+   "B30f->B60f": 1,
+   "FC30->FC02": 1,
+   "FC10->FC30": 1
+  },
+  "vendor": {
+   "GE": 653,
+   "SE": 608,
+   "PH": 147,
+   "TO": 44
+  },
+  "same_fov": 1421,
+  "opposite_family": 1452
+ },
+ "thickness_pairs": {
+  "nodules": 314,
+  "malignant": 77,
+  "benign": 237,
+  "patients": 76,
+  "original_series": 109,
+  "alternate_series": 109,
+  "alternate_GB": 4.6,
+  "combos": {
+   "B50f->B50f": 219,
+   "BONE->BONE": 44,
+   "B30f->B30f": 32,
+   "STANDARD->STANDARD": 18,
+   "B60f->B60f": 1
+  },
+  "vendor": {
+   "SE": 252,
+   "GE": 62
+  },
+  "same_fov": 299,
+  "opposite_family": 0
+ },
+ "thickness_combos_mm": {
+  "2->5": 238,
+  "1.2->2.5": 60,
+  "1.2->5": 10,
+  "5->2": 3,
+  "2->1.2": 1,
+  "2->6": 1,
+  "2->2.5": 1
+ }
+}
