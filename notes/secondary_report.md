@@ -58,7 +58,19 @@ Miss rate = malignant nodules ruled out; specificity = benign nodules ruled out.
 - Vendor GE: CNN 2/51 = 3.9% (95% CI 0.0%–9.4%); size 2/51 = 3.9% (95% CI 0.0%–9.4%).
 
 ## C. LUNA25 kernel pairs, out-of-fold CNN (protocol 3.2)
-- pending (unit p7_luna25: stream/crop ~2,467 alternate series, ~207 GB, then CPU out-of-fold scoring)
+- Flow: eligible 3901, cropped 3901, not cropped 0, alternate lacks nodule 161, alignment QC 107; analysed 3633 (269 malignant, 1268 patients).
+- Vendors {'SE': 1779, 'GE': 1428, 'PH': 342, 'TO': 84}; kernel combinations {'B30f->B50f': 1115, 'STANDARD->BONE': 1114, 'B50f->B30f': 611, 'STANDARD->LUNG': 233, 'C->D': 232, 'BONE->STANDARD': 76, 'D->C': 74, 'FC51->FC10': 57, 'B30f->B80f': 26, 'B->D': 22, 'FC02->FC30': 14, 'B30f->B60f': 11, 'D->B': 9, 'FC10->FC30': 6, 'B20f->B50f': 5, 'LUNG->STANDARD': 5, 'FC01->FC30': 4, 'B30f->B': 3, 'A->D': 2, 'B60s->B30s': 2, 'B30f->B70f': 2, 'B70f->B30f': 2, 'A->C': 2, 'FC50->FC51': 1, 'C->A': 1, 'B30s->B60s': 1, 'FC51->FC01': 1, 'B60f->B30f': 1, 'FC10->FC51': 1}.
+- Pipeline checks: {'P1_cnn_input_equal_frac': 1.0, 'n_pairs': 3633, 'device': 'cpu', 'P3_cvck_maxabs': 3.427267074584961e-07, 'P3_cvck_frac_lt_1e-3': 1.0, 'P3_cv_s1_maxabs': 2.980232238769531e-07, 'P3_cv_s1_frac_lt_1e-3': 1.0, 'P3_cv_s2_maxabs': 3.2782554626464844e-07, 'P3_cv_s2_frac_lt_1e-3': 1.0}
+- CNN (OOF) flip 229/3633 = 6.3% (95% CI 5.4%–7.2%); size ≥6 mm flip 119/3633 = 3.3% (95% CI 2.7%–3.9%); D +3.03 pp (95% CI +1.99 pp to +4.07 pp); McNemar 215 vs 105, P = 7.6e-10; NI (+2 pp) not met; AI less reproducible (lower bound > 0).
+- Lung-RADS 4-category flip 235/3633 = 6.5% (95% CI 5.7%–7.3%); CNN vs 4-category: D -0.17 pp (95% CI -1.36 pp to +1.01 pp); McNemar 212 vs 218, P = 0.809; NI (+2 pp) met; no significant difference.
+- CNN flip by label: malignant 0/269 = 0.0% (95% CI 0.0%–0.0%); benign 229/3364 = 6.8% (95% CI 5.8%–7.7%); original logit > 1 from threshold 7/2317 = 0.3% (95% CI 0.1%–0.6%).
+- Agreement CNN logit (sharp − soft): median |diff| 0.225, mean +0.141, LoA -0.722 to +1.004, ICC(2,1) 0.973 (n=3633); diameter (mm): median |diff| 0.200, mean -0.081, LoA -1.229 to +1.067, ICC(2,1) 0.992 (n=3633).
+- AUC soft 0.887, sharp 0.876, ΔAUC -0.0111 (-0.0185 to -0.0044).
+- Per seed flip: cvck 286/3633 = 7.9% (95% CI 6.9%–8.9%); cv_s1 230/3633 = 6.3% (95% CI 5.5%–7.2%); cv_s2 229/3633 = 6.3% (95% CI 5.4%–7.2%)
+- Vendor GE: CNN 79/1428 = 5.5% (95% CI 4.4%–6.8%); size 25/1428 = 1.8% (95% CI 1.1%–2.4%).
+- Vendor PH: CNN 36/342 = 10.5% (95% CI 6.6%–15.0%); size 10/342 = 2.9% (95% CI 1.4%–4.5%).
+- Vendor SE: CNN 107/1779 = 6.0% (95% CI 4.8%–7.3%); size 82/1779 = 4.6% (95% CI 3.5%–5.7%).
+- Vendor TO: CNN 7/84 = 8.3% (95% CI 2.4%–15.3%); size 2/84 = 2.4% (95% CI 0.0%–6.2%).
 
 ## D. Fix arm (Amendment 2)
 - pending (GPU unit p7_fix queued behind p6_* and p7_* units)
