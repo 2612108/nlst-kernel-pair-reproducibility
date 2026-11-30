@@ -32,9 +32,19 @@ def ncc_shift(a, b, r=3):
 
 
 def hdr(folder):
-    f = sorted(glob.glob(f"{folder}/*.dcm"))[0]; d = pydicom.dcmread(f, stop_before_pixels=True)
+    fs = sorted(glob.glob(f"{folder}/*.dcm")); d = pydicom.dcmread(fs[0], stop_before_pixels=True)
+    z = []
+    for f in fs:  # slice positions, to flag non-uniform spacing (amendment 1; flag only, QC rule unchanged)
+        try: z.append(float(pydicom.dcmread(f, stop_before_pixels=True, specific_tags=["ImagePositionPatient"]).ImagePositionPatient[2]))
+        except Exception: pass
+    dz = np.diff(np.sort(np.unique(np.round(z, 3)))) if len(z) > 2 else np.array([np.nan])
     return dict(alt_for=str(d.get("FrameOfReferenceUID", "")), alt_kernel=str(d.get("ConvolutionKernel", "")),
-                alt_thk_hdr=float(d.get("SliceThickness", np.nan) or np.nan))
+                alt_thk_hdr=float(d.get("SliceThickness", np.nan) or np.nan),
+                alt_dz_nonuniform=bool(np.nanmax(dz) - np.nanmin(dz) > 0.05 * np.nanmedian(dz)) if len(dz) else True)
+
+
+def free_gb(path):
+    st = os.statvfs(path); return st.f_bavail * st.f_frsize / 1e9
 
 
 if __name__ == "__main__":
@@ -46,6 +56,10 @@ if __name__ == "__main__":
     for i, s in enumerate(todo):
         g = P[P.series == s]; alt = g.alt.iloc[0]; assert (g.alt == alt).all()
         dest = os.path.join(RAW, alt)
+        need = float(g.alt_mb.iloc[0]) / 1e3 + 0.1 * len(g)
+        fh, fu = free_gb("/media/smart/LUNG_HDD1"), free_gb("/media/smart/USB_SSD")
+        if fh - need < 10 or fu < 10:
+            log(f"STOP disk: LUNG_HDD1 {fh:.1f} GB, USB_SSD {fu:.1f} GB free, need {need:.1f} GB"); sys.exit(2)
         try:
             download(c, [alt], RAW)
             ai, _ = read_series(dest); h = hdr(dest)

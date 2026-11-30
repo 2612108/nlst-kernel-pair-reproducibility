@@ -14,7 +14,7 @@ sys.path.insert(0, f"{HOME}/paper_fm")
 from common import BLK, META, log
 from luna_prep import one
 
-ap = argparse.ArgumentParser(); ap.add_argument("pairs"); ap.add_argument("out"); ap.add_argument("--limit", type=int, default=0); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("pairs"); ap.add_argument("out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--checks", default=""); a = ap.parse_args()
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 import nlst_eval as NE  # paper-1 code (unchanged)
 NE.R.dev = DEV
@@ -49,7 +49,7 @@ def seg_measure(X07):
 P = pd.read_csv(a.pairs, dtype={"PatientID": str})
 P = P[P.aid.map(lambda x: os.path.exists(f"{BLK}/{x}.npz"))].reset_index(drop=True)
 # Amendment 1 QC (image-only, label- and score-blind): alternate must contain the nodule and be aligned (NCC0 >= 0.80, best shift 0)
-Q = pd.read_csv(a.pairs.replace("_pairs.csv", "_checks.csv")); Q = Q[Q.ok.astype(str) == "True"]
+Q = pd.read_csv(a.checks or a.pairs.replace("_pairs.csv", "_checks.csv")); Q = Q[Q.ok.astype(str) == "True"]
 keep = set(Q.aid[(Q.ncc0 >= 0.80) & (Q.best_shift == "0/0/0")]); P = P[P.aid.isin(keep)].reset_index(drop=True)
 if a.limit: P = P.iloc[:a.limit]
 log(f"score start: {len(P)} pairs on {DEV}")

@@ -1,0 +1,142 @@
+{
+ "n_pairs": 109,
+ "n_malignant": 41,
+ "n_benign": 68,
+ "n_patients": 44,
+ "kernel_combos": {
+  "B50f->B30f": 55,
+  "B30f->B50f": 11,
+  "LUNG->STANDARD": 10,
+  "FC51->FC10": 9,
+  "BONE->STANDARD": 7,
+  "STANDARD->LUNG": 5,
+  "STANDARD->BONE": 5,
+  "D->C": 2,
+  "FC30->FC01": 1,
+  "FC10->FC51": 1,
+  "C->D": 1,
+  "B->D": 1,
+  "B30f->B80f": 1
+ },
+ "vendor": {
+  "SE": 67,
+  "GE": 27,
+  "TO": 11,
+  "PH": 4
+ },
+ "thresholds": {
+  "cnn": 0.06905289739370347,
+  "fmcib": 0.07742076516151428,
+  "ctfm": 0.19315115213394166
+ },
+ "checks": {
+  "P1_recut_equal_frac": 0.9411764705882353,
+  "P1_equal_or_1voxel_shift_frac": 1.0,
+  "P1_n": 119,
+  "crop_fail_alt_does_not_contain_nodule": 10,
+  "QC_excluded_misaligned": 10,
+  "QC_excluded_series": 3,
+  "P2_ncc0_median": 0.9930296540260316,
+  "P2_ncc0_min": 0.0310116205364465,
+  "P2_frac_ncc_ge_0p80_and_shift0": 0.9159663865546218,
+  "alt_frame_of_reference_present": 1.0,
+  "P1b_cnn_equal_frac": 1.0,
+  "P1b_fmcib_equal_frac": 1.0,
+  "P1b_raw64_equal_frac": 1.0,
+  "P3_cnn_maxabs": 6.365776062011719e-05,
+  "P3_cnn_frac_lt_1e-3": 1.0,
+  "P3_fmcib_maxabs": 0.0006589293479919434,
+  "P3_fmcib_frac_lt_1e-3": 1.0,
+  "P3_ctfm_maxabs": 0.00017303228378295898,
+  "P3_ctfm_frac_lt_1e-3": 1.0,
+  "P3_size_auto_maxabs": 0.0,
+  "P3_size_auto_frac_lt_1e-3": 1.0,
+  "n_pairs": 109,
+  "device": "cuda"
+ },
+ "cnn_flip_by_annotated_family": {
+  "sharp_annotated": [
+   6,
+   84
+  ],
+  "soft_annotated": [
+   0,
+   25
+  ]
+ },
+ "cnn_flip_by_vendor": {
+  "SE": [
+   5,
+   67
+  ],
+  "GE": [
+   1,
+   27
+  ],
+  "TO": [
+   0,
+   11
+  ],
+  "PH": [
+   0,
+   4
+  ]
+ },
+ "models": {
+  "cnn": {
+   "flip_n": 6,
+   "flip_frac": 0.05504587155963303,
+   "flip_frac_malignant": 0.024390243902439025,
+   "flip_frac_benign": 0.07352941176470588,
+   "median_abs_dlogit": 0.18850176264653085,
+   "mean_dlogit_alt_minus_orig": -0.06497662495907482,
+   "sens_orig": 0.9512195121951219,
+   "sens_alt": 0.926829268292683
+  },
+  "fmcib": {
+   "flip_n": 8,
+   "flip_frac": 0.07339449541284404,
+   "flip_frac_malignant": 0.024390243902439025,
+   "flip_frac_benign": 0.10294117647058823,
+   "median_abs_dlogit": 0.14266023939068417,
+   "mean_dlogit_alt_minus_orig": -0.03187116509027321,
+   "sens_orig": 1.0,
+   "sens_alt": 0.975609756097561
+  },
+  "ctfm": {
+   "flip_n": 3,
+   "flip_frac": 0.027522935779816515,
+   "flip_frac_malignant": 0.024390243902439025,
+   "flip_frac_benign": 0.029411764705882353,
+   "median_abs_dlogit": 0.1186321392950811,
+   "mean_dlogit_alt_minus_orig": -0.07263372018896952,
+   "sens_orig": 0.975609756097561,
+   "sens_alt": 0.9512195121951219
+  },
+  "lungrads_binary_6mm": {
+   "flip_n": 3,
+   "flip_frac": 0.027522935779816515,
+   "flip_frac_malignant": 0.024390243902439025,
+   "flip_frac_benign": 0.029411764705882353
+  },
+  "lungrads_4cat": {
+   "flip_n": 8,
+   "flip_frac": 0.07339449541284404
+  },
+  "seg_mean_diameter": {
+   "median_abs_diff_mm": 0.20000000000000018,
+   "mean_diff_alt_minus_orig_mm": 0.17798165137614685,
+   "loa_mm": [
+    -1.6669106428519131,
+    2.0228739456042066
+   ]
+  },
+  "brock_type": {
+   "n": 28,
+   "median_abs_dlogit": 0.01145505339035563,
+   "note": "threshold set later on full-cohort originals; no flips in pilot"
+  }
+ },
+ "pipeline_checks_pass": true,
+ "decision": "GO"
+}

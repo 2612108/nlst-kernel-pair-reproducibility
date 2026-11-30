@@ -22,3 +22,4 @@ data/
 pylib/
 __pycache__/
 logs/*.log
+logs/
