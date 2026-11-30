@@ -68,5 +68,46 @@
   "2->1.2": 1,
   "2->6": 1,
   "2->2.5": 1
+ },
+ "primary_full_run_flow": {
+  "eligible_pairs": 1452,
+  "cropped": 1452,
+  "not_cropped": 0,
+  "excluded_alt_does_not_contain_nodule": 36,
+  "excluded_misaligned_qc": 98,
+  "excluded_misaligned_series": 27,
+  "alt_nonuniform_spacing_flagged_analysed": 0,
+  "analysed": 1318,
+  "analysed_malignant": 404,
+  "analysed_benign": 914,
+  "analysed_patients": 330,
+  "analysed_patients_with_malignant": 185,
+  "kernel_combos": {
+   "B50f->B30f": 431,
+   "BONE->STANDARD": 402,
+   "B30f->B50f": 124,
+   "LUNG->STANDARD": 89,
+   "STANDARD->BONE": 85,
+   "D->C": 71,
+   "FC51->FC10": 33,
+   "C->D": 22,
+   "STANDARD->LUNG": 18,
+   "D->B": 14,
+   "B80f->B30f": 10,
+   "B30f->B80f": 6,
+   "FC10->FC51": 5,
+   "B->D": 2,
+   "FC30->FC01": 2,
+   "B30f->B60f": 1,
+   "FC30->FC02": 1,
+   "FC10->FC30": 1,
+   "FC01->FC30": 1
+  },
+  "vendor": {
+   "GE": 594,
+   "SE": 572,
+   "PH": 109,
+   "TO": 43
+  }
  }
 }
