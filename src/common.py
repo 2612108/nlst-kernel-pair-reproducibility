@@ -4,7 +4,7 @@ HOME = os.path.expanduser("~")
 P7 = f"{HOME}/paper7"
 DATA = f"{P7}/data"                      # per-nodule tables (git-ignored)
 HDD = "/media/smart/LUNG_HDD1/paper7"    # large files only here (/ is nearly full)
-RAW = f"{HDD}/raw"; BLK = f"{HDD}/blocks"
+RAW = f"{HDD}/raw"; BLK = os.environ.get("P7_BLK", f"{HDD}/blocks")  # P7_BLK: separate block dir per substudy (same aid in several pair tables)
 NLST_VOL = "/media/smart/USB_SSD/nlst/volumes"   # original (annotated) series as NIfTI, written by ~/nlst/fetch_ct.py
 NLST_BLK = f"{HOME}/nlst/blocks"                 # existing original-series blocks
 META = f"{HOME}/paper_fm/feats/nlst_meta.csv"

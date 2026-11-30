@@ -152,3 +152,42 @@ Findings of the pilot crop (129 nodules, 55 original series; data/pilot_checks.c
   scrambled. Change (image-only, label- and score-blind QC): a pair is analysed only if NCC0 >= 0.80 and the best integer shift is 0.
   For the full cohort the crop step also flags non-uniform slice spacing; the QC rule is unchanged.
 - Consequence: the pilot is analysed on 109 pairs. The go/no-go signal rule is unchanged. P1 (with shift tolerance) and P3 gate the pipeline.
+
+### Amendment 2 — 2026-11-30, fix arm (H5, endpoint 7.7), written after the primary result and BEFORE any fix-arm model was trained or scored
+Reason: section 2 (H5) and 3.4 leave the fix arm to an amendment. This amendment fixes data, arms, endpoints and margins. Nothing in
+sections 1–9 or Amendment 1 changes (primary endpoint, frozen thresholds in results/frozen.json, QC rule).
+
+Data separation (patient level).
+- Training and validation: LUNA25 only (6163 nodule-scans, 2120 participants), the paper-1 5-fold patient split (fm_pilot.folds, seed 42).
+  For fold k, training = participants of the other four folds minus 15% of them held out as the inner validation set
+  (cv_luna25.py rule, RandomState(k)); the inner validation set selects the checkpoint (highest AUC, paper-1 rule).
+- Paired training images (arm A3 only): the alternate-kernel member of the LUNA25 kernel pairs (protocol 3.2 crop, Amendment-1 QC passed)
+  of training participants only. Inner-validation and test-fold participants never contribute a paired image.
+- Test: (T1) the 1,318 primary NLST pairs — no participant of T1 is in LUNA25 (checked: 0 of 1,335 LUNA25 pair participants overlap);
+  (T2) LUNA25 kernel pairs of the held-out fold, scored only by the fold-k models (out-of-fold); (T3) AUC sets: original members of the
+  2617 independent NLST nodules (paper-1 external set; label/source confound caveat of 3.1) and pooled out-of-fold LUNA25 (6163).
+- DLCS and LIDC-IDRI by kernel group (3.4) are a later, separate local run; not part of this launcher. DLCS never leaves the machine.
+
+Arms (all start from the 15 frozen paper-1 checkpoints, 3 seeds x 5 folds; the ensemble mean is the index score, as for A0).
+- A0 reference: the frozen primary CNN and its frozen threshold (the primary-analysis scores; re-scored as a check).
+- A1 test-time augmentation (no training): mean probability over 4 views of the 1 mm input: identity, Gaussian blur sigma 0.75 and
+  1.5 voxels, unsharp mask (sigma 1.0, amount 0.75), each clipped to [0, 1].
+- A2 kernel augmentation fine-tuning: 20 epochs from each frozen checkpoint, AdamW lr 1e-4 (cosine, no warm-up), weight decay 1e-3,
+  batch 32, class-weighted cross-entropy, paper-1 augmentation plus, with probability 0.8 per sample, either Gaussian blur
+  (sigma ~ U(0.3, 1.2) voxels) or unsharp mask (sigma ~ U(0.5, 1.5), amount ~ U(0.3, 1.5)) (equal odds), then white noise with
+  SD ~ U(0, 0.04) (0–56 HU) on that sample. Checkpoint = best inner-validation AUC among the 20 epochs. Seed = 1000 + 10*seed + fold.
+- A3 kernel-pair consistency fine-tuning: A2 plus, for every training nodule that has a paired alternate image, the alternate member is
+  passed in the same batch with the identical spatial augmentation; loss = CE(original) + CE(alternate) + 1.0 * mean squared difference
+  of the two-class logit margins (z1 - z0) between members. Same schedule and checkpoint rule as A2.
+- Each arm's threshold: the paper-4 rule (5th percentile of malignant scores, 745 malignant original members of the independent NLST set)
+  applied to that arm's scores; for A0 this reproduces the frozen 0.069053.
+
+Endpoints and decision rules (patient bootstrap 2000, seed 0; exact McNemar).
+- E1 (fix primary): Delta_F = F_arm - F_A0 on T1 (rule-out flip at the arm's own threshold vs A0 at the frozen threshold).
+  "Fewer flips" if the upper bound of the 95% CI of Delta_F is < 0 and the Holm-adjusted McNemar P (3 arms) is < 0.05.
+- E2 (safety, non-inferiority margin 0.01 AUC, from H5): Delta_AUC = AUC_arm - AUC_A0 with the lower 95% CI bound > -0.01, on both T3 sets.
+- H5 is met for an arm only if E1 and both E2 hold. Otherwise the arm is reported as not shown to help.
+- Secondary (descriptive): Delta_F on T2; D = F_arm - F_LR6 on T1 (the primary contrast re-run with the arm); sensitivity and specificity
+  at threshold by kernel family on T1; median |Delta logit| and ICC on T1 and T2; per-seed results.
+- Compute plan: one GPU job (unit p7_fix) queued behind every paper-6 and paper-7 unit; about 4–6 GPU hours. If the LUNA25 pair crop
+  has not produced paired training images, A3 is not run and this is reported (no substitute data).

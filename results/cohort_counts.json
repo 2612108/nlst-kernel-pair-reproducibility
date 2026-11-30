@@ -109,5 +109,65 @@
    "PH": 109,
    "TO": 43
   }
+ },
+ "luna25_kernel_pairs": {
+  "luna25_nodule_scans": 6163,
+  "series_not_in_idc": 0,
+  "nodules": 3901,
+  "malignant": 289,
+  "benign": 3612,
+  "patients": 1335,
+  "original_series": 2467,
+  "alternate_series": 2467,
+  "alternate_GB": 206.6,
+  "combos": {
+   "STANDARD->BONE": 1214,
+   "B30f->B50f": 1185,
+   "B50f->B30f": 652,
+   "C->D": 248,
+   "STANDARD->LUNG": 233,
+   "BONE->STANDARD": 100,
+   "D->C": 80,
+   "FC51->FC10": 60,
+   "B30f->B80f": 27,
+   "B->D": 24,
+   "FC02->FC30": 14,
+   "B30f->B60f": 11,
+   "D->B": 11,
+   "FC10->FC30": 6,
+   "LUNG->STANDARD": 6,
+   "B20f->B50f": 5,
+   "FC01->FC30": 4,
+   "B30f->B": 3,
+   "B70f->B30f": 2,
+   "B30f->B70f": 2,
+   "A->C": 2,
+   "A->D": 2,
+   "B60s->B30s": 2,
+   "B50f->B60f": 1,
+   "B30s->B60s": 1,
+   "FC50->FC51": 1,
+   "C->A": 1,
+   "FC51->FC01": 1,
+   "B60f->B30f": 1,
+   "FC30->FC01": 1,
+   "FC10->FC51": 1
+  },
+  "vendor": {
+   "SE": 1892,
+   "GE": 1553,
+   "PH": 368,
+   "TO": 88
+  },
+  "opposite_family": 3894,
+  "same_fov": 3796,
+  "patients_overlapping_primary_cohort": 0,
+  "folds": {
+   "0": 759,
+   "1": 808,
+   "2": 745,
+   "3": 794,
+   "4": 795
+  }
  }
 }
