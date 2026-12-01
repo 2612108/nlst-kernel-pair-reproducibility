@@ -99,6 +99,13 @@ def heading(d, text, level):
     return p
 
 
+def page_break(d):
+    """Page break whose (empty) paragraph carries no line number."""
+    d.add_page_break(); pPr = d.paragraphs[-1]._p.get_or_add_pPr()
+    from docx.oxml import OxmlElement
+    pPr.append(OxmlElement("w:suppressLineNumbers"))
+
+
 TABLE_LEGEND_WORDS = []
 def table(d, header, rows, widths, caption, foot, size=8.5):
     TABLE_LEGEND_WORDS.append(words(re.sub(r"\*\*[^*]+\*\*", "", caption)) + words(foot))
@@ -533,9 +540,9 @@ if __name__ == "__main__":
     kp = [l.strip() for l in B["HIGHLIGHTS"] if l.strip()]
     heading(d, "Keywords", 1); para(d, B["KEYWORDS"][0].strip())
     heading(d, "Abbreviations", 1); para(d, B["ABBREV"][0].strip())
-    d.add_page_break()
+    page_break(d)
     main_words = body_to_doc(d, B["BODY"])
-    d.add_page_break(); references(d, REFS)
+    page_break(d); references(d, REFS)
     d.save(f"{OUT}/Manuscript.docx"); main_table_words = sum(TABLE_LEGEND_WORDS)
 
     # ---------------- ESM ----------------
