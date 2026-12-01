@@ -17,7 +17,7 @@ Build: `~/paper_fm/venv/bin/python manuscript/make_figures.py && ~/paper_fm/venv
 | 6 | References ≤ 40, numbered [n] in citation order, DOI | ✅ ⚠️ | 40, all DOIs resolved via doi.org (refs_cache.json); style = consistent author–year–title–journal; switch to the EJR/Elsevier numbered style if the guide requires it at submission |
 | 7 | ≥ 5 refs from the target journal (user rule), verified | ✅ | 5 EJR: Blazis 2021, Fu 2020, Soo 2019, Gimbel 2025, Mao 2025 (Crossref + PubMed abstracts read); 4 Eur Radiol refs removed to stay at 40 |
 | 8 | Peer review model | ⚠️ | not confirmed; manuscript anonymized (no names, repository link only on the title page) so it fits single or double anonymized review |
-| 9 | Title page with authors, affiliations, corresponding author | ✅ | out/Title_page.docx with ORCIDs |
+| 9 | Title page with authors, affiliations, corresponding author | ✅ | out/Title_page.docx with ORCIDs; order confirmed by the user 01/12: Lai first author, Nguyen corresponding |
 | 10 | Declaration of competing interest (Elsevier wording) | ✅ ⚠️ | on title page; the Elsevier declarations tool (.docx) must be generated in the submission system |
 | 11 | Funding statement | ✅ | Elsevier standard "did not receive any specific grant" wording (user rule: no funding) |
 | 12 | CRediT author statement | ✅ ⚠️ | proposed roles on the title page – **authors to confirm** |
