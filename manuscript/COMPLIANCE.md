@@ -42,4 +42,4 @@ Build: `~/paper_fm/venv/bin/python manuscript/make_figures.py && ~/paper_fm/venv
 | 33 | Fix-arm results | ⏳ | 10 text placeholders + Table 4/S8 cells marked [[FIX_...]] (yellow). Fill automatically when results/fix_arm.json exists: re-run the build. Discussion sentence [[FIX_DISC]] is templated – re-read and edit by hand once results are in |
 | 34 | Blind mock review (paper-mock-review skill) | ⏳ | To run after the fix arm is filled, before submission |
 
-Resolved 1/12/2026 (user): Statistics and Biometry = "One of the authors (Quang-Tuyen Lai) has significant statistical expertise"; cohort overlap sentence mentions the authors' manuscripts under review.
+Resolved 1/12/2026 (user): Statistics and Biometry = "One of the authors (Quang-Tuyen Lai) has significant statistical expertise"; cohort overlap lists published reports only (user decision: no mention of the authors' manuscripts under review).

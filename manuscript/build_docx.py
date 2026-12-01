@@ -465,8 +465,7 @@ if __name__ == "__main__":
               "accessed under their public data-use terms.",
               "**Study subjects or cohorts overlap:** Some study subjects or cohorts have been previously reported in the NLST primary report (National Lung "
               "Screening Trial Research Team, N Engl J Med 2011), in the Sybil reconstruction study (Simon et al, Invest Radiol 2025) and in the LUNA25 challenge "
-              "report (Peeters et al, Radiol Artif Intell 2026). The same public cohorts are also used in other manuscripts by the authors that are currently under review; "
-              "the reproducibility question and analyses reported here are not part of those manuscripts.",
+              "report (Peeters et al, Radiol Artif Intell 2026).",
               "**Methodology:**", "• retrospective", "• observational", "• multicenter study",
               "**Data and code availability**",
               "All imaging data and annotations are public (NCI Imaging Data Commons; LUNA25 on Zenodo). The analysis code and the study protocol with its amendment "
