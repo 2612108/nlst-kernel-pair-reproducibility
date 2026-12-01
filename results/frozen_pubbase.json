@@ -1,0 +1,22 @@
+{
+ "rule": "5th percentile of malignant scores, 2617 independent NLST nodules, original members (fixed 95% sensitivity); Amendment 3",
+ "n_malignant": 745,
+ "n_benign": 1872,
+ "thresholds": {
+  "pub3d": 0.007279083877801896,
+  "pub2d": 5.0072267185896655e-05
+ },
+ "auc_original_members": {
+  "pub3d": 0.8753642517065338,
+  "pub2d": 0.8784245396661505
+ },
+ "source": "DIAGNijmegen/luna25-baseline-public commit eff2776 (Apache-2.0), released weights unchanged",
+ "md5": {
+  "~/paper4/ext/luna25-baseline-public/results/LUNA25-baseline-3D-20250225/best_metric_model.pth": "5b8a53f5dfdc45a3e967778a97d4d8c5",
+  "~/paper4/ext/luna25-baseline-public/results/LUNA25-baseline-2D-20250225/best_metric_model.pth": "a8b8d6dd4dfbc3c43cde03db45862491",
+  "~/paper4/ext/luna25-baseline-public/dataloader.py": "56940a7216b4699a91f51f15551d9509",
+  "~/paper4/ext/luna25-baseline-public/models/model_3d.py": "342c65abe1340d7936e969e35097d49d",
+  "~/paper4/ext/luna25-baseline-public/models/model_2d.py": "c37df9f047b382e92e77c4818e45e1fc",
+  "~/paper7/src/score_pubbase.py": "c003f5eb265c4a0887dccb8754219318"
+ }
+}

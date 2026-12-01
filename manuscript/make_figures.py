@@ -74,6 +74,7 @@ def fig2():
             (f"FMCIB probe vs size ≥ 6 mm", sm["fmcib"]), (f"CT-FM probe vs size ≥ 6 mm", sm["ctfm"]),
             (f"Brock model vs size ≥ 6 mm (n = {sm['brock']['F']['N']})", sm["brock"]),
             (f"CNN vs four-category size", fp["cnn_vs_lr4cat"]),
+            ("Public LUNA25 baseline vs size ≥ 6 mm (post hoc)", json.load(open(f"{os.path.dirname(H)}/results/pubbase.json"))["primary"]["pub3d"]["vs_size"]),
             (f"  GE scanners (n = {vv['GE']['D_cnn_minus_lr6']['N']})", vv["GE"]["D_cnn_minus_lr6"]),
             (f"  Siemens scanners (n = {vv['SE']['D_cnn_minus_lr6']['N']})", vv["SE"]["D_cnn_minus_lr6"]),
             (f"  Philips scanners (n = {vv['PH']['D_cnn_minus_lr6']['N']})", vv["PH"]["D_cnn_minus_lr6"]),
@@ -146,5 +147,31 @@ def fig3():
     save(fig, 3)
 
 
+# ---------------- Figure 4: operating-point sweep (Amendment 3, post hoc) ----------------
+def fig4():
+    sw = json.load(open(f"{os.path.dirname(H)}/results/pubbase.json"))["sweep"]
+    models = [("cnn", "CNN (index model)", C_AI), ("fmcib", "FMCIB probe", "#CC79A7"), ("ctfm", "CT-FM probe", "#009E73"),
+              ("pub3d", "LUNA25 baseline (public, post hoc)", "#D55E00")]
+    fig, axs = plt.subplots(2, 2, figsize=(7.2, 5.0), sharex=True, sharey=True)
+    ymax = max(100 * v["ci95"][1] for k, _, _ in models + [("size", "", "")] for v in sw[k])
+    def curve(ax, k, c, lab, lw):
+        r = sw[k]; x = [100 * v["target_positive_rate"] for v in r]
+        ax.fill_between(x, [100 * v["ci95"][0] for v in r], [100 * v["ci95"][1] for v in r], color=c, alpha=0.18, lw=0, rasterized=True, zorder=1)
+        ax.plot(x, [100 * v["flip"] for v in r], color=c, lw=lw, label=lab, zorder=3)
+        fp = sw["frozen_points"][k]
+        ax.plot(100 * fp["positive_rate"], 100 * fp["flip"], "s" if k == "size" else "o", ms=6, mfc=c, mec="white", mew=0.8, zorder=4)
+    for ax, (k, lab, c), t in zip(axs.flat, models, "abcd"):
+        curve(ax, "size", C_SZ, "Mean diameter (size)", 1.6); curve(ax, k, c, lab, 1.8)
+        ax.set_title(t, loc="left", fontweight="bold"); ax.legend(frameon=False, fontsize=6.6, loc="upper left")
+        ax.set_xlim(5, 95); ax.set_ylim(0, ymax * 1.25); ax.grid(axis="y", color="#e6e6e6", lw=0.5); ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False); ax.tick_params(labelsize=6.8)
+    for ax in axs[1]: ax.set_xlabel("Positive rate on the annotated member (%)", fontsize=7.4)
+    for ax in axs[:, 0]: ax.set_ylabel("Nodules with a flip (%)", fontsize=7.4)
+    fig.tight_layout()
+    save(fig, 4)
+
+
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); print("figures written to", OUT)
+    fig1(); fig2(); fig3()
+    if os.path.exists(f"{os.path.dirname(H)}/results/pubbase.json"): fig4()
+    print("figures written to", OUT)

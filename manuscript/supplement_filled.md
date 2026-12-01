@@ -9,9 +9,11 @@ Amendment 1 (November 29, 2026) was written after the pilot crop and before any 
 
 Amendment 2 (November 30, 2026) defined the fix arm (Methods S5). It was written after the primary result was known and before any fix-arm model was trained or scored. It did not change the primary endpoint, the thresholds or the alignment rule.
 
+Amendment 3 (December 1, 2026) was written after the primary, secondary and fix-arm results and is post hoc. Before the public model scored any nodule, it fixed the model (official LUNA25 challenge baseline), its input, its threshold rule, its endpoints and an operating-point sweep (Methods S7). It did not change any earlier endpoint or analysis set.
+
 The pilot study checked the pipeline and a prespecified go/no-go signal (a flip proportion ≥ 3% or a median absolute logit change > 0.30). Of 129 cropped pilot nodules, 10 second series did not contain the nodule; the remaining 119 were checked, and 10 failed the alignment rule, leaving 109 analyzed. The pilot was scored after Amendment 1, and the go/no-go rule was applied once to these scores. Pilot nodules are part of the primary cohort; a sensitivity analysis excludes them.
 
-Time stamps. Every step was committed to a version-controlled repository before the next step: protocol and frozen thresholds (commit 903877d, November 29, 2026, 13:45 UTC); Amendment 1 (c2f4f30, 14:28 UTC, before any pair was scored); pilot result (6dcbf79, November 30, 03:24 UTC); full primary analysis (a6e0db4, 06:48 UTC); Amendment 2 (533a7e8, 08:34 UTC, before any fix-arm training). The repository is public (link on the title page).
+Time stamps. Every step was committed to a version-controlled repository before the next step: protocol and frozen thresholds (commit 903877d, November 29, 2026, 13:45 UTC); Amendment 1 (c2f4f30, 14:28 UTC, before any pair was scored); pilot result (6dcbf79, November 30, 03:24 UTC); full primary analysis (a6e0db4, 06:48 UTC); Amendment 2 (533a7e8, 08:34 UTC, before any fix-arm training); Amendment 3 (ff01052, December 1, 15:35 UTC, before the public model was scored). The repository is public (link on the title page).
 
 # Methods S2. Pair selection, image processing and alignment check
 Series metadata came from the IDC index (release v25). For each annotated series, a second series qualified if it belonged to the same examination, was axial, came from the same scanner manufacturer and had the same slice thickness, tube voltage and tube current (the same acquisition), but had a different reconstruction kernel. When several series qualified, the series with the same reconstruction field of view was preferred, then a series from the opposite kernel family, then the lowest series identifier. The prespecified kernel families were soft (STANDARD, B30f, B31f, B, C, FC10, FC11, FC01 and FC02) and sharp (BONE, LUNG, B50f, B60f, B70f, B80f, D, FC51, FC30 and FC53). All primary pairs had one soft and one sharp member (Table S1). Before download, 1452 nodules (431 malignant) in 360 participants had a qualifying pair (521 second series, 44.9 GB); these series were streamed from IDC, cropped and deleted.
@@ -33,7 +35,7 @@ Brock model. The full Brock model with spiculation [@brock] was computed for nod
 
 Size comparator. The segmentation network was a three-dimensional U-shaped encoder–decoder with four resolution levels, developed in-house before this study and trained only on LIDC-IDRI with outlines of individual readers. The largest connected component near the block center was kept. On the axial slice with the largest mask area, the long axis was the largest distance between two mask points, and the short axis was the largest extent perpendicular to it. The mean diameter was the mean of the two axes, rounded to 0.1 mm as in Lung-RADS v2022. The binary size decision was positive at ≥ 6 mm; the size categories were < 6 mm (category 2), 6 to < 8 mm (3), 8 to < 15 mm (4A) and ≥ 15 mm (4B). Attenuation-specific rules of Lung-RADS were not applied.
 
-Thresholds. Each threshold was the 5th percentile of the scores of the 745 malignant nodules among 2617 independent NLST nodules (annotated reconstructions), that is, a fixed 95% sensitivity. The same rule had been fixed before this study for another analysis; it was applied here unchanged.
+Thresholds. Each threshold was the 5th percentile of the scores of the 745 malignant nodules among 2617 independent NLST nodules (annotated reconstructions), that is, a fixed 95% sensitivity. The rule was prespecified in the study protocol and applied unchanged to every model.
 
 # Methods S4. Kernel-specific (Mondrian) conformal rule-out thresholds
 For each model, participants of the primary cohort were split at random into five folds. In each fold, a lower-tail split-conformal threshold was computed from the scores of malignant nodules in the other four folds: the ⌊α(n + 1)⌋-th smallest score with α = 0.05, so that an exchangeable malignant nodule falls below it with probability at most 5% [@vovk; @angelopoulos]. The pooled scheme used the soft and sharp members together; the Mondrian scheme computed one threshold per kernel family. Miss rate (malignant nodules ruled out), specificity (benign nodules ruled out) and decision flips were then computed in the held-out fold. This analysis is exploratory: it reuses the primary cohort for calibration by cross-fitting.
@@ -89,5 +91,16 @@ Logit distance. The 914 nodules with a CNN logit more than 1 from the threshold 
 @TABLE S9
 
 @TABLE S10
+
+# Methods S7. Public challenge model (post hoc, Amendment 3)
+Model. The official LUNA25 challenge baseline (DIAGNijmegen/luna25-baseline-public, commit eff2776, Apache 2.0 license) [@luna25ch] was used with the weights released by the organizers and its own code, unchanged. The three-dimensional I3D network was the index public model; the two-dimensional ResNet18 was supplementary. The released weights were trained on the LUNA25 development data, which contain only NLST participants. Participants of the primary cohort are not in LUNA25, so the model never saw them. The organizers' training split is not public, so the model is not out-of-fold for any LUNA25 nodule.
+
+Input. Each member was processed with the challenge's own block-level patch extraction: a 64-voxel cube (3D) or a single axial 64 × 64 patch (2D) spanning 50 mm, centered on the block center, linear interpolation, intensities clipped to −1000 to 400 HU and scaled to 0 to 1, without augmentation. The same native blocks as for the other models were used. The output was the sigmoid probability.
+
+Threshold and endpoints. The threshold was the 5th percentile of the scores of the 745 malignant annotated members among the 2617 independent NLST nodules (0.0073 for 3D, 5.0e-05 for 2D). It was written, with file checksums, before any second member was scored. Flips, D against the size decision and the difference against the CNN were computed with the same code as the main analysis (participant-level bootstrap, exact McNemar test, no multiplicity adjustment). The Spearman correlation between public-model and CNN scores on the annotated members was 0.70. In LUNA25 pairs, the annotated member may have been in the model's training data (AUC on these members, 0.990; sensitivity at the threshold, 100.0%). These flips are therefore descriptive only.
+
+Operating-point sweep. For each model and for the mean diameter, the threshold was set to the quantile of the annotated-member scores that gave a positive rate of 5% to 95% (steps of 2.5%). The flip proportion at each point received a participant-level bootstrap 95% CI (2000 resamples); the thresholds were held fixed within the bootstrap (Fig. 4).
+
+@TABLE S11
 
 # References

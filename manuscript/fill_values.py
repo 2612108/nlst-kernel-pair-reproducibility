@@ -274,6 +274,36 @@ if RX2:
     V["cat_ns"] = ", ".join(str(v["n"]) for v in list(bc.values())[:3]) + f" and {list(bc.values())[3]['n']}"
     sw = RX2["software"]; V["sw"] = f"Python {sw['python']}, PyTorch {sw['torch'].split('+')[0]}, scikit-learn {sw['sklearn']} and SimpleITK {sw['simpleitk']}"
 if RX: V["mf_per1000"] = f"{1000 * RX['malignant_flips']['n'] / FP['cnn_flip_label']['malignant']['N']:.0f}"
+
+# ---------------- public model, post hoc (Amendment 3; src/analyze_pubbase.py) ----------------
+PB = J("pubbase.json") if os.path.exists(f"{R}/pubbase.json") else None
+if PB:
+    p3, p2, PP = PB["primary"]["pub3d"], PB["primary"]["pub2d"], PB["primary"]
+    V.update(pub_thr=f"{PB['thresholds']['pub3d']:.4f}", pub_auc_ind=f3(PB["auc_original_members_independent_nlst"]["pub3d"]),
+             pub_F=rate(p3["F"]), pub_F_ci=rate_ci(p3["F"]), pub_F_pc=pc(p3["F"]["rate"]), pub_D=dshort(p3["vs_size"]), pub_D_p=pfmt(p3["vs_size"]["mcnemar_exact_p"]),
+             pub_Dcnn=dshort(p3["vs_cnn"]), pub_Dcnn_p=pfmt(p3["vs_cnn"]["mcnemar_exact_p"]),
+             pub_icc=f"{p3['agreement_sharp_minus_soft']['icc21']:.3f}", pub_bias=m(f"{p3['agreement_sharp_minus_soft']['mean_diff_2_minus_1']:+.2f}"),
+             pub_auc_soft=f3(p3["auc"]["auc_1"]), pub_auc_sharp=f3(p3["auc"]["auc_2"]), pub_dauc=f"{f3(p3['auc']['dauc_2_minus_1'])}; {ci3(p3['auc']['ci95'])}",
+             pub_sens=f"{pc(p3['sens_soft'])} and {pc(p3['sens_sharp'])}", pub_spec=f"{pc(p3['spec_soft'])} and {pc(p3['spec_sharp'])}",
+             pub_mal=rate(p3["flip_malignant"]), pub_ben=rate(p3["flip_benign"]), pub_far=rate(p3["flip_far_logit_gt1"]),
+             pub_near_share=pc((p3["flip_near_logit_le1"]["n"]) / max(p3["n_flip"], 1), 0), pub_nflip=p3["n_flip"],
+             pub_soft=p3["ruled_out_soft_only"], pub_sharp=p3["ruled_out_sharp_only"], pub_pos=pc(p3["positive_rate_orig"]),
+             pub_rho=f2(PP["spearman_pub3d_cnn_orig"]),
+             pub2_thr=f"{PB['thresholds']['pub2d']:.1e}", pub2_F=rate(p2["F"]), pub2_D=dshort(p2["vs_size"]), pub2_D_p=pfmt(p2["vs_size"]["mcnemar_exact_p"]),
+             pub2_auc_ind=f3(PB["auc_original_members_independent_nlst"]["pub2d"]), pub2_icc=f"{p2['agreement_sharp_minus_soft']['icc21']:.3f}")
+    LD = PB["luna25_descriptive_in_sample"]
+    V.update(pubL_N=LD["N"], pubL_F=rate(LD["pub3d"]), pubL_size=rate(LD["size"]), pubL_mal=LD["pub3d_flip_malignant"], pubL_sens=pc(LD["pub3d_sens_orig"]),
+             pubL_auc=f3(LD["auc_orig_in_sample"]), pubL_2d=rate(LD["pub2d"]))
+    sw = PB["sweep"]; ms = sw["matched_summary"]
+    for r_ in ("20%", "40%", "60%"):
+        for k_ in ("cnn", "fmcib", "ctfm", "pub3d", "size"): V[f"sw{r_[:-1]}_{k_}"] = pc(ms[r_][k_])
+    def band(lo, hi, keys):
+        v = [100 * x["flip"] for k_ in keys for x in sw[k_] if lo - 1e-9 <= x["target_positive_rate"] <= hi + 1e-9]
+        return f"{min(v):.1f}% to {max(v):.1f}%"
+    V.update(swl_size=band(0.05, 0.35, ["size"]), swl_ai=band(0.05, 0.35, ["cnn", "fmcib", "ctfm", "pub3d"]),
+             swm_all=band(0.5, 0.8, ["cnn", "fmcib", "ctfm", "pub3d", "size"]), swh_size=band(0.9, 0.95, ["size"]),
+             swh_ai=band(0.9, 0.95, ["cnn", "fmcib", "ctfm", "pub3d"]), swp_pub=band(0.3, 0.85, ["pub3d"]))
+    fz = sw["frozen_points"]; V.update(sw_pos_cnn=pc(fz["cnn"]["positive_rate"]), sw_pos_size=pc(fz["size"]["positive_rate"]), sw_pos_pub=pc(fz["pub3d"]["positive_rate"]))
 V["fix_ready"] = "yes" if FX else "no"
 
 

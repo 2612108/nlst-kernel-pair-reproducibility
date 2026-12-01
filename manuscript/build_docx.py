@@ -177,6 +177,10 @@ def table2(d):
     for k in ("fmcib", "ctfm", "brock"):
         r = sm[k]; rows.append([names[k] + (f" (N = {r['F']['N']})" if k == "brock" else ""), f"{thr[k]:.3f}", fl(r["F"]), dci(r),
                                 pv(r, 'holm_p'), f"{ag[k]['icc21_logit']:.3f}", loa(ag[k])])
+    if F.PB:
+        p3 = F.PB["primary"]["pub3d"]; a3 = p3["agreement_sharp_minus_soft"]
+        rows.append(["LUNA25 baseline, public (post hoc)†", f"{F.PB['thresholds']['pub3d']:.4f}", fl(p3["F"]), dci(p3["vs_size"]), pv(p3["vs_size"]),
+                     f"{a3['icc21']:.3f}", loa(a3, "mean_diff_2_minus_1", "loa")])
     sd = ag["seg_mean_diameter_mm"]; md = m(f"{sd['mean_diff_sharp_minus_soft']:+.2f}")
     rows.append(["Size ≥ 6 mm (comparator)", "6 mm", fl(pr["F_LR6"]), "Reference", "–", f"{sd['icc21']:.3f}",
                  f"{md} mm ({f3(sd['loa'][0])[:-1]}, {f3(sd['loa'][1])[:-1]})"])
@@ -189,7 +193,8 @@ def table2(d):
           "(≥ 6 mm) on the same nodules; *the four-category row gives the CNN minus four-category size flips. Cut-offs give 95% sensitivity on the annotated "
           "reconstructions of the independent NLST nodules (score ≥ cut-off, not ruled out). The Brock model was computed for nodules linked to the NLST "
           "radiologist record. Confidence intervals from participant-level bootstrap (2000 resamples); p from the exact McNemar test on discordant nodules, "
-          "Holm-adjusted for the three secondary models. ICC(2,1) and mean difference (sharp minus soft) refer to logit scores; for the size comparator, to the "
+          "Holm-adjusted for the three secondary models. †Official LUNA25 challenge baseline (three-dimensional, released weights), added post hoc; "
+          "unadjusted p. ICC(2,1) and mean difference (sharp minus soft) refer to logit scores; for the size comparator, to the "
           "mean diameter. " + ABBR_MAIN)
 
 
@@ -396,7 +401,23 @@ def ts10(d):
           f"Each model has its own 95%-sensitivity threshold on the {V['cc_indep']} in-volume independent NLST nodules. Size flips: {V['F_lr6']}. " + ABBR_MAIN, size=8)
 
 
-TABLES = {"1": table1, "2": table2, "3": table3, "4": table4, "S1": ts1, "S2": ts2, "S3": ts3, "S4": ts4, "S5": ts5, "S6": ts6, "S7": ts7, "S8": ts8, "S9": ts9, "S10": ts10}
+def ts11(d):
+    PB = F.PB; P = PB["primary"]; rows = []
+    for k, n in (("pub3d", "3D (index public model)"), ("pub2d", "2D")):
+        r = P[k]; a = r["agreement_sharp_minus_soft"]
+        rows.append([n, f"{PB['thresholds'][k]:.2g}", f3(PB["auc_original_members_independent_nlst"][k]), f"{f3(r['auc']['auc_1'])} / {f3(r['auc']['auc_2'])}",
+                     f"{pc(r['sens_soft'])} / {pc(r['sens_sharp'])}", f"{pc(r['spec_soft'])} / {pc(r['spec_sharp'])}", rate(r["F"]),
+                     f"{dci(r['vs_size'])}; {pv(r['vs_size'])}", f"{dci(r['vs_cnn'])}; {pv(r['vs_cnn'])}", f"{a['icc21']:.3f}"])
+    table(d, ["Model", "Threshold", "AUC, threshold set", "AUC soft / sharp", "Sensitivity soft / sharp", "Specificity soft / sharp", "Flips",
+              "D vs size, pp (95% CI); p", "vs CNN, pp (95% CI); p", "ICC"], rows, [1.9, 1.3, 1.3, 1.7, 1.8, 1.8, 2.0, 2.6, 2.6, 1.0],
+          f"**Table S11** Official LUNA25 challenge baseline on the primary pairs (n = {V['n']}; post hoc, protocol Amendment 3)",
+          f"Released weights and the challenge's own patch extraction, unchanged. Threshold set by the same 95%-sensitivity rule on the {V['thr_n']} independent NLST "
+          f"nodules ({V['thr_nmal']} malignant), before any second member was scored. LUNA25 pairs, descriptive only because the model may have been trained on the "
+          f"annotated members (in-sample): 3D flips {V['pubL_F']}, size {V['pubL_size']}; malignant flips {V['pubL_mal']}; 2D flips {V['pubL_2d']}. "
+          "AUC, area under the receiver operating characteristic curve; " + ABBR_MAIN, size=7.5)
+
+
+TABLES = {"S11": ts11, "1": table1, "2": table2, "3": table3, "4": table4, "S1": ts1, "S2": ts2, "S3": ts3, "S4": ts4, "S5": ts5, "S6": ts6, "S7": ts7, "S8": ts8, "S9": ts9, "S10": ts10}
 CAPTIONS = {
     1: "**Fig. 1** Study flowchart. The primary cohort comprised National Lung Screening Trial (NLST) nodules of participants not included in LUNA25 "
        "whose examination also held a second reconstruction of the same acquisition with a different kernel. Secondary cohorts were LUNA25 nodules with such a "
@@ -405,7 +426,7 @@ CAPTIONS = {
     2: "**Fig. 2** Difference in decision-flip proportion between each model and the size decision (mean diameter ≥ 6 mm), in percentage points (pp), "
        "with 95% confidence intervals from participant-level bootstrap. The diamond marks the prespecified primary endpoint; the dashed line marks the "
        "non-inferiority margin of +2 pp. Values above 0 mean that the model decision changed more often between reconstructions than the size decision. For "
-       "the Brock model and the four-category comparison, the size decision of the same nodules is the reference. Vendor rows are exploratory and unadjusted; the thickness row is descriptive. CNN, convolutional neural network; CT-FM, "
+       "the Brock model and the four-category comparison, the size decision of the same nodules is the reference. The public LUNA25 baseline row is post hoc. Vendor rows are exploratory and unadjusted; the thickness row is descriptive. CNN, convolutional neural network; CT-FM, "
        "CT foundation model; FMCIB, foundation model for cancer imaging biomarkers; NLST, National Lung Screening Trial",
     3: "**Fig. 3** Where decision flips occurred. **a** Flip proportion by size category of the annotated member in the primary cohort for the convolutional "
        "neural network (CNN), the size decision (mean diameter ≥ 6 mm) and the four size categories. **b** Flip proportion by distance of the CNN logit "
@@ -413,6 +434,10 @@ CAPTIONS = {
        "difference (dot) and 95% limits of agreement (bars) in the primary cohort for the CNN and the two foundation-model probes, and for the CNN in the "
        "LUNA25 kernel pairs and the NLST thickness pairs. CT-FM, CT foundation model; FMCIB, foundation model for cancer imaging biomarkers; "
        "NLST, National Lung Screening Trial",
+    4: "**Fig. 4** Decision-flip proportion against the positive rate on the annotated member (primary cohort; post hoc). The threshold of each model "
+       "(**a** CNN, **b** FMCIB probe, **c** CT-FM probe, **d** public LUNA25 challenge baseline) and of the mean diameter (orange, every panel) was varied. "
+       "Shaded bands are participant-level bootstrap 95% confidence intervals. Dots mark each model at its 95%-sensitivity threshold; squares mark the 6-mm size rule. CNN, convolutional neural network; CT-FM, CT foundation model; "
+       "FMCIB, foundation model for cancer imaging biomarkers",
 }
 
 
@@ -534,7 +559,7 @@ if __name__ == "__main__":
         para(cl, t, after=8)
     cl.save(f"{OUT}/Cover_letter.docx")
 
-    for n in (1, 2, 3):
+    for n in (1, 2, 3, 4):
         for ext in ("tif", "eps"): shutil.copy(f"{FIG}/Figure_{n}.{ext}", f"{OUT}/Figure_{n}.{ext}")
 
     # ---------------- counts ----------------
