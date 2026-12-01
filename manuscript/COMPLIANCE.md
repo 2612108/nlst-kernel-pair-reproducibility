@@ -23,7 +23,7 @@ Build: `~/paper_fm/venv/bin/python manuscript/make_figures.py && ~/paper_fm/venv
 | 12 | CRediT author statement | ✅ ⚠️ | proposed roles on the title page – **authors to confirm** |
 | 13 | Data availability | ✅ | manuscript section + title page (repository github.com/2612108/nlst-kernel-pair-reproducibility – **make public at submission**, user rule) |
 | 14 | Ethics statement | ✅ | first sentence of Methods + title page (one standard sentence, user rule) |
-| 15 | Generative-AI declaration (Elsevier wording, before references) | ✅ | section "Declaration of generative AI and AI-assisted technologies in the writing process"; code help also stated in Methods |
+| 15 | Generative-AI declaration (Elsevier wording, before references) | ✅ | section "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process"; code help also stated in Methods |
 | 16 | Statistics expertise statement / cohort-overlap statement | n/a | European Radiology items; not requested by EJR → removed |
 | 17 | Tables/figures cited in order, self-contained legends | ✅ | 4 tables, 4 figures (figure number limit ⚠️ not confirmed); supplementary Methods S1–S8, Tables S1–S14 |
 | 18 | Figure files | ✅ | out/Figure_1–4 .tif (600 dpi, LZW) and .eps; from aggregate JSON only |

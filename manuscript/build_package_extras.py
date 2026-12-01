@@ -151,7 +151,7 @@ for s in [
     "Chọn phân loại (classification) phù hợp: Chest/Thoracic imaging; Artificial intelligence/Computer applications (chọn mục gần nhất mà hệ thống có).",
     "Funding: chọn “No funding” (đúng câu chuẩn Elsevier đã ghi trên Title_page).",
     "Competing interests: tạo file khai báo bằng Elsevier Declaration of Interest tool (đường link nằm trong Guide for Authors), chọn “The authors declare that they have no known competing financial interests…”, tải file .docx do công cụ tạo ra và upload với loại “Declaration of Interest Statement”.",
-    "Generative AI: phần “Declaration of generative AI and AI-assisted technologies in the writing process” đã có trong Manuscript.docx (trước tài liệu tham khảo) với câu chuẩn Elsevier; nếu hệ thống hỏi thêm, trả lời có sử dụng và dán lại câu này.",
+    "Generative AI: phần “Declaration of generative AI and AI-assisted technologies in the manuscript preparation process” đã có trong Manuscript.docx (trước tài liệu tham khảo) với câu chuẩn Elsevier; nếu hệ thống hỏi thêm, trả lời có sử dụng và dán lại câu này.",
     "Upload file theo thứ tự: Cover letter → Title page (with author details) → Manuscript (anonymized) → Highlights → Figure 1–4 (TIF; nếu hệ thống chỉ nhận một định dạng thì dùng TIF) → Supplementary material → Declaration of Interest Statement → Checklists (CLAIM 2024, GRRAS; loại “Supplementary material” hoặc “Other”).",
     "Data statement / Research data: chọn chia sẻ dữ liệu qua kho công khai; dán đường dẫn GitHub (đã public) và ghi dữ liệu ảnh là dữ liệu công khai NCI IDC và LUNA25 (Zenodo).",
     "Ethics: trả lời nghiên cứu dùng dữ liệu công khai đã khử định danh; không cần phê duyệt hội đồng đạo đức (đúng câu trong bài).",

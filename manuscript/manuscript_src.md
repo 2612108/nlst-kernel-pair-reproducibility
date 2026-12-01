@@ -119,7 +119,7 @@ This study has limitations. First, the thresholds were set on the same NLST popu
 # Conclusion
 In paired CT reconstructions of the same acquisitions, the kernel alone changed {{F_cnn_pc}} of the rule-out decisions of a frozen nodule malignancy CNN. The comparison with the 6-mm size decision was inconclusive. Flips occurred near the threshold and mostly in benign nodules. A public challenge model flipped more often than the 6-mm rule, but not significantly more often than a size rule with the same positive rate (post hoc). In exploratory analyses, flip rates depended on the operating point and were higher for most single models. None of three prespecified fixes met the success criteria. These results suggest validating rule-out algorithms on each kernel and operating point that a site uses, and treating decisions near the threshold as uncertain.
 
-# Declaration of generative AI and AI-assisted technologies in the writing process
+# Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 During the preparation of this work the authors used Claude (Anthropic) in order to help write analysis code and draft and edit the manuscript text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
 
 # Data availability

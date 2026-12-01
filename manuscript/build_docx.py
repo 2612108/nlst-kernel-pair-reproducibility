@@ -236,7 +236,7 @@ def table4(d):
         else:
             rows.append([n, FIXPH(f"FIX_{a}_THR"), FIXPH(f"FIX_{a}_F"), FIXPH(f"FIX_{a}_DF_TAB"), FIXPH(f"FIX_{a}_HOLM_TAB"),
                          f"{FIXPH(f'FIX_{a}_AUCN')}; {FIXPH(f'FIX_{a}_DAUCN_TAB')}", f"{FIXPH(f'FIX_{a}_AUCL')}; {FIXPH(f'FIX_{a}_DAUCL_TAB')}", FIXPH(f"FIX_{a}_H5")])
-    table(d, ["Arm", "Threshold", f"Flips, primary pairs (n = {V['n']})", "Change in flips vs A0, pp (95% CI)", "Holm-adjusted p",
+    table(d, ["Arm", "Cut-off", f"Flips, primary pairs (n = {V['n']})", "Change in flips vs frozen CNN, pp (95% CI)", "Holm-adjusted p",
               f"AUC, independent NLST (n = {V['cc_indep']}); change (95% CI)", "AUC, LUNA25 out-of-fold; change (95% CI)", "Criteria met"],
           rows, [2.8, 1.7, 1.9, 2.3, 1.6, 2.8, 2.8, 1.5],
           "**Table 4** Prespecified fix arm (protocol Amendment 2)",
