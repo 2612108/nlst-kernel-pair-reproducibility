@@ -458,14 +458,15 @@ if __name__ == "__main__":
               "**Compliance with Ethical Standards**",
               "**Guarantor:** The scientific guarantor of this publication is Thanh-Nghia Nguyen.",
               "**Conflict of Interest:** The authors of this manuscript declare no relationships with any companies, whose products or services may be related to the subject matter of the article.",
-              "**Statistics and Biometry:** No complex statistical methods were necessary for this paper.",
+              "**Statistics and Biometry:** One of the authors (Quang-Tuyen Lai) has significant statistical expertise.",
               "**Informed Consent:** Written informed consent was not required for this study because it is a secondary analysis of publicly available, "
               "de-identified data from the National Lung Screening Trial, whose participants provided written informed consent at enrollment.",
               "**Ethical Approval:** Institutional Review Board approval was not required because the study used only publicly available, de-identified data, "
               "accessed under their public data-use terms.",
               "**Study subjects or cohorts overlap:** Some study subjects or cohorts have been previously reported in the NLST primary report (National Lung "
               "Screening Trial Research Team, N Engl J Med 2011), in the Sybil reconstruction study (Simon et al, Invest Radiol 2025) and in the LUNA25 challenge "
-              "report (Peeters et al, Radiol Artif Intell 2026).",
+              "report (Peeters et al, Radiol Artif Intell 2026). The same public cohorts are also used in other manuscripts by the authors that are currently under review; "
+              "the reproducibility question and analyses reported here are not part of those manuscripts.",
               "**Methodology:**", "• retrospective", "• observational", "• multicenter study",
               "**Data and code availability**",
               "All imaging data and annotations are public (NCI Imaging Data Commons; LUNA25 on Zenodo). The analysis code and the study protocol with its amendment "

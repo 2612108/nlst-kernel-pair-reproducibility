@@ -42,7 +42,4 @@ Build: `~/paper_fm/venv/bin/python manuscript/make_figures.py && ~/paper_fm/venv
 | 33 | Fix-arm results | ⏳ | 10 text placeholders + Table 4/S8 cells marked [[FIX_...]] (yellow). Fill automatically when results/fix_arm.json exists: re-run the build. Discussion sentence [[FIX_DISC]] is templated – re-read and edit by hand once results are in |
 | 34 | Blind mock review (paper-mock-review skill) | ⏳ | To run after the fix arm is filled, before submission |
 
-Open points for the user: confirm the "Statistics and Biometry" choice in the Disclosure Paragraph (template option "No complex statistical
-methods were necessary" copied from paper 3; bootstrap/McNemar/conformal may justify "One of the authors has significant statistical expertise"
-only if true); "Study subjects overlap" lists published reports only – the same public cohorts are used in the authors' manuscripts under review
-(papers 1–4); decide whether to mention them to the editor.
+Resolved 1/12/2026 (user): Statistics and Biometry = "One of the authors (Quang-Tuyen Lai) has significant statistical expertise"; cohort overlap sentence mentions the authors' manuscripts under review.
