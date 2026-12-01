@@ -25,9 +25,9 @@ Build: `~/paper_fm/venv/bin/python manuscript/make_figures.py && ~/paper_fm/venv
 | 14 | Ethics statement | ✅ | first sentence of Methods + title page (one standard sentence, user rule) |
 | 15 | Generative-AI declaration (Elsevier wording, before references) | ✅ | section "Declaration of generative AI and AI-assisted technologies in the writing process"; code help also stated in Methods |
 | 16 | Statistics expertise statement / cohort-overlap statement | n/a | European Radiology items; not requested by EJR → removed |
-| 17 | Tables/figures cited in order, self-contained legends | ✅ | 4 tables, 4 figures (figure number limit ⚠️ not confirmed); supplementary Methods S1–S7, Tables S1–S12 |
+| 17 | Tables/figures cited in order, self-contained legends | ✅ | 4 tables, 4 figures (figure number limit ⚠️ not confirmed); supplementary Methods S1–S8, Tables S1–S14 |
 | 18 | Figure files | ✅ | out/Figure_1–4 .tif (600 dpi, LZW) and .eps; from aggregate JSON only |
-| 19 | Reporting guideline | ⚠️ | GRRAS and CLAIM cited; a filled CLAIM 2024 checklist file is not yet made (recommended) |
+| 19 | Reporting guideline | ✅ | GRRAS and CLAIM 2024 cited; filled checklists out/CLAIM_2024_checklist.docx and out/GRRAS_checklist.docx (item wording abbreviated; CLAIM item list from the article body) |
 | 20 | US English, short sentences (advisor) | ✅ | text rewritten 01/12; long sentences split |
 | 21 | Numbers match results JSON | ✅ | every number filled by fill_values.py/build_docx.py from results/*.json (full_primary, secondary_*, fix_arm, fix_arm_extra, review_extra); fix-arm values cross-checked against fix_arm.json (script check, 01/12); hard-coded numbers are design facts only |
 | 22 | Fix-arm results | ✅ | no [[FIX_*]] left in any docx (text, tables, supplement); Results/Discussion/Conclusion hand-edited: prespecified result negative, A3 estimate exploratory, threshold shift 0.069 → 0.298, no benefit with LUNA25-derived thresholds |
@@ -36,3 +36,6 @@ Build: `~/paper_fm/venv/bin/python manuscript/make_figures.py && ~/paper_fm/venv
 | 25 | Indexing | ⚠️ | SCIE radiology journal; JIF/quartile from third-party site only (≈ 3.3, likely Q2) – check MJL/JCR |
 
 Remaining before submission: re-read the EJR guide in a browser (⚠️ items), confirm CRediT roles, make the repository public, run the Elsevier declarations tool, optional CLAIM checklist.
+
+
+Submission package (01/12/2026, build: make_figures.py, build_docx.py, build_package_extras.py): out/Cover_letter.docx, Title_page.docx, Manuscript.docx (+Manuscript.pdf for checking only), Highlights.docx, Supplementary.docx, Figure_1–4 (.tif 600 dpi LZW, .eps), CLAIM_2024_checklist.docx, GRRAS_checklist.docx, Huong_dan_nop_Bai7_EJR.docx. Not uploaded to Drive.

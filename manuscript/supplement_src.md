@@ -113,4 +113,13 @@ Operating-point sweep. For each model and for the mean diameter, the threshold w
 
 @TABLE S12
 
+# Methods S8. Size-category transitions and excluded pairs (descriptive)
+Size-category transitions. The four Lung-RADS size categories of the soft and the sharp member were cross-tabulated (Table S13). Categories changed in {{cat_any}} nodules, never by more than one category. The sharp member gave the lower category in {{cat_down}} and the higher in {{cat_up}}. Only {{cat_cnn_both}} of the {{n_flip_cnn}} CNN flips coincided with a category change, so the two rules flipped in different nodules.
+
+Excluded pairs. The {{ex_n}} nodules excluded by the alignment check came from {{n_qc_series}} series and held fewer cancers than the analyzed pairs ({{ex_mal}} vs {{an_mal}}). Their second series more often had non-uniform slice spacing ({{ex_nonuni}} nodules), and their median normalized cross-correlation was low (Table S14). No scores were computed for them.
+
+@TABLE S13
+
+@TABLE S14
+
 # References

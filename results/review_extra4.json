@@ -1,0 +1,183 @@
+{
+ "note": "descriptive, final pre-submission pass; not prespecified",
+ "matrix_soft_rows_sharp_cols": {
+  "categories": [
+   "2",
+   "3",
+   "4A",
+   "4B"
+  ],
+  "counts": [
+   [
+    716,
+    8,
+    0,
+    0
+   ],
+   [
+    32,
+    156,
+    2,
+    0
+   ],
+   [
+    0,
+    10,
+    210,
+    5
+   ],
+   [
+    0,
+    0,
+    8,
+    171
+   ]
+  ]
+ },
+ "any_change": {
+  "n": 65,
+  "N": 1318,
+  "rate": 0.04931714719271624,
+  "ci95": [
+   0.03755449906404894,
+   0.06329309568994189
+  ]
+ },
+ "any_change_malignant": {
+  "n": 20,
+  "N": 404,
+  "rate": 0.04950495049504951,
+  "ci95": [
+   0.026106269709402868,
+   0.07561524679227832
+  ]
+ },
+ "any_change_benign": {
+  "n": 45,
+  "N": 914,
+  "rate": 0.04923413566739606,
+  "ci95": [
+   0.034680184032999016,
+   0.06603992470341022
+  ]
+ },
+ "by_pair": {
+  "2<->3": 40,
+  "2<->4A": 0,
+  "2<->4B": 0,
+  "3<->4A": 12,
+  "3<->4B": 0,
+  "4A<->4B": 13
+ },
+ "jump_two_or_more": 0,
+ "upstaged_on_sharp": 15,
+ "downstaged_on_sharp": 50,
+ "cnn_flip_and_category_change": 4,
+ "cnn_flip_total": 53,
+ "boundary_2_vs_3plus": {
+  "n": 40,
+  "N": 1318,
+  "rate": 0.030349013657056147,
+  "ci95": [
+   0.02075277635777656,
+   0.041541526831004094
+  ]
+ },
+ "boundary_3_vs_4Aplus": {
+  "n": 12,
+  "N": 1318,
+  "rate": 0.009104704097116844,
+  "ci95": [
+   0.003843197540353574,
+   0.015420560601325184
+  ]
+ },
+ "boundary_4A_vs_4B": {
+  "n": 13,
+  "N": 1318,
+  "rate": 0.009863429438543247,
+  "ci95": [
+   0.004447410334336512,
+   0.01581675726113423
+  ]
+ },
+ "exclusion_characteristics": {
+  "analysed": {
+   "nodules": 1318,
+   "participants": 330,
+   "series": 481,
+   "malignant": 404,
+   "malignant_pct": 0.30652503793626706,
+   "vendor": {
+    "GE": 594,
+    "SE": 572,
+    "PH": 109,
+    "TO": 43
+   },
+   "slice_thickness_median": 2.0,
+   "slice_thickness_iqr": [
+    2.0,
+    2.5
+   ],
+   "annotation_diameter_median": 5.7821543160030675,
+   "annotation_diameter_iqr": [
+    4.495360791199682,
+    13.034718356726364
+   ],
+   "annotated_sharp": 1053,
+   "ncc0_median": 0.995116412639618,
+   "alt_nonuniform_spacing": 0
+  },
+  "excluded_misaligned": {
+   "nodules": 98,
+   "participants": 24,
+   "series": 27,
+   "malignant": 17,
+   "malignant_pct": 0.17346938775510204,
+   "vendor": {
+    "GE": 56,
+    "SE": 21,
+    "PH": 20,
+    "TO": 1
+   },
+   "slice_thickness_median": 2.5,
+   "slice_thickness_iqr": [
+    2.0,
+    2.5
+   ],
+   "annotation_diameter_median": 5.014726572792565,
+   "annotation_diameter_iqr": [
+    4.062215331158059,
+    8.304432002114542
+   ],
+   "annotated_sharp": 88,
+   "ncc0_median": 0.14384745806455612,
+   "alt_nonuniform_spacing": 21
+  },
+  "excluded_no_coverage": {
+   "nodules": 36,
+   "participants": 15,
+   "series": 16,
+   "malignant": 10,
+   "malignant_pct": 0.2777777777777778,
+   "vendor": {
+    "PH": 18,
+    "SE": 15,
+    "GE": 3
+   },
+   "slice_thickness_median": 1.65,
+   "slice_thickness_iqr": [
+    1.3,
+    2.0
+   ],
+   "annotation_diameter_median": 4.483890111796455,
+   "annotation_diameter_iqr": [
+    3.9176938551445613,
+    11.997824661206932
+   ],
+   "annotated_sharp": 30,
+   "ncc0_median": NaN,
+   "alt_nonuniform_spacing": 0
+  }
+ }
+}

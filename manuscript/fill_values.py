@@ -274,6 +274,12 @@ if RX3:
     V["awc_sig"] = ", ".join(lab for c, lab in (("<6", "< 6 mm"), ("6-<8", "6 to < 8 mm"), ("8-<15", "8 to < 15 mm"), (">=15", "≥ 15 mm")) if ac[c]["diff_ci95"][0] > 0)
     bg_ = RX3["benign_ge6"]; V.update(bg_N=bg_["N"], bg_cnn=rate(bg_["cnn"]), bg_size=rate(bg_["size"]), bg_D=dshort(bg_["D_cnn"]))
     q_ = RX3["second_size_measure"]; V.update(ss_F=pc(q_["flip_matched"]["rate"]), ss_D=dshort(q_["D_cnn_vs_matched"]), ss_rho=f2(q_["spearman_vs_segmenter"]))
+RX4 = J("review_extra4.json") if os.path.exists(f"{R}/review_extra4.json") else None
+if RX4:
+    V.update(cat_any=rate(RX4["any_change"]), cat_cnn_both=RX4["cnn_flip_and_category_change"], cat_down=RX4["downstaged_on_sharp"], cat_up=RX4["upstaged_on_sharp"],
+             cat_jump2=RX4["jump_two_or_more"])
+    ex = RX4["exclusion_characteristics"]; e_, a_ = ex["excluded_misaligned"], ex["analysed"]
+    V.update(ex_n=e_["nodules"], ex_mal=pc(e_["malignant_pct"], 0), an_mal=pc(a_["malignant_pct"], 0), ex_nonuni=e_["alt_nonuniform_spacing"])
 RX2 = J("review_extra2.json") if os.path.exists(f"{R}/review_extra2.json") else None
 if RX2:
     c = RX2["crossfit"]; V.update(cf_F=pc(c["flips"]["rate"]), cf_D=dshort(c["D"]), cf_sens=pc(c["sens_annotated"]),

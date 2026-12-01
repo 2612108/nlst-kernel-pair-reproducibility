@@ -125,7 +125,7 @@ def table(d, header, rows, widths, caption, foot, size=8.5):
     for w, gc in zip(widths, t._tbl.tblGrid.findall(qn("w:gridCol"))): gc.set(qn("w:w"), str(int(w * 567)))
     for ri, row in enumerate(t.rows):  # keep each table on one page: rows cannot split, every row but the last keeps with the next
         trPr = row._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
-        if ri < len(t.rows) - 1:
+        if True:  # last row too, so the footnote stays with the table
             for c in row.cells:
                 for pp_ in c.paragraphs: pp_.paragraph_format.keep_with_next = True
     p = para(d, foot, size=8.5, single=True); p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(12)
@@ -449,7 +449,36 @@ def ts12(d):
           f"{f2(q['auc_segmenter_diameter'])}), and its values are coarse (1-mm grid), which lowers flips. Participant-level bootstrap 95% CIs (2000 resamples). " + ABBR_MAIN, size=7.5)
 
 
-TABLES = {"S12": ts12, "S11": ts11, "1": table1, "2": table2, "3": table3, "4": table4, "S1": ts1, "S2": ts2, "S3": ts3, "S4": ts4, "S5": ts5, "S6": ts6, "S7": ts7, "S8": ts8, "S9": ts9, "S10": ts10}
+def ts13(d):
+    X = F.RX4; M = X["matrix_soft_rows_sharp_cols"]; c = M["categories"]
+    rows = [[f"Soft member, category {c[i]}"] + [str(v) for v in M["counts"][i]] + [str(sum(M["counts"][i]))] for i in range(4)]
+    rows.append(["Total"] + [str(sum(M["counts"][i][j] for i in range(4))) for j in range(4)] + [str(V["n"])])
+    b = X
+    table(d, ["", "Sharp: 2", "Sharp: 3", "Sharp: 4A", "Sharp: 4B", "Total"], rows, [5.0, 2.2, 2.2, 2.2, 2.2, 2.2],
+          f"**Table S13** Lung-RADS size category of the soft and the sharp member (primary pairs, n = {V['n']}; descriptive)",
+          f"Categories from the automatic mean diameter: 2, < 6 mm; 3, 6 to < 8 mm; 4A, 8 to < 15 mm; 4B, ≥ 15 mm (attenuation rules not applied). "
+          f"Changes across the 6-mm boundary (2 vs 3 or higher): {rate(b['boundary_2_vs_3plus'])}; across 8 mm: {rate(b['boundary_3_vs_4Aplus'])}; across 15 mm: "
+          f"{rate(b['boundary_4A_vs_4B'])}. Changes in malignant nodules: {rate(b['any_change_malignant'])}; in benign nodules: {rate(b['any_change_benign'])}. "
+          f"CNN flips that coincided with a category change: {b['cnn_flip_and_category_change']} of {b['cnn_flip_total']}", size=8)
+
+
+def ts14(d):
+    E = F.RX4["exclusion_characteristics"]; cols = [("analysed", "Analyzed"), ("excluded_misaligned", "Excluded: misaligned"), ("excluded_no_coverage", "Excluded: nodule not in second series")]
+    g = lambda k: E[k]; iq = lambda v, q: f"{v:.1f} ({q[0]:.1f}–{q[1]:.1f})"
+    rows = [["Nodules / participants / series"] + [f"{g(k)['nodules']} / {g(k)['participants']} / {g(k)['series']}" for k, _ in cols],
+            ["Malignant, n (%)"] + [f"{g(k)['malignant']} ({pc(g(k)['malignant_pct'])})" for k, _ in cols],
+            ["Scanner: GE / Siemens / Philips / Toshiba"] + [" / ".join(str(g(k)["vendor"].get(v, 0)) for v in ("GE", "SE", "PH", "TO")) for k, _ in cols],
+            ["Slice thickness (mm), median (IQR)"] + [iq(g(k)["slice_thickness_median"], g(k)["slice_thickness_iqr"]) for k, _ in cols],
+            ["Annotation diameter (mm), median (IQR)"] + [iq(g(k)["annotation_diameter_median"], g(k)["annotation_diameter_iqr"]) for k, _ in cols],
+            ["Annotated member sharp, n"] + [str(g(k)["annotated_sharp"]) for k, _ in cols],
+            ["Second series with non-uniform slice spacing, n"] + [str(g(k)["alt_nonuniform_spacing"]) for k, _ in cols],
+            ["Normalized cross-correlation, median"] + [f"{g(k)['ncc0_median']:.2f}" if g(k)["ncc0_median"] == g(k)["ncc0_median"] else "–" for k, _ in cols]]
+    table(d, ["Characteristic"] + [n for _, n in cols], rows, [6.0, 3.4, 3.4, 3.4],
+          "**Table S14** Primary-cohort pairs analyzed and excluded before scoring (image-only checks, Amendment 1)",
+          "Annotation diameter from the annotation collection. Excluded pairs were not scored. IQR, interquartile range", size=8)
+
+
+TABLES = {"S13": ts13, "S14": ts14, "S12": ts12, "S11": ts11, "1": table1, "2": table2, "3": table3, "4": table4, "S1": ts1, "S2": ts2, "S3": ts3, "S4": ts4, "S5": ts5, "S6": ts6, "S7": ts7, "S8": ts8, "S9": ts9, "S10": ts10}
 CAPTIONS = {
     1: "**Fig. 1** Study flowchart. Primary cohort: National Lung Screening Trial (NLST) nodules of participants not in LUNA25 with a second "
        "reconstruction of the same acquisition and a different kernel. Supportive cohorts: LUNA25 kernel pairs (scored out-of-fold) and NLST pairs with the "
@@ -564,16 +593,17 @@ if __name__ == "__main__":
 
     # ---------------- cover letter ----------------
     cl = new_doc(numbered=False)
-    for t in ["Dear Editor,",
+    for t in ["Dear Editor-in-Chief,",
               f"We submit the manuscript entitled “{B['TITLE'][0].strip()}” for consideration as a Research Article in the European Journal of Radiology.",
               "Nodule malignancy algorithms are increasingly proposed to rule out benign screen-detected nodules at a fixed threshold. Such algorithms are "
               "usually validated on one reconstruction, but the same CT acquisition is often reconstructed with both a soft and a sharp kernel. We used paired "
               "reconstructions of the same National Lung Screening Trial acquisitions as a natural experiment, in which only the kernel differs. We compared "
-              "how often the decision of a frozen algorithm changed with how often the 6-mm size decision of Lung-RADS changed. The protocol, the margin and the "
+              "how often the decision of a frozen algorithm changed with how often an automatic 6-mm size decision changed. The protocol, the margin and the "
               "thresholds were fixed before any second reconstruction was scored.",
               f"In {V['n']} paired nodules, the algorithm decision changed for {V['F_cnn_pc']} and the size decision for {V['F_lr6_pc']}; the prespecified "
               f"comparison was inconclusive. Single models of the ensemble changed {V['single_min']} to {V['single_max']} of decisions. The area under the curve "
-              f"was almost the same on both kernels ({V['auc_soft']} and {V['auc_sharp']}), yet decisions changed. Flips occurred near the threshold and mostly "
+              f"was almost the same on both kernels ({V['auc_soft']} and {V['auc_sharp']}), yet decisions changed. A public challenge model, added post hoc, "
+              f"changed {V['pub_F_pc']} of decisions, and flip rates of all models and of size depended on the operating point. Flips occurred near the threshold and mostly "
               "in benign nodules. Three prespecified fixes did not meet their success criteria. We report these inconclusive and negative results as they are, "
               "because they concern every site that sends a different reconstruction to such software.",
               "The study used only public, de-identified data. The manuscript has not been published and is not under consideration elsewhere. All authors "
