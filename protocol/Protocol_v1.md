@@ -191,3 +191,31 @@ Endpoints and decision rules (patient bootstrap 2000, seed 0; exact McNemar).
   at threshold by kernel family on T1; median |Delta logit| and ICC on T1 and T2; per-seed results.
 - Compute plan: one GPU job (unit p7_fix) queued behind every paper-6 and paper-7 unit; about 4–6 GPU hours. If the LUNA25 pair crop
   has not produced paired training images, A3 is not run and this is reported (no substitute data).
+
+### Amendment 3 — 2026-12-01, POST HOC public comparator, written after the primary, secondary and fix-arm results and BEFORE the public model scored any NLST or LUNA25 member
+Reason: three blind mock reviews asked for an established, externally developed malignancy model on the same pairs. Section 6 already listed
+the official LUNA25 baseline as an optional secondary model ("if it runs"); it was not run before submission drafting. This amendment fixes how
+it is run. It is post hoc with respect to the primary result and is labelled post hoc wherever reported. Nothing in sections 1–9 or
+Amendments 1–2 changes (primary endpoint, frozen thresholds in results/frozen.json, QC rule, analysed sets).
+
+Model. Official LUNA25 challenge baseline (DIAGNijmegen/luna25-baseline-public, commit eff2776, Apache-2.0 licence), weights released by the
+challenge organizers (results/LUNA25-baseline-3D-20250225 and -2D-20250225), code and weights unchanged. Index public model = 3D I3D;
+2D ResNet18 = supplementary. Training data of the released weights: the LUNA25 development set (NLST participants). Primary-cohort participants
+are not in LUNA25 (protocol 3.1), so the model never saw a primary-cohort participant. The organizers' train/validation split is not public,
+so the model is NOT out-of-fold for any LUNA25 nodule.
+Input. The challenge's own block-level extraction (dataloader.CTCaseDataset: extract_patch at the block centre, voxel coordinates, transform =
+identity, 64 px over 50 mm, clip -1000..400 HU, no rotation or translation), applied to the same native 64 x 128 x 128 blocks used by the other
+models (paper-1 block for the NLST original member, DICOM cut for the alternate member, LUNA25 block for the LUNA25 original member).
+The paper-1 blocks have identity direction; this is asserted. Output = sigmoid probability. No label is read in the scoring step.
+Operating point. Same rule as every other arm: threshold = 5th percentile of the 3D (and 2D) scores of the 745 malignant original members of the
+2617 independent NLST nodules (fixed 95% sensitivity). The scoring script computes it from the original members, writes results/frozen_pubbase.json
+(threshold + md5 of weights and code) and only then scores the alternate members.
+Endpoints (same code as the primary: participant bootstrap 2000, seed 0; exact McNemar).
+- NLST primary pairs (1,318): F_pub, D_pub = F_pub - F_LR6 with 95% CI and McNemar P; also D vs the frozen CNN; ICC(2,1)/LoA of logits;
+  AUC by kernel family; flips by label and logit distance. Reported as a post hoc secondary comparison (no Holm family change).
+- LUNA25 pairs (3,633): descriptive only. The original member may have been in the baseline's training data, so these flips are in-sample and are
+  not used for any comparison claim.
+- Operating-point sweep (CPU, post hoc, also asked by the reviewers): flip rate versus positive rate on the original members, for CNN, FMCIB,
+  CT-FM, the public model and the automatic mean diameter, positive rates 5–95% (threshold = quantile of each model's original-member scores
+  in the primary cohort), with participant-bootstrap 95% bands (2000, seed 0).
+Compute: one GPU job (unit p7_pubbase), started only when no p6_/p7_ unit is active; new data < 1 GB (scores only).
