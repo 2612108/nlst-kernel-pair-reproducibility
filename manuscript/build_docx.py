@@ -200,7 +200,7 @@ def table2(d):
           "radiologist record. Confidence intervals from participant-level bootstrap (2000 resamples); p from the exact McNemar test on discordant nodules, "
           "Holm-adjusted for the three secondary models. †Official LUNA25 challenge baseline (three-dimensional, released weights), added post hoc; "
           "unadjusted p. ICC(2,1) and mean difference (sharp minus soft) refer to logit scores; for the size comparator, to the "
-          "mean diameter. AUC, area under the receiver operating characteristic curve; " + ABBR_MAIN)
+          "mean diameter. " + ABBR_MAIN)
 
 
 def table3(d):

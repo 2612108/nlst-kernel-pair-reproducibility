@@ -272,6 +272,7 @@ if RX3:
     ac = RX3["auc_within_category"]
     V["awc_8"] = m(f"{ac['8-<15']['diff']:+.2f}")
     V["awc_sig"] = ", ".join(lab for c, lab in (("<6", "< 6 mm"), ("6-<8", "6 to < 8 mm"), ("8-<15", "8 to < 15 mm"), (">=15", "≥ 15 mm")) if ac[c]["diff_ci95"][0] > 0)
+    bg_ = RX3["benign_ge6"]; V.update(bg_N=bg_["N"], bg_cnn=rate(bg_["cnn"]), bg_size=rate(bg_["size"]), bg_D=dshort(bg_["D_cnn"]))
     q_ = RX3["second_size_measure"]; V.update(ss_F=pc(q_["flip_matched"]["rate"]), ss_D=dshort(q_["D_cnn_vs_matched"]), ss_rho=f2(q_["spearman_vs_segmenter"]))
 RX2 = J("review_extra2.json") if os.path.exists(f"{R}/review_extra2.json") else None
 if RX2:

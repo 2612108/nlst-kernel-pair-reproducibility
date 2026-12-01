@@ -75,5 +75,9 @@ out["second_size_measure"] = dict(method="2 x max Euclidean distance inside > -4
     spearman_vs_segmenter=float(pd.Series(Sa_o).corr(pd.Series(D), method="spearman")),
     icc_members=icc21(Sa_o, Sa_a), median_abs_member_diff_mm=float(np.median(np.abs(d))),
     auc_annotated=float(roc_auc_score(y, Sa_o)), auc_segmenter_diameter=float(roc_auc_score(y, D)))
+# 5 benign nodules >= 6 mm on the annotated member (where a rule-out could change management)
+bg = ben & (D >= 6)
+out["benign_ge6"] = dict(N=int(bg.sum()), cnn=bt.rate(fl["cnn"], bg), size=bt.rate(fl["size"], bg), pub3d=bt.rate(fl["pub3d"], bg),
+                         D_cnn=bt.diff(fl["cnn"], fl["size"], bg))
 json.dump(out, open(f"{P7}/results/review_extra3.json", "w"), indent=1)
 print(json.dumps(out, indent=1)[:4000])

@@ -339,5 +339,49 @@
   "median_abs_member_diff_mm": 0.0,
   "auc_annotated": 0.7138353879151591,
   "auc_segmenter_diameter": 0.9293511818359079
+ },
+ "benign_ge6": {
+  "N": 201,
+  "cnn": {
+   "n": 14,
+   "N": 201,
+   "rate": 0.06965174129353234,
+   "ci95": [
+    0.040229885057471264,
+    0.10552833612506979
+   ]
+  },
+  "size": {
+   "n": 8,
+   "N": 201,
+   "rate": 0.03980099502487562,
+   "ci95": [
+    0.01530418004765358,
+    0.06818181818181818
+   ]
+  },
+  "pub3d": {
+   "n": 16,
+   "N": 201,
+   "rate": 0.07960199004975124,
+   "ci95": [
+    0.043473555430077165,
+    0.11834514170040485
+   ]
+  },
+  "D_cnn": {
+   "N": 201,
+   "D": 0.02985074626865672,
+   "ci95": [
+    -0.011051258440761203,
+    0.070979262672811
+   ],
+   "mcnemar_discordant_ai_only": 13,
+   "mcnemar_discordant_size_only": 7,
+   "mcnemar_exact_p": 0.26317596435546875,
+   "noninferior_margin_2pp": false,
+   "equivalence_within_2pp": false,
+   "direction": "no significant difference"
+  }
  }
 }
