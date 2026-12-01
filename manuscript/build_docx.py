@@ -18,7 +18,7 @@ import refs
 
 OUT = f"{H}/out"; FIG = f"{H}/figures"; os.makedirs(OUT, exist_ok=True)
 V, FX, FIXV = F.V, F.FX, F.FIXV
-pc, f3, pfmt, rate, dshort, m = F.pc, F.f3, F.pfmt, F.rate, F.dshort, F.m
+pc, f3, f2, pfmt, rate, dshort, m = F.pc, F.f3, F.f2, F.pfmt, F.rate, F.dshort, F.m
 FIXPH = lambda k: FIXV.get(k, "[[FIX_pending]]")  # tables: short marker until results/fix_arm.json exists
 
 
@@ -123,6 +123,11 @@ def table(d, header, rows, widths, caption, foot, size=8.5):
         tcPr = c._tc.get_or_add_tcPr(); bb = OxmlElement("w:tcBorders"); bt = OxmlElement("w:bottom")
         bt.set(qn("w:val"), "single"); bt.set(qn("w:sz"), "6"); bt.set(qn("w:color"), "000000"); bb.append(bt); tcPr.append(bb)
     for w, gc in zip(widths, t._tbl.tblGrid.findall(qn("w:gridCol"))): gc.set(qn("w:w"), str(int(w * 567)))
+    for ri, row in enumerate(t.rows):  # keep each table on one page: rows cannot split, every row but the last keeps with the next
+        trPr = row._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
+        if ri < len(t.rows) - 1:
+            for c in row.cells:
+                for pp_ in c.paragraphs: pp_.paragraph_format.keep_with_next = True
     p = para(d, foot, size=8.5, single=True); p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(12)
 
 
@@ -195,7 +200,7 @@ def table2(d):
           "radiologist record. Confidence intervals from participant-level bootstrap (2000 resamples); p from the exact McNemar test on discordant nodules, "
           "Holm-adjusted for the three secondary models. †Official LUNA25 challenge baseline (three-dimensional, released weights), added post hoc; "
           "unadjusted p. ICC(2,1) and mean difference (sharp minus soft) refer to logit scores; for the size comparator, to the "
-          "mean diameter. " + ABBR_MAIN)
+          "mean diameter. AUC, area under the receiver operating characteristic curve; " + ABBR_MAIN)
 
 
 def table3(d):
@@ -219,7 +224,7 @@ def table3(d):
           "**Table 3** Supportive cohorts",
           "LUNA25 pairs were scored only by fold models that had not been trained on the participant. Thickness pairs share the kernel and differ in slice "
           "thickness (mostly 2 mm versus 5 mm); this substudy was descriptive. Differences are sharp minus soft (LUNA25) and thick minus thin (thickness pairs). "
-          "Flip counts are n of N (%) [95% CI]. AUC, area under the receiver operating characteristic curve; " + ABBR_MAIN)
+          "Flip counts are n of N (%) [95% CI]. Other abbreviations as in Table 2")
 
 
 def table4(d):
@@ -237,7 +242,7 @@ def table4(d):
           "**Table 4** Prespecified fix arm (protocol Amendment 2)",
           "All arms start from the 15 frozen CNN models and were trained on LUNA25 only. Each arm has its own 95%-sensitivity threshold. Fewer flips required "
           "an upper 95% confidence bound below 0 and a Holm-adjusted p < 0.05; safety required a lower 95% bound of the change in AUC above −0.01 in both test "
-          "sets. AUC, area under the receiver operating characteristic curve; CNN, convolutional neural network; NLST, National Lung Screening Trial; pp, percentage points", size=8)
+          "sets. Abbreviations as in Tables 2 and 3", size=8)
 
 
 # ---------------- ESM tables ----------------
@@ -258,11 +263,13 @@ def ts2(d):
                one_nodule_per_patient_random="One random nodule per participant")
     rows = [["Primary analysis", V["n"], dci(pr), f"{pr['mcnemar_discordant_ai_only']} / {pr['mcnemar_discordant_size_only']}", pp(pr)]]
     for k, n in lab.items():
-        r = sa[k]; rows.append([n, r["N"], dci(r) if "ci95" in r else f"{F.ppn(r['D'])} (–)", f"{r['mcnemar_discordant_ai_only']} / {r['mcnemar_discordant_size_only']}", pp(r)])
+        r = sa[k]
+        if k == "one_nodule_per_patient_random" and F.RX3: r = dict(r, ci95=F.RX3["one_nodule_per_participant"]["ci95"])
+        rows.append([n, r["N"], dci(r) if "ci95" in r else f"{F.ppn(r['D'])} (–)", f"{r['mcnemar_discordant_ai_only']} / {r['mcnemar_discordant_size_only']}", pp(r)])
     pk = FP["pipeline_checks"]
     table(d, ["Analysis", "Nodules", "D, pp (95% CI)", "Discordant: CNN only / size only", "p"], rows, [6, 2, 3.5, 3.5, 2],
           "**Table S2** Sensitivity analyses of the primary endpoint",
-          f"No analyzed second series had non-uniform slice spacing, so that analysis equals the primary one. The one-nodule analysis has no bootstrap CI. "
+          f"No analyzed second series had non-uniform slice spacing, so that analysis equals the primary one. The one-nodule CI is a bootstrap over the selected nodules (one per participant). "
           f"Pipeline checks: the model inputs of all re-processed annotated members equaled the threshold-setting arrays (fraction equal, "
           f"{pk['P1b_cnn_equal_frac']:.2f}); the largest absolute probability difference against the frozen scores was {pk['P3_cnn_maxabs']:.1e} (CNN), "
           f"{pk['P3_fmcib_maxabs']:.1e} (FMCIB) and {pk['P3_ctfm_maxabs']:.1e} (CT-FM). " + ABBR_MAIN)
@@ -417,27 +424,45 @@ def ts11(d):
           "AUC, area under the receiver operating characteristic curve; " + ABBR_MAIN, size=7.5)
 
 
-TABLES = {"S11": ts11, "1": table1, "2": table2, "3": table3, "4": table4, "S1": ts1, "S2": ts2, "S3": ts3, "S4": ts4, "S5": ts5, "S6": ts6, "S7": ts7, "S8": ts8, "S9": ts9, "S10": ts10}
+def ts12(d):
+    X = F.RX3; rows = []; nm = dict(cnn="CNN", fmcib="FMCIB probe", ctfm="CT-FM probe", pub3d="LUNA25 baseline (public)", size="Size ≥ 6 mm")
+    rows.append(["§a Flips reweighted to a malignancy prevalence of 1% / 2% / 4%", "", "", ""])
+    for k in ("cnn", "fmcib", "ctfm", "pub3d", "size"):
+        r = [X["prevalence_reweighted"][p][k] for p in ("0.01", "0.02", "0.04")]
+        dd = r[0]
+        rows.append([f"  {nm[k]}", " / ".join(pc(v["rate"]) for v in r), f"{pc(r[0]['rate'])} ({ci_pc(r[0]['ci95'])})",
+                     "Reference" if k == "size" else f"{F.ppn(dd['D_vs_size'])} ({F.ppn(dd['D_ci95'][0], sign=False)}, {F.ppn(dd['D_ci95'][1], sign=False)})"])
+    rows.append(["§b AUC within size categories (annotated member)", "CNN (95% CI)", "Mean diameter (95% CI)", "Difference (95% CI)"])
+    for c, v in X["auc_within_category"].items():
+        lab = {"<6": "< 6 mm", "6-<8": "6 to < 8 mm", "8-<15": "8 to < 15 mm", ">=15": "≥ 15 mm"}[c]
+        rows.append([f"  {lab} (n = {v['n']}; {v['malignant']} malignant)", f"{f2(v['cnn'])} ({f2(v['cnn_ci95'][0])}, {f2(v['cnn_ci95'][1])})",
+                     f"{f2(v['diameter'])} ({f2(v['diameter_ci95'][0])}, {f2(v['diameter_ci95'][1])})", F.m(f"{v['diff']:+.2f}") + f" ({f2(v['diff_ci95'][0])}, {f2(v['diff_ci95'][1])})"])
+    q = X["second_size_measure"]
+    rows.append(["§c Second, rule-based size measure", "Flips", "D, CNN minus measure, pp (95% CI)", ""])
+    rows.append(["  Cut-off 6 mm", rate(q["flip_6mm"]), dci(q["D_cnn_vs_6mm"]), ""])
+    rows.append([f"  Cut-off {q['cut_matched_mm']:.1f} mm (positive rate of the 6-mm rule)", rate(q["flip_matched"]), dci(q["D_cnn_vs_matched"]), ""])
+    table(d, ["Analysis", "1% / 2% / 4%", "At 1% (95% CI)", "D vs size at 1%, pp (95% CI)"], rows, [5.6, 3.6, 3.4, 3.6],
+          f"**Table S12** Sensitivity analyses: prevalence reweighting, within-category discrimination and a second size measure (primary pairs, n = {V['n']}; exploratory)",
+          "a: flip rate = prevalence × flip rate in malignant nodules + (1 − prevalence) × flip rate in benign nodules, each model at its frozen threshold. "
+          "b: frozen CNN and segmenter mean diameter. c: diameter of the largest sphere inside the region above −400 HU at the block center (Euclidean distance "
+          f"transform on the 1-mm grid; no learning). It agreed poorly with the segmenter (Spearman {q['spearman_vs_segmenter']:.2f}; AUC {f2(q['auc_annotated'])} vs "
+          f"{f2(q['auc_segmenter_diameter'])}), and its values are coarse (1-mm grid), which lowers flips. Participant-level bootstrap 95% CIs (2000 resamples). " + ABBR_MAIN, size=7.5)
+
+
+TABLES = {"S12": ts12, "S11": ts11, "1": table1, "2": table2, "3": table3, "4": table4, "S1": ts1, "S2": ts2, "S3": ts3, "S4": ts4, "S5": ts5, "S6": ts6, "S7": ts7, "S8": ts8, "S9": ts9, "S10": ts10}
 CAPTIONS = {
-    1: "**Fig. 1** Study flowchart. The primary cohort comprised National Lung Screening Trial (NLST) nodules of participants not included in LUNA25 "
-       "whose examination also held a second reconstruction of the same acquisition with a different kernel. Secondary cohorts were LUNA25 nodules with such a "
-       "pair (scored out-of-fold) and NLST nodules with a second reconstruction of the same kernel but a different slice thickness. Before scoring, pairs were "
-       "excluded when the second series did not contain the nodule or the two members were not aligned (image-only check).",
-    2: "**Fig. 2** Difference in decision-flip proportion between each model and the size decision (mean diameter ≥ 6 mm), in percentage points (pp), "
-       "with 95% confidence intervals from participant-level bootstrap. The diamond marks the prespecified primary endpoint; the dashed line marks the "
-       "non-inferiority margin of +2 pp. Values above 0 mean that the model decision changed more often between reconstructions than the size decision. For "
-       "the Brock model and the four-category comparison, the size decision of the same nodules is the reference. The public LUNA25 baseline row is post hoc. Vendor rows are exploratory and unadjusted; the thickness row is descriptive. CNN, convolutional neural network; CT-FM, "
-       "CT foundation model; FMCIB, foundation model for cancer imaging biomarkers; NLST, National Lung Screening Trial",
-    3: "**Fig. 3** Where decision flips occurred. **a** Flip proportion by size category of the annotated member in the primary cohort for the convolutional "
-       "neural network (CNN), the size decision (mean diameter ≥ 6 mm) and the four size categories. **b** Flip proportion by distance of the CNN logit "
-       f"from the threshold on the annotated member (left) and by reference label (right). **c** Agreement of logit scores between the two members: mean "
-       "difference (dot) and 95% limits of agreement (bars) in the primary cohort for the CNN and the two foundation-model probes, and for the CNN in the "
-       "LUNA25 kernel pairs and the NLST thickness pairs. CT-FM, CT foundation model; FMCIB, foundation model for cancer imaging biomarkers; "
-       "NLST, National Lung Screening Trial",
-    4: "**Fig. 4** Decision-flip proportion against the positive rate on the annotated member (primary cohort; post hoc). The threshold of each model "
-       "(**a** CNN, **b** FMCIB probe, **c** CT-FM probe, **d** public LUNA25 challenge baseline) and of the mean diameter (orange, every panel) was varied. "
-       "Shaded bands are participant-level bootstrap 95% confidence intervals. Dots mark each model at its 95%-sensitivity threshold; squares mark the 6-mm size rule. CNN, convolutional neural network; CT-FM, CT foundation model; "
-       "FMCIB, foundation model for cancer imaging biomarkers",
+    1: "**Fig. 1** Study flowchart. Primary cohort: National Lung Screening Trial (NLST) nodules of participants not in LUNA25 with a second "
+       "reconstruction of the same acquisition and a different kernel. Supportive cohorts: LUNA25 kernel pairs (scored out-of-fold) and NLST pairs with the "
+       "same kernel but a different slice thickness. Pairs were excluded before scoring when the second series missed the nodule or was misaligned.",
+    2: "**Fig. 2** Difference in flip proportion (D) between each model and the size decision (mean diameter ≥ 6 mm), in percentage points (pp), with "
+       "participant-level bootstrap 95% confidence intervals. Diamond, primary endpoint; dashed line, non-inferiority margin (+2 pp). Values above 0 mean "
+       "more flips than size. The public-model row is post hoc, vendor rows are exploratory and the thickness row is descriptive. CNN, convolutional neural "
+       "network; CT-FM, CT foundation model; FMCIB, foundation model for cancer imaging biomarkers",
+    3: "**Fig. 3** Where flips occurred (primary cohort). **a** By size category of the annotated member. **b** By distance of the CNN logit from the "
+       "threshold (left) and by label (right). **c** Logit agreement between members: mean difference and 95% limits of agreement. Abbreviations as in Fig. 2",
+    4: "**Fig. 4** Flip proportion against the positive rate on the annotated member, with the threshold varied (primary cohort; post hoc): **a** CNN, "
+       "**b** FMCIB, **c** CT-FM, **d** public LUNA25 baseline, each with the mean diameter (orange). Bands, bootstrap 95% confidence intervals; dots, "
+       "95%-sensitivity thresholds; squares, the 6-mm rule. Abbreviations as in Fig. 2",
 }
 
 

@@ -263,6 +263,16 @@ if RX:
     V.update(sv_n=sv["n"], sv_icc=f2(sv["icc21"]), sv_mad=f"{sv['median_abs_diff']:.1f}", sv_bias=m(f"{sv['mean_diff_2_minus_1']:+.1f}"),
              sv_agree6=pc(RX["size_vs_reference"]["radiologist_ge6_agreement"]))
     ld = RX["logit_distance"]; V.update(ld_mal=ld["gt1_malignant"], ld_ben=ld["gt1_benign"], ld_med_mal=f2(ld["median_malignant"]), ld_med_ben=f2(ld["median_benign"]))
+RX3 = J("review_extra3.json") if os.path.exists(f"{R}/review_extra3.json") else None
+if RX3:
+    o_ = RX3["one_nodule_per_participant"]; V["sa_onepp"] = f"{ppn(o_['D'])} pp; {ci_pp(o_['ci95'])}; {pfmt(o_['mcnemar_exact_p'])}"
+    pw = RX3["prevalence_reweighted"]["0.01"]
+    V.update(pw_cnn=pc(pw["cnn"]["rate"]), pw_size=pc(pw["size"]["rate"]), pw_pub=pc(pw["pub3d"]["rate"]),
+             pw_D=f"{ppn(pw['cnn']['D_vs_size'])} pp; {ci_pp(pw['cnn']['D_ci95'])}", pw_Dpub=f"{ppn(pw['pub3d']['D_vs_size'])} pp; {ci_pp(pw['pub3d']['D_ci95'])}")
+    ac = RX3["auc_within_category"]
+    V["awc_8"] = m(f"{ac['8-<15']['diff']:+.2f}")
+    V["awc_sig"] = ", ".join(lab for c, lab in (("<6", "< 6 mm"), ("6-<8", "6 to < 8 mm"), ("8-<15", "8 to < 15 mm"), (">=15", "≥ 15 mm")) if ac[c]["diff_ci95"][0] > 0)
+    q_ = RX3["second_size_measure"]; V.update(ss_F=pc(q_["flip_matched"]["rate"]), ss_D=dshort(q_["D_cnn_vs_matched"]), ss_rho=f2(q_["spearman_vs_segmenter"]))
 RX2 = J("review_extra2.json") if os.path.exists(f"{R}/review_extra2.json") else None
 if RX2:
     c = RX2["crossfit"]; V.update(cf_F=pc(c["flips"]["rate"]), cf_D=dshort(c["D"]), cf_sens=pc(c["sens_annotated"]),

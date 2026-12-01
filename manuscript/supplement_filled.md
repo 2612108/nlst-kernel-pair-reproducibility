@@ -78,7 +78,7 @@ Operating points. For size cut-offs of 4 to 10 mm, the CNN threshold was set to 
 
 Cluster-aware test. A participant-level bootstrap test of the primary D (2000 resamples) gave *p* = 0.19; the half-width of the 95% CI was 1.4 pp.
 
-Discrimination of the diameter. On the annotated members of the primary pairs, the AUC was 0.921 for the CNN and 0.929 for the mean diameter. Within the four size categories (744, 172, 226 and 176 nodules), the AUC ranged from 0.68 to 0.80 for the CNN and from 0.56 to 0.65 for the diameter (no confidence intervals; exploratory). The pooled AUC on the annotated members is lower than the AUC within each kernel family because the annotated members mix soft and sharp reconstructions, whose scores are shifted (mean sharp-minus-soft logit difference, +0.13).
+Discrimination of the diameter. On the annotated members of the primary pairs, the AUC was 0.921 for the CNN and 0.929 for the mean diameter. Within the four size categories (744, 172, 226 and 176 nodules), the AUC ranged from 0.68 to 0.80 for the CNN and from 0.56 to 0.65 for the diameter (confidence intervals in Table S12b; exploratory). The pooled AUC on the annotated members is lower than the AUC within each kernel family because the annotated members mix soft and sharp reconstructions, whose scores are shifted (mean sharp-minus-soft logit difference, +0.13).
 
 Single models. Each of the 15 fold models and each of the three per-seed ensembles received its own threshold by the 95%-sensitivity rule on the 2613 in-volume independent NLST nodules (Table S10).
 
@@ -87,6 +87,14 @@ LUNA25 pair composition. In LUNA25, a pair with one soft and one sharp member wa
 Size comparator against radiologists. For the 303 nodules linked to the NLST radiologist record, the automatic long axis agreed moderately with the recorded diameter (ICC, 0.69; median absolute difference, 1.6 mm; mean difference, +2.1 mm), and the ≥ 6 mm decision agreed in 85.5%.
 
 Logit distance. The 914 nodules with a CNN logit more than 1 from the threshold were 368 malignant and 546 benign; the equality of this count with the number of benign nodules is a coincidence. The median distance was 3.63 for malignant and 1.19 for benign nodules.
+
+Prevalence reweighting. The primary cohort is enriched with cancers (31%). Flip rates were reweighted to a malignancy prevalence of 1%, 2% and 4%, as the prevalence-weighted mean of the flip rates in malignant and benign nodules (Table S12a). At 1%, flips were 5.0% for the CNN, 3.9% for size (D, +1.09 pp; 95% CI: −0.87, 2.95) and 7.9% for the public model (D, +4.03 pp; 95% CI: 2.00, 6.12).
+
+Within-category discrimination. Participant-level bootstrap 95% CIs were added for the AUC of the CNN and of the mean diameter within each size category (Table S12b).
+
+Second size measure. A rule-based measure without learning was computed on both members: the diameter of the largest sphere inside the region above −400 HU at the block center. Its cut-off was set to the positive rate of the 6-mm rule. It flipped in 1.7% (CNN minus measure, +2.35 pp; 95% CI: 1.02, 3.69). It agreed poorly with the segmenter (Spearman, 0.49) and takes coarse values, so it is not a validated size tool (Table S12c).
+
+One nodule per participant. The CI of D in this analysis is a bootstrap over the selected nodules (Table S2).
 
 @TABLE S9
 
@@ -102,5 +110,7 @@ Threshold and endpoints. The threshold was the 5th percentile of the scores of t
 Operating-point sweep. For each model and for the mean diameter, the threshold was set to the quantile of the annotated-member scores that gave a positive rate of 5% to 95% (steps of 2.5%). The flip proportion at each point received a participant-level bootstrap 95% CI (2000 resamples); the thresholds were held fixed within the bootstrap (Fig. 4). After an internal review, each model was also compared with a size cut-off giving the same positive rate as the model's 95%-sensitivity threshold (same bootstrap and McNemar test).
 
 @TABLE S11
+
+@TABLE S12
 
 # References

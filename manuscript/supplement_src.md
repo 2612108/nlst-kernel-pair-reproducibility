@@ -78,7 +78,7 @@ Operating points. For size cut-offs of 4 to 10 mm, the CNN threshold was set to 
 
 Cluster-aware test. A participant-level bootstrap test of the primary D (2000 resamples) gave {{bp_p}}; the half-width of the 95% CI was {{bp_hw}} pp.
 
-Discrimination of the diameter. On the annotated members of the primary pairs, the AUC was {{auc_cnn_all}} for the CNN and {{auc_diam_all}} for the mean diameter. Within the four size categories ({{cat_ns}} nodules), the AUC ranged from {{auc_cnn_cat}} for the CNN and from {{auc_diam_cat}} for the diameter (no confidence intervals; exploratory). The pooled AUC on the annotated members is lower than the AUC within each kernel family because the annotated members mix soft and sharp reconstructions, whose scores are shifted (mean sharp-minus-soft logit difference, {{bias_cnn}}).
+Discrimination of the diameter. On the annotated members of the primary pairs, the AUC was {{auc_cnn_all}} for the CNN and {{auc_diam_all}} for the mean diameter. Within the four size categories ({{cat_ns}} nodules), the AUC ranged from {{auc_cnn_cat}} for the CNN and from {{auc_diam_cat}} for the diameter (confidence intervals in Table S12b; exploratory). The pooled AUC on the annotated members is lower than the AUC within each kernel family because the annotated members mix soft and sharp reconstructions, whose scores are shifted (mean sharp-minus-soft logit difference, {{bias_cnn}}).
 
 Single models. Each of the 15 fold models and each of the three per-seed ensembles received its own threshold by the 95%-sensitivity rule on the {{cc_indep}} in-volume independent NLST nodules (Table S10).
 
@@ -87,6 +87,14 @@ LUNA25 pair composition. In LUNA25, a pair with one soft and one sharp member wa
 Size comparator against radiologists. For the {{sv_n}} nodules linked to the NLST radiologist record, the automatic long axis agreed moderately with the recorded diameter (ICC, {{sv_icc}}; median absolute difference, {{sv_mad}} mm; mean difference, {{sv_bias}} mm), and the ≥ 6 mm decision agreed in {{sv_agree6}}.
 
 Logit distance. The {{far_N}} nodules with a CNN logit more than 1 from the threshold were {{ld_mal}} malignant and {{ld_ben}} benign; the equality of this count with the number of benign nodules is a coincidence. The median distance was {{ld_med_mal}} for malignant and {{ld_med_ben}} for benign nodules.
+
+Prevalence reweighting. The primary cohort is enriched with cancers (31%). Flip rates were reweighted to a malignancy prevalence of 1%, 2% and 4%, as the prevalence-weighted mean of the flip rates in malignant and benign nodules (Table S12a). At 1%, flips were {{pw_cnn}} for the CNN, {{pw_size}} for size (D, {{pw_D}}) and {{pw_pub}} for the public model (D, {{pw_Dpub}}).
+
+Within-category discrimination. Participant-level bootstrap 95% CIs were added for the AUC of the CNN and of the mean diameter within each size category (Table S12b).
+
+Second size measure. A rule-based measure without learning was computed on both members: the diameter of the largest sphere inside the region above −400 HU at the block center. Its cut-off was set to the positive rate of the 6-mm rule. It flipped in {{ss_F}} (CNN minus measure, {{ss_D}}). It agreed poorly with the segmenter (Spearman, {{ss_rho}}) and takes coarse values, so it is not a validated size tool (Table S12c).
+
+One nodule per participant. The CI of D in this analysis is a bootstrap over the selected nodules (Table S2).
 
 @TABLE S9
 
@@ -102,5 +110,7 @@ Threshold and endpoints. The threshold was the 5th percentile of the scores of t
 Operating-point sweep. For each model and for the mean diameter, the threshold was set to the quantile of the annotated-member scores that gave a positive rate of 5% to 95% (steps of 2.5%). The flip proportion at each point received a participant-level bootstrap 95% CI (2000 resamples); the thresholds were held fixed within the bootstrap (Fig. 4). After an internal review, each model was also compared with a size cut-off giving the same positive rate as the model's 95%-sensitivity threshold (same bootstrap and McNemar test).
 
 @TABLE S11
+
+@TABLE S12
 
 # References
