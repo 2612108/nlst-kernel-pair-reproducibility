@@ -23,3 +23,9 @@ pylib/
 __pycache__/
 logs/*.log
 logs/
+
+# manuscript build outputs (regenerable)
+manuscript/out/
+manuscript/figures/*.tif
+manuscript/figures/*.eps
+manuscript/__pycache__/

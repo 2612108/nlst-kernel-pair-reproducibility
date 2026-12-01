@@ -1,0 +1,134 @@
+{
+ "note": "analysed sets after Amendment-1 QC; age/sex/smoking from the NLST participant table (cigsmok 1 = current)",
+ "primary": {
+  "participants": 330,
+  "participants_found_in_nlst_table": 330,
+  "age_mean": 62.912121212121214,
+  "age_sd": 5.346490345321741,
+  "men": 201,
+  "women": 129,
+  "current_smokers": 171,
+  "former_smokers": 159,
+  "participants_with_malignant_nodule": 185,
+  "nodules": 1318,
+  "malignant": 404,
+  "benign": 914,
+  "nodules_per_participant": {
+   "median": 3.0,
+   "q1": 2.0,
+   "q3": 5.0
+  },
+  "diameter_orig_mm_benign": {
+   "median": 4.6,
+   "q1": 3.8,
+   "q3": 5.7
+  },
+  "diameter_orig_mm_malignant": {
+   "median": 12.3,
+   "q1": 8.975,
+   "q3": 19.6
+  },
+  "slice_thickness_mm": {
+   "median": 2.0,
+   "q1": 2.0,
+   "q3": 2.5
+  },
+  "vendor": {
+   "GE": 594,
+   "SE": 572,
+   "PH": 109,
+   "TO": 43
+  },
+  "annotated_member_family": {
+   "sharp": 1053,
+   "soft": 265
+  }
+ },
+ "luna25": {
+  "participants": 1268,
+  "participants_found_in_nlst_table": 1268,
+  "age_mean": 62.230283911671926,
+  "age_sd": 5.057893492427003,
+  "men": 733,
+  "women": 535,
+  "current_smokers": 629,
+  "former_smokers": 639,
+  "participants_with_malignant_nodule": 169,
+  "nodules": 3633,
+  "malignant": 269,
+  "benign": 3364,
+  "nodules_per_participant": {
+   "median": 2.0,
+   "q1": 1.0,
+   "q3": 3.0
+  },
+  "diameter_orig_mm_benign": {
+   "median": 6.6,
+   "q1": 5.5,
+   "q3": 8.6
+  },
+  "diameter_orig_mm_malignant": {
+   "median": 11.9,
+   "q1": 8.8,
+   "q3": 18.3
+  },
+  "slice_thickness_mm": {
+   "median": 2.0,
+   "q1": 2.0,
+   "q3": 2.5
+  },
+  "vendor": {
+   "SE": 1779,
+   "GE": 1428,
+   "PH": 342,
+   "TO": 84
+  },
+  "annotated_member_family": {
+   "soft": 2784,
+   "sharp": 836,
+   "other": 13
+  }
+ },
+ "thickness": {
+  "participants": 70,
+  "participants_found_in_nlst_table": 70,
+  "age_mean": 63.18571428571428,
+  "age_sd": 5.8017809787926256,
+  "men": 43,
+  "women": 27,
+  "current_smokers": 29,
+  "former_smokers": 41,
+  "participants_with_malignant_nodule": 39,
+  "nodules": 279,
+  "malignant": 74,
+  "benign": 205,
+  "nodules_per_participant": {
+   "median": 3.0,
+   "q1": 2.0,
+   "q3": 5.75
+  },
+  "diameter_orig_mm_benign": {
+   "median": 4.8,
+   "q1": 4.0,
+   "q3": 5.9
+  },
+  "diameter_orig_mm_malignant": {
+   "median": 14.149999999999999,
+   "q1": 9.325000000000001,
+   "q3": 19.45
+  },
+  "slice_thickness_mm": {
+   "median": 2.0,
+   "q1": 2.0,
+   "q3": 5.0
+  },
+  "vendor": {
+   "SE": 228,
+   "GE": 51
+  },
+  "annotated_member_family": {
+   "sharp": 230,
+   "soft": 49
+  }
+ }
+}
