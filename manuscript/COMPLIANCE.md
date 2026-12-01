@@ -10,8 +10,8 @@ Build: `~/paper_fm/venv/bin/python manuscript/make_figures.py && ~/paper_fm/venv
 | # | Requirement | Status | Where / value |
 |---|---|---|---|
 | 1 | Word files; pages and lines numbered | ✅ | out/Manuscript.docx (line numbers), Supplementary.docx, Title_page.docx, Highlights.docx, Cover_letter.docx |
-| 2 | Research paper ≤ 4,000 words including abstract and legends | ✅ ⚠️ | abstract 232 + main text 2,856 + figure legends 321 = 3,409; with table titles/footnotes 3,860 (build prints both); manuscript renders to 20 pages, supplement 13 |
-| 3 | Abstract ≤ 250 words; Purpose / Methods / Results / Conclusion | ✅ ⚠️ | 232 words (heading wording to re-check against the guide) |
+| 2 | Research paper ≤ 4,000 words including abstract and legends | ✅ ⚠️ | abstract 248 + main text 3,241 + figure legends 390 = 3,879; with table titles/footnotes 4,342 (build prints both); manuscript 21 pages, supplement 15 |
+| 3 | Abstract ≤ 250 words; Purpose / Methods / Results / Conclusion | ✅ ⚠️ | 248 words (heading wording to re-check against the guide) |
 | 4 | Highlights: separate file, 3–5 bullets, ≤ 85 characters incl. spaces | ✅ | out/Highlights.docx; 5 bullets, 60–81 characters, numbers filled from results |
 | 5 | Keywords | ✅ | 5 MeSH-style keywords |
 | 6 | References ≤ 40, numbered [n] in citation order, DOI | ✅ ⚠️ | 40, all DOIs resolved via doi.org (refs_cache.json); style = consistent author–year–title–journal; switch to the EJR/Elsevier numbered style if the guide requires it at submission |
@@ -25,13 +25,13 @@ Build: `~/paper_fm/venv/bin/python manuscript/make_figures.py && ~/paper_fm/venv
 | 14 | Ethics statement | ✅ | first sentence of Methods + title page (one standard sentence, user rule) |
 | 15 | Generative-AI declaration (Elsevier wording, before references) | ✅ | section "Declaration of generative AI and AI-assisted technologies in the writing process"; code help also stated in Methods |
 | 16 | Statistics expertise statement / cohort-overlap statement | n/a | European Radiology items; not requested by EJR → removed |
-| 17 | Tables/figures cited in order, self-contained legends | ✅ | 4 tables, 3 figures (figure number limit ⚠️ not confirmed); supplementary Methods S1–S6, Tables S1–S10 |
-| 18 | Figure files | ✅ | out/Figure_1–3 .tif (600 dpi, LZW) and .eps; from aggregate JSON only |
+| 17 | Tables/figures cited in order, self-contained legends | ✅ | 4 tables, 4 figures (figure number limit ⚠️ not confirmed); supplementary Methods S1–S7, Tables S1–S11 |
+| 18 | Figure files | ✅ | out/Figure_1–4 .tif (600 dpi, LZW) and .eps; from aggregate JSON only |
 | 19 | Reporting guideline | ⚠️ | GRRAS and CLAIM cited; a filled CLAIM 2024 checklist file is not yet made (recommended) |
 | 20 | US English, short sentences (advisor) | ✅ | text rewritten 01/12; long sentences split |
 | 21 | Numbers match results JSON | ✅ | every number filled by fill_values.py/build_docx.py from results/*.json (full_primary, secondary_*, fix_arm, fix_arm_extra, review_extra); fix-arm values cross-checked against fix_arm.json (script check, 01/12); hard-coded numbers are design facts only |
 | 22 | Fix-arm results | ✅ | no [[FIX_*]] left in any docx (text, tables, supplement); Results/Discussion/Conclusion hand-edited: prespecified result negative, A3 estimate exploratory, threshold shift 0.069 → 0.298, no benefit with LUNA25-derived thresholds |
-| 23 | Blind mock review (3 rounds, max per brief) | ❌ | r1 (ER guide) Major; r2 (EJR) Major; r3 (EJR) Major (borderline reject). Verdict never reached Minor. Open items needing new model runs or author decisions: established public malignancy model on the same pairs; second size tool; scoring alignment-failed pairs; flip-vs-positive-rate curve with bands; disclosure that the threshold rule came from the authors' other (unpublished) analysis. See revision/mock_review_20261201_r1–r3.md |
+| 23 | Blind mock review | ❌ | r1–r3 Major; r4 (01/12, after Amendment 3: official LUNA25 baseline + operating-point sweep) Major. Addressed in r4: matched-positive-rate comparison for every model, reframed abstract/highlights/conclusion, label rule, pretraining note. Still open (new runs or author decisions): second size tool or reader subset, prespecified established model, prevalence reweighting, margin rationale, missing CIs (one-per-participant, within-category AUC). See revision/mock_review_20261201_r1–r4.md |
 | 24 | No citation of the authors' unpublished papers | ✅ | CNN and segmenter described as "previously developed in-house" |
 | 25 | Indexing | ⚠️ | SCIE radiology journal; JIF/quartile from third-party site only (≈ 3.3, likely Q2) – check MJL/JCR |
 

@@ -61,6 +61,14 @@ sw["frozen_points"]["size"] = dict(positive_rate=float((W.seg_D_orig.values >= 6
 # summary: flip rate at matched positive rates 20/40/60%
 sw["matched_summary"] = {f"{int(r*100)}%": {n: next(x for x in sw[n] if abs(x["target_positive_rate"] - r) < 1e-9)["flip"] for n in cols}
                          for r in (0.2, 0.4, 0.6)}
+# size rule matched to each model's own frozen positive rate (post hoc): D = model flip at its 95%-sensitivity threshold minus
+# flip of a size cut-off giving the same positive rate on the annotated members
+mt = {}
+for k in ("cnn", "fmcib", "ctfm", "pub3d"):
+    pos = float((W[f"{k}_orig"].values >= THR[k]).mean()); ts = float(np.quantile(W.seg_D_orig.values, 1 - pos))
+    fsz = (W.seg_D_orig.values >= ts) != (W.seg_D_alt.values >= ts)
+    mt[k] = dict(positive_rate=pos, size_cut_mm=ts, size_positive_rate=float((W.seg_D_orig.values >= ts).mean()), size=bt.rate(fsz), model=bt.rate(fl[k]), D=bt.diff(fl[k], fsz))
+sw["size_matched_to_model_positive_rate"] = mt
 out["sweep"] = sw
 
 # ---------- LUNA25 pairs: descriptive, in-sample for the public model (QC as Amendment 1)

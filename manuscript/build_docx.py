@@ -381,8 +381,8 @@ def ts9(d):
           "Sensitivity of the annotated members of the primary pairs. " + ABBR_MAIN, size=8)
     mf = RX["malignant_flips"]; sc = mf["size_category"]
     rows = [["Ruled out on the soft member only", mf["ruled_out_on_soft_only"]], ["Ruled out on the sharp member only", mf["ruled_out_on_sharp_only"]],
-            ["Mean diameter < 6 mm", sc.get("<6", 0)], ["Mean diameter 6 to < 8 mm", sc.get("6-<8", 0)], ["Mean diameter 8 to < 15 mm", sc.get("8-<15", 0)],
-            ["Mean diameter ≥ 15 mm", sc.get(">=15", 0)], ["No segmented diameter (counted as < 6 mm)", sum(1 for x in mf["mean_diameter_mm"] if x == 0)],
+            ["Mean diameter < 6 mm", sc.get("<6", 0)], ["  of which without a segmented diameter", sum(1 for x in mf["mean_diameter_mm"] if x == 0)], ["Mean diameter 6 to < 8 mm", sc.get("6-<8", 0)], ["Mean diameter 8 to < 15 mm", sc.get("8-<15", 0)],
+            ["Mean diameter ≥ 15 mm", sc.get(">=15", 0)],
             ["Siemens / GE / Philips / Toshiba", " / ".join(str(mf["vendor"].get(v, 0)) for v in ("SE", "GE", "PH", "TO"))],
             ["Size decision also flipped", mf["size_decision_also_flipped"]]]
     table(d, ["Malignant nodules with a CNN flip", f"n (of {mf['n']})"], rows, [8, 3], "**Table S9c** Malignant nodules whose CNN decision flipped (primary pairs)",
@@ -430,7 +430,7 @@ CAPTIONS = {
        "CT foundation model; FMCIB, foundation model for cancer imaging biomarkers; NLST, National Lung Screening Trial",
     3: "**Fig. 3** Where decision flips occurred. **a** Flip proportion by size category of the annotated member in the primary cohort for the convolutional "
        "neural network (CNN), the size decision (mean diameter ≥ 6 mm) and the four size categories. **b** Flip proportion by distance of the CNN logit "
-       f"from the threshold on the annotated member (left) and by reference label (right); the equal group sizes of the two panels ({V['n_mal']} and {V['n_ben']}) are a coincidence. **c** Agreement of logit scores between the two members: mean "
+       f"from the threshold on the annotated member (left) and by reference label (right). **c** Agreement of logit scores between the two members: mean "
        "difference (dot) and 95% limits of agreement (bars) in the primary cohort for the CNN and the two foundation-model probes, and for the CNN in the "
        "LUNA25 kernel pairs and the NLST thickness pairs. CT-FM, CT foundation model; FMCIB, foundation model for cancer imaging biomarkers; "
        "NLST, National Lung Screening Trial",

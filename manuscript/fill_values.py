@@ -303,6 +303,9 @@ if PB:
     V.update(swl_size=band(0.05, 0.35, ["size"]), swl_ai=band(0.05, 0.35, ["cnn", "fmcib", "ctfm", "pub3d"]),
              swm_all=band(0.5, 0.8, ["cnn", "fmcib", "ctfm", "pub3d", "size"]), swh_size=band(0.9, 0.95, ["size"]),
              swh_ai=band(0.9, 0.95, ["cnn", "fmcib", "ctfm", "pub3d"]), swp_pub=band(0.3, 0.85, ["pub3d"]))
+    for k_, v_ in sw["size_matched_to_model_positive_rate"].items():
+        V[f"mt_{k_}_D"] = dshort(v_["D"]); V[f"mt_{k_}_p"] = pfmt(v_["D"]["mcnemar_exact_p"]); V[f"mt_{k_}_size"] = pc(v_["size"]["rate"])
+        V[f"mt_{k_}_cut"] = f"{v_['size_cut_mm']:.1f}"; V[f"mt_{k_}_Dpp"] = ppn(v_["D"]["D"])
     fz = sw["frozen_points"]; V.update(sw_pos_cnn=pc(fz["cnn"]["positive_rate"]), sw_pos_size=pc(fz["size"]["positive_rate"]), sw_pos_pub=pc(fz["pub3d"]["positive_rate"]))
 V["fix_ready"] = "yes" if FX else "no"
 
