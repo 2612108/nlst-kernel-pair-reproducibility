@@ -1,8 +1,8 @@
-"""Build the European Radiology submission files from manuscript_src.md / supplement_src.md + results JSON (via fill_values.py) + refs.py:
+"""Build the European Journal of Radiology (Elsevier) submission files from manuscript_src.md / supplement_src.md + results JSON (via fill_values.py) + refs.py:
   out/Manuscript.docx       title, abstract, key points, keywords, abbreviations, main text with figures and tables placed after their
                             first citation, references, figure and table legends (no author names)
   out/Supplementary.docx    Electronic Supplementary Material (Methods S1-S5, Tables S1-S8, own reference list)
-  out/Title_page.docx, out/Disclosure_paragraph.docx (journal template wording), out/Cover_letter.docx
+  out/Title_page.docx (authors + declarations), out/Highlights.docx, out/Cover_letter.docx
   out/Figure_1..3.{tif,eps} copied from figures/ (run make_figures.py first)
 Fix-arm placeholders [[FIX_...]] stay visible (yellow highlight) until results/fix_arm.json exists; then re-run this script.
 usage: ~/paper_fm/venv/bin/python manuscript/build_docx.py"""
@@ -44,7 +44,7 @@ def cite_all(src):
 def parse(src):
     blocks, cur = {}, None
     for line in src.splitlines():
-        mt = re.match(r"@(TITLE|ABSTRACT|KEYPOINTS|KEYWORDS|ABBREV)\s*(.*)", line)
+        mt = re.match(r"@(TITLE|ABSTRACT|KEYPOINTS|HIGHLIGHTS|KEYWORDS|ABBREV)\s*(.*)", line)
         if mt: cur = mt.group(1); blocks[cur] = [mt.group(2)] if mt.group(2) else []; continue
         if line.startswith("# ") and cur != "BODY": cur = "BODY"; blocks[cur] = []
         blocks.setdefault(cur, []).append(line)
@@ -99,7 +99,9 @@ def heading(d, text, level):
     return p
 
 
+TABLE_LEGEND_WORDS = []
 def table(d, header, rows, widths, caption, foot, size=8.5):
+    TABLE_LEGEND_WORDS.append(words(re.sub(r"\*\*[^*]+\*\*", "", caption)) + words(foot))
     para(d, caption, single=True, after=4).paragraph_format.keep_with_next = True
     t = d.add_table(rows=1 + len(rows), cols=len(header)); t.autofit = False
     sc = min(1.0, 16.0 / sum(widths)); widths = [w * sc for w in widths]
@@ -158,12 +160,12 @@ def table1(d):
             ["Mean diameter, malignant (mm), median (IQR)"] + [iqr(c["diameter_orig_mm_malignant"]) for c in cols],
             ["Slice thickness (mm), median (IQR)"] + [iqr(c["slice_thickness_mm"]) for c in cols],
             ["Scanner: GE / Siemens / Philips / Toshiba"] + [vend(c) for c in cols],
-            ["Annotated member sharp / soft kernel"] + [f"{c['annotated_member_family'].get('sharp', 0)} / {c['annotated_member_family'].get('soft', 0)}" for c in cols[:2]] + ["Same kernel"]]
+            ["Annotated member sharp / soft (/ other) kernel"] + [f"{c['annotated_member_family'].get('sharp', 0)} / {c['annotated_member_family'].get('soft', 0)}" + (f" / {c['annotated_member_family']['other']}" if c['annotated_member_family'].get('other') else "") for c in cols[:2]] + ["Same kernel"]]
     table(d, ["Characteristic", "NLST kernel pairs (primary)", "LUNA25 kernel pairs", "NLST thickness pairs"], rows, [6.4, 3.3, 3.3, 3.3],
           "**Table 1** Characteristics of the analyzed paired cohorts",
           "Counts after the alignment check. Age, sex and smoking status are from the NLST participant table. Mean diameter is the automatic "
           "Lung-RADS mean diameter on the annotated member. In LUNA25, a nodule seen at several screening rounds contributes one pair per round. "
-          "The thickness cohort is drawn from the same independent NLST participants as the primary cohort. IQR, interquartile range; NLST, National "
+          "Other, a kernel outside the prespecified lists (Table S1). The thickness cohort is drawn from the same independent NLST participants as the primary cohort. IQR, interquartile range; NLST, National "
           "Lung Screening Trial; SD, standard deviation")
 
 
@@ -209,7 +211,7 @@ def table3(d):
             ["Difference in AUC (95% CI)", f"{f3(lau['dauc_2_minus_1'])} ({f3(lau['ci95'][0])}, {f3(lau['ci95'][1])})",
              f"{f3(tau['dauc_2_minus_1'])} ({f3(tau['ci95'][0])}, {f3(tau['ci95'][1])})"]]
     table(d, ["", "LUNA25 kernel pairs (out-of-fold CNN)", "NLST thickness pairs"], rows, [6.2, 5.0, 5.0],
-          "**Table 3** Secondary cohorts",
+          "**Table 3** Supportive cohorts",
           "LUNA25 pairs were scored only by fold models that had not been trained on the participant. Thickness pairs share the kernel and differ in slice "
           "thickness (mostly 2 mm versus 5 mm); this substudy was descriptive. Differences are sharp minus soft (LUNA25) and thick minus thin (thickness pairs). "
           "Flip counts are n of N (%) [95% CI]. AUC, area under the receiver operating characteristic curve; " + ABBR_MAIN)
@@ -220,17 +222,17 @@ def table4(d):
     rows = []
     for a, n in names:
         if a == "A0":
-            rows.append([n, f"{FP['thresholds']['cnn']:.3f}", FIXPH("FIX_A0_F"), "Reference", FIXPH("FIX_A0_AUCN"), FIXPH("FIX_A0_AUCL"), "–"])
+            rows.append([n, f"{FP['thresholds']['cnn']:.3f}", FIXPH("FIX_A0_F"), "Reference", "–", FIXPH("FIX_A0_AUCN"), FIXPH("FIX_A0_AUCL"), "–"])
         else:
-            rows.append([n, FIXPH(f"FIX_{a}_THR"), FIXPH(f"FIX_{a}_F"), FIXPH(f"FIX_{a}_DF"), f"{FIXPH(f'FIX_{a}_AUCN')} ({FIXPH(f'FIX_{a}_DAUCN')})",
-                         f"{FIXPH(f'FIX_{a}_AUCL')} ({FIXPH(f'FIX_{a}_DAUCL')})", FIXPH(f"FIX_{a}_H5")])
-    table(d, ["Arm", "Threshold", f"Flips, primary pairs (n = {V['n']})", "Change in flips vs A0 (95% CI); Holm p",
-              f"AUC, independent NLST (n = {V['cc_indep']}) (change; 95% CI)", "AUC, LUNA25 out-of-fold (change; 95% CI)", "Criteria met"],
-          rows, [3.2, 1.6, 2.4, 2.8, 2.8, 2.8, 1.4],
+            rows.append([n, FIXPH(f"FIX_{a}_THR"), FIXPH(f"FIX_{a}_F"), FIXPH(f"FIX_{a}_DF_TAB"), FIXPH(f"FIX_{a}_HOLM_TAB"),
+                         f"{FIXPH(f'FIX_{a}_AUCN')}; {FIXPH(f'FIX_{a}_DAUCN_TAB')}", f"{FIXPH(f'FIX_{a}_AUCL')}; {FIXPH(f'FIX_{a}_DAUCL_TAB')}", FIXPH(f"FIX_{a}_H5")])
+    table(d, ["Arm", "Threshold", f"Flips, primary pairs (n = {V['n']})", "Change in flips vs A0, pp (95% CI)", "Holm-adjusted p",
+              f"AUC, independent NLST (n = {V['cc_indep']}); change (95% CI)", "AUC, LUNA25 out-of-fold; change (95% CI)", "Criteria met"],
+          rows, [2.8, 1.7, 1.9, 2.3, 1.6, 2.8, 2.8, 1.5],
           "**Table 4** Prespecified fix arm (protocol Amendment 2)",
           "All arms start from the 15 frozen CNN models and were trained on LUNA25 only. Each arm has its own 95%-sensitivity threshold. Fewer flips required "
           "an upper 95% confidence bound below 0 and a Holm-adjusted p < 0.05; safety required a lower 95% bound of the change in AUC above −0.01 in both test "
-          "sets. AUC, area under the receiver operating characteristic curve; CNN, convolutional neural network; NLST, National Lung Screening Trial")
+          "sets. AUC, area under the receiver operating characteristic curve; CNN, convolutional neural network; NLST, National Lung Screening Trial; pp, percentage points", size=8)
 
 
 # ---------------- ESM tables ----------------
@@ -349,13 +351,52 @@ def ts7(d):
 def ts8(d):
     rows = []
     for a, n in (("A0", "Frozen CNN"), ("A1", "Test-time augmentation"), ("A2", "Kernel-augmentation fine-tuning"), ("A3", "Paired-consistency fine-tuning")):
-        if a == "A0": rows.append([n, FIXPH("FIX_A0_F_T2"), "Reference", dci(FP["primary"])])
-        else: rows.append([n, FIXPH(f"FIX_{a}_F_T2"), FIXPH(f"FIX_{a}_DF_T2"), FIXPH(f"FIX_{a}_D_LR6")])
-    table(d, ["Arm", "Flips, LUNA25 out-of-fold pairs", "Change vs A0, pp (95% CI)", "D vs size ≥ 6 mm on primary pairs, pp (95% CI)"], rows, [4.5, 4, 4, 4],
-          "**Table S8** Fix arm: secondary, descriptive endpoints", "Protocol Amendment 2. " + ABBR_MAIN, size=8)
+        extra = [FIXPH(f"FIX_{a}_SENS"), FIXPH(f"FIX_{a}_SPEC"), FIXPH(f"FIX_{a}_ICC")]
+        if a == "A0": rows.append([n, FIXPH("FIX_A0_F_T2"), "Reference", F.dshort(FP["primary"])] + extra)
+        else: rows.append([n, FIXPH(f"FIX_{a}_F_T2"), FIXPH(f"FIX_{a}_DF_T2"), FIXPH(f"FIX_{a}_D_LR6")] + extra)
+    table(d, ["Arm", "Flips, LUNA25 out-of-fold pairs", "Change vs A0, pp (95% CI)", "D vs size ≥ 6 mm on primary pairs, pp (95% CI)",
+              "Sensitivity, soft and sharp", "Specificity, soft and sharp", "Logit ICC(2,1), primary pairs"], rows, [3.2, 2.6, 2.8, 2.8, 2.2, 2.2, 1.6],
+          "**Table S8** Fix arm: secondary, descriptive endpoints", "Protocol Amendment 2. Sensitivity and specificity are on the primary pairs at each arm's own threshold. " + ABBR_MAIN, size=8)
 
 
-TABLES = {"1": table1, "2": table2, "3": table3, "4": table4, "S1": ts1, "S2": ts2, "S3": ts3, "S4": ts4, "S5": ts5, "S6": ts6, "S7": ts7, "S8": ts8}
+def ts9(d):
+    RX = F.RX; mm = lambda x: f"{x:.0f}"
+    rows = [[f"{o['size_mm']} mm", pc(o["positive_rate"]), f3(o["cnn_threshold"]), f"{pc(o['sens_size'])} / {pc(o['sens_cnn'])}",
+             rate(o["size"]), rate(o["cnn"]), f"{dci(o['D'])}; {pv(o['D'])}"] for o in RX["operating_point_matched"]]
+    table(d, ["Size cut-off", "Positive rate", "Matched CNN threshold", "Sensitivity, size / CNN", "Size flips", "CNN flips", "D, pp (95% CI); p"], rows,
+          [1.8, 1.8, 2.0, 2.6, 2.6, 2.6, 3.4], f"**Table S9a** Operating points matched to the size rule (primary pairs, n = {V['n']}; exploratory)",
+          "The CNN threshold gives the same positive rate on the annotated members as the size cut-off. Sensitivity on the annotated members. " + ABBR_MAIN, size=8)
+    names = {"A0": "Frozen CNN", "A1": "Test-time augmentation", "A2": "Kernel-augmentation fine-tuning", "A3": "Paired-consistency fine-tuning"}
+    rows = []
+    for a, v in RX["luna25_threshold"].items():
+        rows.append([names[a], f3(v["threshold"]), pc(v["sens_nlst"]), rate(v["flips"]), "Reference" if a == "A0" else f"{dci(v['dF_vs_A0'])}; {pv(v['dF_vs_A0'])}",
+                     f"{dci(v['D_vs_size'])}; {pv(v['D_vs_size'])}"])
+    table(d, ["Arm", "Threshold (LUNA25)", "Sensitivity, NLST", "Flips, primary pairs", "Change vs frozen CNN, pp (95% CI); p", "D vs size ≥ 6 mm, pp (95% CI); p"], rows,
+          [3.4, 1.8, 1.8, 2.6, 3.4, 3.4], "**Table S9b** Thresholds set on out-of-fold LUNA25 scores (5th percentile of malignant scores; exploratory)",
+          "Sensitivity of the annotated members of the primary pairs. " + ABBR_MAIN, size=8)
+    mf = RX["malignant_flips"]; sc = mf["size_category"]
+    rows = [["Ruled out on the soft member only", mf["ruled_out_on_soft_only"]], ["Ruled out on the sharp member only", mf["ruled_out_on_sharp_only"]],
+            ["Mean diameter < 6 mm", sc.get("<6", 0)], ["Mean diameter 6 to < 8 mm", sc.get("6-<8", 0)], ["Mean diameter 8 to < 15 mm", sc.get("8-<15", 0)],
+            ["Mean diameter ≥ 15 mm", sc.get(">=15", 0)], ["No segmented diameter (counted as < 6 mm)", sum(1 for x in mf["mean_diameter_mm"] if x == 0)],
+            ["Siemens / GE / Philips / Toshiba", " / ".join(str(mf["vendor"].get(v, 0)) for v in ("SE", "GE", "PH", "TO"))],
+            ["Size decision also flipped", mf["size_decision_also_flipped"]]]
+    table(d, ["Malignant nodules with a CNN flip", f"n (of {mf['n']})"], rows, [8, 3], "**Table S9c** Malignant nodules whose CNN decision flipped (primary pairs)",
+          "Mean diameter on the annotated member. " + ABBR_MAIN, size=8)
+
+
+SEEDNAME = {"cvck": 1, "cv_s1": 2, "cv_s2": 3}
+def ts10(d):
+    RX = F.RX; rows = []
+    for tag, v in RX["per_seed"].items():
+        rows.append([f"Seed {SEEDNAME[tag]} ensemble (5 folds)", f3(v["threshold"]), rate(v["flips"]), f"{dci(v['D_vs_size'])}; {pv(v['D_vs_size'])}"])
+    for mdl in RX["single_model"]["models"]:
+        rows.append([f"Single model, seed {SEEDNAME[mdl['seed']]}, fold {mdl['fold'] + 1}", f3(mdl["threshold"]), f"{mdl['flips']} of {RX['single_model']['N']} ({pc(mdl['rate'])})", "–"])
+    table(d, ["Model", "Threshold", "Flips, primary pairs", "D vs size ≥ 6 mm, pp (95% CI); p"], rows, [5.5, 2, 4, 4.5],
+          "**Table S10** Flips of per-seed ensembles and single models (exploratory)",
+          f"Each model has its own 95%-sensitivity threshold on the {V['cc_indep']} in-volume independent NLST nodules. Size flips: {V['F_lr6']}. " + ABBR_MAIN, size=8)
+
+
+TABLES = {"1": table1, "2": table2, "3": table3, "4": table4, "S1": ts1, "S2": ts2, "S3": ts3, "S4": ts4, "S5": ts5, "S6": ts6, "S7": ts7, "S8": ts8, "S9": ts9, "S10": ts10}
 CAPTIONS = {
     1: "**Fig. 1** Study flowchart. The primary cohort comprised National Lung Screening Trial (NLST) nodules of participants not included in LUNA25 "
        "whose examination also held a second reconstruction of the same acquisition with a different kernel. Secondary cohorts were LUNA25 nodules with such a "
@@ -364,11 +405,11 @@ CAPTIONS = {
     2: "**Fig. 2** Difference in decision-flip proportion between each model and the size decision (mean diameter ≥ 6 mm), in percentage points (pp), "
        "with 95% confidence intervals from participant-level bootstrap. The diamond marks the prespecified primary endpoint; the dashed line marks the "
        "non-inferiority margin of +2 pp. Values above 0 mean that the model decision changed more often between reconstructions than the size decision. For "
-       "the Brock model and the four-category comparison, the size decision of the same nodules is the reference. CNN, convolutional neural network; CT-FM, "
+       "the Brock model and the four-category comparison, the size decision of the same nodules is the reference. Vendor rows are exploratory and unadjusted; the thickness row is descriptive. CNN, convolutional neural network; CT-FM, "
        "CT foundation model; FMCIB, foundation model for cancer imaging biomarkers; NLST, National Lung Screening Trial",
     3: "**Fig. 3** Where decision flips occurred. **a** Flip proportion by size category of the annotated member in the primary cohort for the convolutional "
        "neural network (CNN), the size decision (mean diameter ≥ 6 mm) and the four size categories. **b** Flip proportion by distance of the CNN logit "
-       "from the threshold on the annotated member (left) and by reference label (right). **c** Agreement of logit scores between the two members: mean "
+       f"from the threshold on the annotated member (left) and by reference label (right); the equal group sizes of the two panels ({V['n_mal']} and {V['n_ben']}) are a coincidence. **c** Agreement of logit scores between the two members: mean "
        "difference (dot) and 95% limits of agreement (bars) in the primary cohort for the CNN and the two foundation-model probes, and for the CNN in the "
        "LUNA25 kernel pairs and the NLST thickness pairs. CT-FM, CT foundation model; FMCIB, foundation model for cancer imaging biomarkers; "
        "NLST, National Lung Screening Trial",
@@ -383,8 +424,10 @@ def inline_figure(d, n):
 
 
 def body_to_doc(d, lines, main=True):
-    nw = 0
+    nw = 0; tail = False
     for l in lines:
+        if l.startswith("# ") and (l.startswith("# Declaration") or l.startswith("# Data availability")): tail = True
+        if tail: main = False
         if l.startswith("# "): heading(d, l[2:], 1); nw += words(l[2:]) if main and l[2:] not in ("References",) else 0
         elif l.startswith("## "): heading(d, l[3:], 2); nw += words(l[3:]) if main else 0
         elif l.startswith("@TABLE "): TABLES[l.split()[1]](d)
@@ -396,7 +439,7 @@ def body_to_doc(d, lines, main=True):
 def references(d, R):
     heading(d, "References", 1)
     for i, r in enumerate(R, 1):
-        p = para(d, f"{i}. {r}", size=11, single=False); p.paragraph_format.left_indent = Cm(0.75); p.paragraph_format.first_line_indent = Cm(-0.75)
+        p = para(d, f"[{i}] {r}", size=11, single=False); p.paragraph_format.left_indent = Cm(0.9); p.paragraph_format.first_line_indent = Cm(-0.9)
 
 
 if __name__ == "__main__":
@@ -408,17 +451,13 @@ if __name__ == "__main__":
     heading(d, "Abstract", 1)
     abs_lines = [l for l in B["ABSTRACT"] if l.strip()]
     for l in abs_lines: para(d, l)
-    heading(d, "Key Points", 1)
-    kp = [l for l in B["KEYPOINTS"] if l.strip()]
-    for l in kp: para(d, l)
+    kp = [l.strip() for l in B["HIGHLIGHTS"] if l.strip()]
     heading(d, "Keywords", 1); para(d, B["KEYWORDS"][0].strip())
     heading(d, "Abbreviations", 1); para(d, B["ABBREV"][0].strip())
     d.add_page_break()
     main_words = body_to_doc(d, B["BODY"])
     d.add_page_break(); references(d, REFS)
-    d.add_page_break(); heading(d, "Figure legends", 1)
-    for n in sorted(CAPTIONS): para(d, CAPTIONS[n])
-    d.save(f"{OUT}/Manuscript.docx")
+    d.save(f"{OUT}/Manuscript.docx"); main_table_words = sum(TABLE_LEGEND_WORDS)
 
     # ---------------- ESM ----------------
     ssrc, SREFS, _ = cite_all(open(f"{H}/supplement_filled.md").read())
@@ -441,57 +480,54 @@ if __name__ == "__main__":
     p.add_run(" Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering (HCMUTE), "
               "1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam")
     para(tp, "")
-    para(tp, "*** Corresponding author:** Thanh-Nghia Nguyen, Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of "
+    para(tp, "**Corresponding author:** Thanh-Nghia Nguyen, Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of "
              "Technology and Engineering, 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam. Email: nghiant@hcmute.edu.vn. ORCID: 0000-0001-7366-2257")
-    para(tp, "**Quang-Tuyen Lai:** Email: 2612108@student.hcmute.edu.vn. ORCID: 0009-0003-9898-9696")
-    tp.save(f"{OUT}/Title_page.docx")
+    para(tp, "**Quang-Tuyen Lai:** Email: 2612108@student.hcmute.edu.vn. ORCID: 0009-0003-9898-9696"); para(tp, "")
 
-    # ---------------- disclosure paragraph (wording of the journal template) ----------------
-    dp_ = new_doc(numbered=False)
-    for t in ["**Acknowledgements**",
+    # ---------------- declarations (Elsevier; on the title page so that the manuscript stays anonymized) ----------------
+    for t in ["**CRediT authorship contribution statement**",
+              "**Quang-Tuyen Lai:** Conceptualization, Methodology, Software, Formal analysis, Data curation, Visualization, Writing – original draft. "
+              "**Thanh-Nghia Nguyen:** Conceptualization, Supervision, Validation, Writing – review & editing.",
+              "**Declaration of competing interest**",
+              "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence "
+              "the work reported in this paper.",
+              "**Funding**",
+              "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.",
+              "**Acknowledgements**",
               "The authors thank the National Cancer Institute for access to NCI's data collected by the National Lung Screening Trial (NLST). The statements "
               "contained herein are solely those of the authors and do not represent or imply concurrence or endorsement by NCI. The authors thank the organizers "
               "of the LUNA25 challenge, the creators of the NLST-Sybil, NLSTSeg and LIDC-annot-NLST501 annotation collections, and the NCI Imaging Data Commons "
-              "for making these data publicly available. An AI assistant (Claude, Anthropic) was used to help write analysis code and to draft and edit the "
-              "manuscript; the authors reviewed and edited all analyses and text and take full responsibility for the content of the publication.",
-              "**Funding**", "The authors state that this work has not received any funding.",
-              "**Compliance with Ethical Standards**",
-              "**Guarantor:** The scientific guarantor of this publication is Thanh-Nghia Nguyen.",
-              "**Conflict of Interest:** The authors of this manuscript declare no relationships with any companies, whose products or services may be related to the subject matter of the article.",
-              "**Statistics and Biometry:** One of the authors (Quang-Tuyen Lai) has significant statistical expertise.",
-              "**Informed Consent:** Written informed consent was not required for this study because it is a secondary analysis of publicly available, "
-              "de-identified data from the National Lung Screening Trial, whose participants provided written informed consent at enrollment.",
-              "**Ethical Approval:** Institutional Review Board approval was not required because the study used only publicly available, de-identified data, "
-              "accessed under their public data-use terms.",
-              "**Study subjects or cohorts overlap:** Some study subjects or cohorts have been previously reported in the NLST primary report (National Lung "
-              "Screening Trial Research Team, N Engl J Med 2011), in the Sybil reconstruction study (Simon et al, Invest Radiol 2025) and in the LUNA25 challenge "
-              "report (Peeters et al, Radiol Artif Intell 2026).",
-              "**Methodology:**", "• retrospective", "• observational", "• multicenter study",
+              "for making these data publicly available.",
+              "**Ethics statement**",
+              "Institutional review board approval and informed consent were not required, because the study used only publicly available, de-identified data "
+              "under their public data-use terms; NLST participants gave written informed consent at enrollment.",
               "**Data and code availability**",
-              "All imaging data and annotations are public (NCI Imaging Data Commons; LUNA25 on Zenodo). The analysis code and the study protocol with its amendment "
-              "log are available from the corresponding author on reasonable request."]:
-        para(dp_, t, after=4)
-    dp_.save(f"{OUT}/Disclosure_paragraph.docx")
+              "Images and annotations: NCI Imaging Data Commons and Zenodo (LUNA25). Code, aggregate results, protocol and amendment log: "
+              "https://github.com/2612108/nlst-kernel-pair-reproducibility"]:
+        para(tp, t, after=4)
+    tp.save(f"{OUT}/Title_page.docx")
+
+    # ---------------- highlights (separate file; 3-5 bullets, <= 85 characters each incl. spaces) ----------------
+    hl = new_doc(numbered=False); para(hl, "**Highlights**")
+    for l in kp: para(hl, "• " + l, after=2)
+    hl.save(f"{OUT}/Highlights.docx")
 
     # ---------------- cover letter ----------------
     cl = new_doc(numbered=False)
     for t in ["Dear Editor,",
-              f"We submit the manuscript entitled “{B['TITLE'][0].strip()}” for consideration as an Original Article in European Radiology "
-              "(section: Imaging Informatics and Artificial Intelligence).",
+              f"We submit the manuscript entitled “{B['TITLE'][0].strip()}” for consideration as a Research Article in the European Journal of Radiology.",
               "Nodule malignancy algorithms are increasingly proposed to rule out benign screen-detected nodules at a fixed threshold. Such algorithms are "
               "usually validated on one reconstruction, but the same CT acquisition is often reconstructed with both a soft and a sharp kernel. We used paired "
-              "reconstructions of the same National Lung Screening Trial acquisitions as a natural experiment, in which only the kernel differs, and compared "
+              "reconstructions of the same National Lung Screening Trial acquisitions as a natural experiment, in which only the kernel differs. We compared "
               "how often the decision of a frozen algorithm changed with how often the 6-mm size decision of Lung-RADS changed. The protocol, the margin and the "
               "thresholds were fixed before any second reconstruction was scored.",
               f"In {V['n']} paired nodules, the algorithm decision changed for {V['F_cnn_pc']} and the size decision for {V['F_lr6_pc']}; the prespecified "
-              f"comparison was inconclusive. In {V['l_n']} LUNA25 pairs, the algorithm changed its decision about twice as often as the binary size decision "
-              f"({V['l_F_cnn_pc']} versus {V['l_F_lr6_pc']}). In the primary cohort, the area under the curve was almost the same on both kernels "
-              f"({V['auc_soft']} and {V['auc_sharp']}), yet decisions changed. Flips occurred near the threshold and mostly in benign "
-              "nodules. We report these negative and inconclusive results as they are, because a stable area under the curve did not imply stable decisions. "
-              "The results concern every site that sends a different reconstruction to such software. " + FIXV.get("FIX_CONC", "[[FIX_CONC]]"),
+              f"comparison was inconclusive. Single models of the ensemble changed {V['single_min']} to {V['single_max']} of decisions. The area under the curve "
+              f"was almost the same on both kernels ({V['auc_soft']} and {V['auc_sharp']}), yet decisions changed. Flips occurred near the threshold and mostly "
+              "in benign nodules. Three prespecified fixes did not meet their success criteria. We report these inconclusive and negative results as they are, "
+              "because they concern every site that sends a different reconstruction to such software.",
               "The study used only public, de-identified data. The manuscript has not been published and is not under consideration elsewhere. All authors "
-              "approved the submission and declare no conflicts of interest and no funding. An AI assistant was used to help write analysis code and to draft "
-              "and edit the text, as stated in the manuscript; the authors take full responsibility for its content.",
+              "approved the submission and declare no competing interests and no funding. The use of an AI assistant is declared in the manuscript.",
               "Sincerely,", "Thanh-Nghia Nguyen (corresponding author), on behalf of the authors",
               "Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering (HCMUTE), "
               "1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam. Email: nghiant@hcmute.edu.vn"]:
@@ -507,10 +543,12 @@ if __name__ == "__main__":
         if l.startswith("# Introduction"): on = True; continue
         if l.startswith("# ") and on: break
         if on and l.strip(): intro.append(l)
-    print("references", len(REFS), "| Eur Radiol refs", sum(refs.DOI[k].startswith("10.1007/s00330") for k in order))
+    print("references", len(REFS), "| Eur J Radiol refs", sum(refs.DOI[k].startswith("10.1016/j.ejrad") for k in order))
     print("abstract words", words(" ".join(re.sub(r"\*\*[^*]+\*\* ", "", l) for l in abs_lines)))
     print("main text words (intro-conclusion, incl. headings)", main_words, "| introduction", words(" ".join(intro)))
-    for l in kp: print("key point words", words(re.sub(r"\*\*.*?\*\*", "", l)))
+    for l in kp: print("highlight chars", len(l), l)
+    aw = words(" ".join(re.sub(r"\*\*[^*]+\*\* ", "", l) for l in abs_lines)); lw = sum(words(re.sub(r"\*\*[^*]+\*\*", "", c)) for c in CAPTIONS.values())
+    print(f"EJR count: abstract {aw} + main {main_words} + figure legends {lw} = {aw + main_words + lw} (limit 4000 incl. abstract and legends); with table titles/footnotes {main_table_words}: {aw + main_words + lw + main_table_words}")
     print("title words", words(B["TITLE"][0]))
     left = sorted(set(re.findall(r"\[\[(FIX_[A-Za-z0-9_]+)\]\]", src)))
     print("fix placeholders left in manuscript text:", len(left))

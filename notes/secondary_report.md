@@ -73,7 +73,14 @@ Miss rate = malignant nodules ruled out; specificity = benign nodules ruled out.
 - Vendor TO: CNN 7/84 = 8.3% (95% CI 2.4%–15.3%); size 2/84 = 2.4% (95% CI 0.0%–6.2%).
 
 ## D. Fix arm (Amendment 2)
-- pending (GPU unit p7_fix queued behind p6_* and p7_* units)
+- Arms: ['A0', 'A1', 'A2', 'A3']; thresholds used {'A0': 0.06905289739370347, 'A1': 0.07527679949998856, 'A2': 0.06361360102891922, 'A3': 0.2980027496814728}; N T1 1318, N T2 3633.
+- A0: T1 flip 53/1318 = 4.0% (95% CI 2.9%–5.2%); vs size: D +0.99 pp (95% CI -0.39 pp to +2.41 pp); McNemar 51 vs 38, P = 0.203; NI (+2 pp) not met; no significant difference; AUC NLST 0.9291, LUNA25 OOF 0.8791; T2 flip 229/3633 = 6.3% (95% CI 5.4%–7.2%).
+- A1: T1 flip 43/1318 = 3.3% (95% CI 2.3%–4.4%); vs size: D +0.23 pp (95% CI -1.24 pp to +1.68 pp); McNemar 40 vs 37, P = 0.82; NI (+2 pp) met; no significant difference; AUC NLST 0.9258, LUNA25 OOF 0.8785; T2 flip 216/3633 = 5.9% (95% CI 5.0%–6.9%).
+- A2: T1 flip 44/1318 = 3.3% (95% CI 2.4%–4.3%); vs size: D +0.30 pp (95% CI -1.10 pp to +1.63 pp); McNemar 42 vs 38, P = 0.738; NI (+2 pp) met; no significant difference; AUC NLST 0.9295, LUNA25 OOF 0.8785; T2 flip 203/3633 = 5.6% (95% CI 4.8%–6.4%).
+- A3: T1 flip 38/1318 = 2.9% (95% CI 2.0%–3.8%); vs size: D -0.15 pp (95% CI -1.51 pp to +1.08 pp); McNemar 36 vs 38, P = 0.908; NI (+2 pp) met; no significant difference; AUC NLST 0.9310, LUNA25 OOF 0.8747; T2 flip 162/3633 = 4.5% (95% CI 3.8%–5.1%).
+- A1 vs A0: ΔF -0.76 pp (-1.99 pp to +0.46 pp), McNemar P 0.229, Holm 0.458, fewer flips False; ΔAUC NLST -0.0032 (-0.0062 to -0.0002), LUNA25 OOF -0.0006 (-0.0043 to +0.0032); H5 met False.
+- A2 vs A0: ΔF -0.68 pp (-1.78 pp to +0.44 pp), McNemar P 0.243, Holm 0.458, fewer flips False; ΔAUC NLST +0.0004 (-0.0014 to +0.0022), LUNA25 OOF -0.0006 (-0.0032 to +0.0020); H5 met False.
+- A3 vs A0: ΔF -1.14 pp (-2.16 pp to -0.15 pp), McNemar P 0.0674, Holm 0.202, fewer flips False; ΔAUC NLST +0.0019 (-0.0010 to +0.0050), LUNA25 OOF -0.0044 (-0.0094 to +0.0004); H5 met False.
 
 ## Not done
 - Official LUNA25 baseline (protocol 6, 'if it runs'): not run. DLCS/LIDC by kernel group (3.4): later local run after user decision.

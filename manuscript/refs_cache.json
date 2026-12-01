@@ -22968,5 +22968,2373 @@
 ]
 ]
 }
+},
+"gimbel": {
+"indexed": {
+"date-parts": [
+[
+2026,
+10,
+28
+]
+],
+"date-time": "2026-10-28T17:57:37Z",
+"timestamp": 1793210257176,
+"version": "4.5.0"
+},
+"reference-count": 16,
+"publisher": "Elsevier BV",
+"license": [
+{
+"start": {
+"date-parts": [
+[
+2025,
+9,
+1
+]
+],
+"date-time": "2025-09-01T00:00:00Z",
+"timestamp": 1756684800000
+},
+"content-version": "tdm",
+"delay-in-days": 0,
+"URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+9,
+1
+]
+],
+"date-time": "2025-09-01T00:00:00Z",
+"timestamp": 1756684800000
+},
+"content-version": "tdm",
+"delay-in-days": 0,
+"URL": "https://www.elsevier.com/legal/tdmrep-license"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+9,
+1
+]
+],
+"date-time": "2025-09-01T00:00:00Z",
+"timestamp": 1756684800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-017"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+9,
+1
+]
+],
+"date-time": "2025-09-01T00:00:00Z",
+"timestamp": 1756684800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-037"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+9,
+1
+]
+],
+"date-time": "2025-09-01T00:00:00Z",
+"timestamp": 1756684800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-012"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+9,
+1
+]
+],
+"date-time": "2025-09-01T00:00:00Z",
+"timestamp": 1756684800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-029"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+9,
+1
+]
+],
+"date-time": "2025-09-01T00:00:00Z",
+"timestamp": 1756684800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-004"
+}
+],
+"content-domain": {
+"domain": [
+"clinicalkey.com",
+"clinicalkey.com.au",
+"clinicalkey.es",
+"clinicalkey.fr",
+"clinicalkey.jp",
+"ejradiology.com",
+"elsevier.com",
+"sciencedirect.com"
+],
+"crossmark-restriction": true
+},
+"published-print": {
+"date-parts": [
+[
+2025,
+9
+]
+]
+},
+"DOI": "10.1016/j.ejrad.2025.112253",
+"type": "journal-article",
+"created": {
+"date-parts": [
+[
+2025,
+6,
+17
+]
+],
+"date-time": "2025-06-17T13:59:18Z",
+"timestamp": 1750168758000
+},
+"page": "112253",
+"update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+"source": "Crossref",
+"is-referenced-by-count": 1,
+"special_numbering": "C",
+"title": "Earlier discharge from pulmonary nodule follow-up using artificial intelligence based volume measurements in computed tomography",
+"prefix": "10.1016",
+"volume": "190",
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0002-6615-8260",
+"authenticated-orcid": false,
+"given": "I.A.",
+"family": "Gimbel",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "M.",
+"family": "Bergsma",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "M.A.J.",
+"family": "van de Weijer",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A.",
+"family": "Welling",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A.",
+"family": "Olijve",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "P.R.",
+"family": "Algra",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"member": "78",
+"reference": [
+{
+"issue": "3",
+"key": "10.1016/j.ejrad.2025.112253_b0005",
+"first-page": "209",
+"article-title": "Global cancer statistics 2020: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+"volume": "71",
+"author": "Sung",
+"year": "2021",
+"journal-title": "CA Cancer J. Clin."
+},
+{
+"issue": "1",
+"key": "10.1016/j.ejrad.2025.112253_b0010",
+"doi-asserted-by": "crossref",
+"first-page": "1",
+"DOI": "10.1186/s12916-021-01928-3",
+"article-title": "Automated detection of lung nodules and coronary artery calcium using artificial intelligence on low-dose CT scans for lung cancer screening: accuracy and prognostic value",
+"volume": "19",
+"author": "Chamberlin",
+"year": "2021",
+"journal-title": "BMC Med."
+},
+{
+"issue": "5",
+"key": "10.1016/j.ejrad.2025.112253_b0015",
+"doi-asserted-by": "crossref",
+"first-page": "395",
+"DOI": "10.1056/NEJMoa1102873",
+"article-title": "Reduced lung-cancer mortality with low-dose computed tomographic screening",
+"volume": "365",
+"author": "National Lung Screening Trial Research Team",
+"year": "2011",
+"journal-title": "N. Engl. J. Med."
+},
+{
+"issue": "6",
+"key": "10.1016/j.ejrad.2025.112253_b0020",
+"doi-asserted-by": "crossref",
+"first-page": "503",
+"DOI": "10.1056/NEJMoa1911793",
+"article-title": "Reduced lung-cancer mortality with volume CT screening in a randomized trial",
+"volume": "382",
+"author": "de Koning",
+"year": "2020",
+"journal-title": "N. Engl. J. Med."
+},
+{
+"issue": "10",
+"key": "10.1016/j.ejrad.2025.112253_b0025",
+"doi-asserted-by": "crossref",
+"first-page": "1208",
+"DOI": "10.1164/rccm.201505-0990OC",
+"article-title": "Recent trends in the identification of incidental pulmonary nodules",
+"volume": "192",
+"author": "Gould",
+"year": "2015",
+"journal-title": "Am. J. Respir. Crit. Care Med."
+},
+{
+"issue": "3",
+"key": "10.1016/j.ejrad.2025.112253_b0030",
+"doi-asserted-by": "crossref",
+"first-page": "247",
+"DOI": "10.1136/thoraxjnl-2018-212152",
+"article-title": "Persisting new nodules in incidence rounds of the NELSON CT lung cancer screening study",
+"volume": "74",
+"author": "Walter",
+"year": "2019",
+"journal-title": "Thorax"
+},
+{
+"issue": "8",
+"key": "10.1016/j.ejrad.2025.112253_b0035",
+"doi-asserted-by": "crossref",
+"first-page": "794",
+"DOI": "10.1136/thoraxjnl-2015-207221",
+"article-title": "The British Thoracic Society guidelines on the investigation and management of pulmonary nodules",
+"volume": "70",
+"author": "Baldwin",
+"year": "2015",
+"journal-title": "Thorax"
+},
+{
+"issue": "1",
+"key": "10.1016/j.ejrad.2025.112253_b0040",
+"doi-asserted-by": "crossref",
+"first-page": "228",
+"DOI": "10.1148/radiol.2017161659",
+"article-title": "Guidelines for management of incidental pulmonary nodules detected on CT images: from the Fleischner Society 2017",
+"volume": "284",
+"author": "MacMahon",
+"year": "2017",
+"journal-title": "Radiology"
+},
+{
+"issue": "Suppl 2",
+"key": "10.1016/j.ejrad.2025.112253_b0045",
+"doi-asserted-by": "crossref",
+"first-page": "ii1",
+"DOI": "10.1136/thoraxjnl-2015-207168",
+"article-title": "British Thoracic Society guidelines for the investigation and management of pulmonary nodules: accredited by NICE",
+"volume": "70",
+"author": "Callister",
+"year": "2015",
+"journal-title": "Thorax"
+},
+{
+"issue": "4",
+"key": "10.1016/j.ejrad.2025.112253_b0050",
+"doi-asserted-by": "crossref",
+"first-page": "306",
+"DOI": "10.1136/thoraxjnl-2019-214104",
+"article-title": "External validation of a convolutional neural network artificial intelligence tool to predict malignancy in pulmonary nodules",
+"volume": "75",
+"author": "Baldwin",
+"year": "2020",
+"journal-title": "Thorax"
+},
+{
+"issue": "2",
+"key": "10.1016/j.ejrad.2025.112253_b0055",
+"doi-asserted-by": "crossref",
+"first-page": "662",
+"DOI": "10.1148/radiol.11100878",
+"article-title": "Pulmonary nodules: growth rate assessment in patients by using serial CT and three-dimensional volumetry",
+"volume": "262",
+"author": "Ko",
+"year": "2012",
+"journal-title": "Radiology"
+},
+{
+"issue": "1",
+"key": "10.1016/j.ejrad.2025.112253_b0060",
+"doi-asserted-by": "crossref",
+"first-page": "135",
+"DOI": "10.2214/AJR.05.1228",
+"article-title": "Software volumetric evaluation of doubling times for differentiating benign versus malignant pulmonary nodules",
+"volume": "187",
+"author": "Revel",
+"year": "2006",
+"journal-title": "Am. J. Roentgenol."
+},
+{
+"key": "10.1016/j.ejrad.2025.112253_b0065",
+"doi-asserted-by": "crossref",
+"first-page": "910",
+"DOI": "10.1056/NEJMoa1214726",
+"article-title": "Probability of cancer in pulmonary nodules detected on first screening CT",
+"volume": "369",
+"author": "McWilliams",
+"year": "2013",
+"journal-title": "N. Engl. J. Med."
+},
+{
+"issue": "7",
+"key": "10.1016/j.ejrad.2025.112253_b0070",
+"doi-asserted-by": "crossref",
+"first-page": "1729",
+"DOI": "10.3390/cancers14071729",
+"article-title": "Cost-effectiveness of artificial intelligence support in computed tomography-based lung cancer screening",
+"volume": "14",
+"author": "Ziegelmayer",
+"year": "2022",
+"journal-title": "Cancers"
+},
+{
+"issue": "5",
+"key": "10.1016/j.ejrad.2025.112253_b0075",
+"doi-asserted-by": "crossref",
+"first-page": "741",
+"DOI": "10.1016/j.jacr.2020.11.014",
+"article-title": "Development and cost analysis of a lung nodule management strategy combining artificial intelligence and Lung-RADS for baseline lung cancer screening",
+"volume": "18",
+"author": "Adams",
+"year": "2021",
+"journal-title": "J. Am. Coll. Radiol."
+},
+{
+"issue": "14",
+"key": "10.1016/j.ejrad.2025.112253_b0080",
+"article-title": "Software with artificial intelligence-derived algorithms for detecting and analysing lung nodules in CT scans: systematic review and economic evaluation",
+"volume": "29",
+"author": "Geppert",
+"year": "2025",
+"journal-title": "Health Technol. Assess."
+}
+],
+"container-title": "European Journal of Radiology",
+"original-title": [],
+"language": "en",
+"link": [
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0720048X25003390?httpAccept=text/xml",
+"content-type": "text/xml",
+"content-version": "vor",
+"intended-application": "text-mining"
+},
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0720048X25003390?httpAccept=text/plain",
+"content-type": "text/plain",
+"content-version": "vor",
+"intended-application": "text-mining"
+}
+],
+"deposited": {
+"date-parts": [
+[
+2025,
+11,
+5
+]
+],
+"date-time": "2025-11-05T02:12:16Z",
+"timestamp": 1762308736000
+},
+"score": 1,
+"resource": {
+"primary": {
+"URL": "https://linkinghub.elsevier.com/retrieve/pii/S0720048X25003390"
+}
+},
+"subtitle": [],
+"short-title": [],
+"issued": {
+"date-parts": [
+[
+2025,
+9
+]
+]
+},
+"references-count": 16,
+"alternative-id": [
+"S0720048X25003390"
+],
+"URL": "http://dx.doi.org/10.1016/j.ejrad.2025.112253",
+"relation": {},
+"ISSN": [
+"0720-048X"
+],
+"subject": [],
+"container-title-short": "European Journal of Radiology",
+"published": {
+"date-parts": [
+[
+2025,
+9
+]
+]
+},
+"assertion": [
+{
+"value": "Elsevier",
+"name": "publisher",
+"label": "This article is maintained by"
+},
+{
+"value": "Earlier discharge from pulmonary nodule follow-up using artificial intelligence based volume measurements in computed tomography",
+"name": "articletitle",
+"label": "Article Title"
+},
+{
+"value": "European Journal of Radiology",
+"name": "journaltitle",
+"label": "Journal Title"
+},
+{
+"value": "https://doi.org/10.1016/j.ejrad.2025.112253",
+"name": "articlelink",
+"label": "CrossRef DOI link to publisher maintained version"
+},
+{
+"value": "article",
+"name": "content_type",
+"label": "Content Type"
+},
+{
+"value": "\u00a9 2025 Published by Elsevier B.V.",
+"name": "copyright",
+"label": "Copyright"
+}
+],
+"article-number": "112253"
+},
+"fu": {
+"indexed": {
+"date-parts": [
+[
+2026,
+10,
+28
+]
+],
+"date-time": "2026-10-28T23:14:33Z",
+"timestamp": 1793229273766,
+"version": "4.5.0"
+},
+"reference-count": 33,
+"publisher": "Elsevier BV",
+"license": [
+{
+"start": {
+"date-parts": [
+[
+2020,
+5,
+1
+]
+],
+"date-time": "2020-05-01T00:00:00Z",
+"timestamp": 1588291200000
+},
+"content-version": "tdm",
+"delay-in-days": 0,
+"URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+},
+{
+"start": {
+"date-parts": [
+[
+2020,
+5,
+1
+]
+],
+"date-time": "2020-05-01T00:00:00Z",
+"timestamp": 1588291200000
+},
+"content-version": "tdm",
+"delay-in-days": 0,
+"URL": "https://www.elsevier.com/legal/tdmrep-license"
+}
+],
+"funder": [
+{
+"DOI": "10.13039/501100001809",
+"name": "National Natural Science Foundation of China",
+"doi-asserted-by": "publisher",
+"id": [
+{
+"id": "10.13039/501100001809",
+"id-type": "DOI",
+"asserted-by": "publisher"
+}
+]
+}
+],
+"content-domain": {
+"domain": [
+"clinicalkey.com",
+"clinicalkey.com.au",
+"clinicalkey.es",
+"clinicalkey.fr",
+"clinicalkey.jp",
+"ejradiology.com",
+"elsevier.com",
+"sciencedirect.com"
+],
+"crossmark-restriction": true
+},
+"published-print": {
+"date-parts": [
+[
+2020,
+5
+]
+]
+},
+"DOI": "10.1016/j.ejrad.2020.108928",
+"type": "journal-article",
+"created": {
+"date-parts": [
+[
+2020,
+3,
+2
+]
+],
+"date-time": "2020-03-02T11:56:48Z",
+"timestamp": 1583150208000
+},
+"page": "108928",
+"update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+"source": "Crossref",
+"is-referenced-by-count": 22,
+"special_numbering": "C",
+"title": "Influence of CT effective dose and convolution kernel on the detection of pulmonary nodules in different artificial intelligence software systems: A phantom study",
+"prefix": "10.1016",
+"volume": "126",
+"author": [
+{
+"given": "Binjie",
+"family": "Fu",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Guoshu",
+"family": "Wang",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Mingyue",
+"family": "Wu",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Wangjia",
+"family": "Li",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Yineng",
+"family": "Zheng",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Zhigang",
+"family": "Chu",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Fajin",
+"family": "Lv",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"member": "78",
+"reference": [
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0005",
+"first-page": "394",
+"article-title": "Global cancer statistics 2018: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+"volume": "68",
+"author": "Bray",
+"year": "2018",
+"journal-title": "CA Cancer J. Clin."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0010",
+"doi-asserted-by": "crossref",
+"first-page": "1",
+"DOI": "10.1007/978-3-319-24223-1_1",
+"article-title": "Lung cancer statistics",
+"volume": "893",
+"author": "Torre",
+"year": "2016",
+"journal-title": "Adv. Exp. Med. Biol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0015",
+"first-page": "7",
+"article-title": "Cancer statistics, 2019",
+"volume": "69",
+"author": "Siegel",
+"year": "2019",
+"journal-title": "CA Cancer J. Clin."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0020",
+"doi-asserted-by": "crossref",
+"first-page": "1367",
+"DOI": "10.1056/NEJMra0802714",
+"article-title": "Lung cancer",
+"volume": "359",
+"author": "Herbst",
+"year": "2008",
+"journal-title": "N. Engl. J. Med."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0025",
+"first-page": "412",
+"article-title": "Lung cancer screening, version 3.2018, NCCN clinical practice guidelines in oncology",
+"volume": "16",
+"author": "Wood",
+"year": "2018",
+"journal-title": "J. Compr. Canc. Netw."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0030",
+"doi-asserted-by": "crossref",
+"first-page": "5642",
+"DOI": "10.1118/1.4929562",
+"article-title": "Automatic detection of large pulmonary solid nodules in thoracic CT images",
+"volume": "42",
+"author": "Setio",
+"year": "2015",
+"journal-title": "Med. Phys."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0035",
+"doi-asserted-by": "crossref",
+"first-page": "109",
+"DOI": "10.1016/j.patcog.2018.07.031",
+"article-title": "Automated pulmonary nodule detection in CT images using deep convolutional neural networks",
+"volume": "85",
+"author": "Xie",
+"year": "2019",
+"journal-title": "Pattern Recogn."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0040",
+"doi-asserted-by": "crossref",
+"first-page": "e754",
+"DOI": "10.1016/S1470-2045(17)30861-6",
+"article-title": "European position statement on lung cancer screening",
+"volume": "18",
+"author": "Oudkerk",
+"year": "2017",
+"journal-title": "Lancet Oncol."
+},
+{
+"issue": "Suppl 2",
+"key": "10.1016/j.ejrad.2020.108928_bib0045",
+"doi-asserted-by": "crossref",
+"first-page": "i1",
+"DOI": "10.1136/thoraxjnl-2015-207168",
+"article-title": "British Thoracic Society guidelines for the investigation and management of pulmonary nodules",
+"volume": "70",
+"author": "Callister",
+"year": "2015",
+"journal-title": "Thorax"
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0050",
+"doi-asserted-by": "crossref",
+"first-page": "578",
+"DOI": "10.1097/RCT.0000000000000408",
+"article-title": "Pulmonary nodule volumetry at different low computed tomography radiation dose levels with hybrid and model-based iterative reconstruction: a within patient analysis",
+"volume": "40",
+"author": "den Harder",
+"year": "2016",
+"journal-title": "J. Comput. Assist. Tomogr."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0055",
+"doi-asserted-by": "crossref",
+"first-page": "25",
+"DOI": "10.1016/j.compmedimag.2019.02.003",
+"article-title": "Fast and fully-automated detection and segmentation of pulmonary nodules in thoracic CT scans using deep convolutional neural networks",
+"volume": "74",
+"author": "Huang",
+"year": "2019",
+"journal-title": "Comput. Med. Imaging Graph."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0060",
+"doi-asserted-by": "crossref",
+"first-page": "60",
+"DOI": "10.1016/j.media.2017.07.005",
+"article-title": "A survey on deep learning in medical image analysis",
+"volume": "42",
+"author": "Litjens",
+"year": "2017",
+"journal-title": "Med. Image Anal."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0065",
+"doi-asserted-by": "crossref",
+"first-page": "436",
+"DOI": "10.1038/nature14539",
+"article-title": "Deep learning",
+"volume": "521",
+"author": "LeCun",
+"year": "2015",
+"journal-title": "Nature"
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0070",
+"doi-asserted-by": "crossref",
+"first-page": "168",
+"DOI": "10.1097/RLI.0000000000000121",
+"article-title": "Solid, part-solid, or non-solid? Classification of pulmonary nodules in low-dose chest computed tomography by a computer-aided diagnosis system",
+"volume": "50",
+"author": "Jacobs",
+"year": "2015",
+"journal-title": "Invest. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0075",
+"doi-asserted-by": "crossref",
+"first-page": "570",
+"DOI": "10.3348/kjr.2017.18.4.570",
+"article-title": "Deep learning in medical imaging: general overview",
+"volume": "18",
+"author": "Lee",
+"year": "2017",
+"journal-title": "Korean J. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0080",
+"doi-asserted-by": "crossref",
+"first-page": "279",
+"DOI": "10.1148/radiol.2016150063",
+"article-title": "Low-dose CT screening for lung cancer: computer-aided detection of missed lung cancers",
+"volume": "281",
+"author": "Liang",
+"year": "2016",
+"journal-title": "Radiology"
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0085",
+"doi-asserted-by": "crossref",
+"first-page": "1005",
+"DOI": "10.1016/j.ejrad.2015.01.025",
+"article-title": "Computer-aided detection of artificial pulmonary nodules using an ex vivo lung phantom: influence of exposure parameters and iterative reconstruction",
+"volume": "84",
+"author": "Wielputz",
+"year": "2015",
+"journal-title": "Eur. J. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0090",
+"doi-asserted-by": "crossref",
+"first-page": "476",
+"DOI": "10.1016/j.patcog.2016.09.029",
+"article-title": "Comparing two classes of end-to-end machine-learning models in lung nodule detection and classification: MTANNs vs CNNs",
+"volume": "63",
+"author": "Tajbakhsh",
+"year": "2017",
+"journal-title": "Pattern Recogn."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0095",
+"doi-asserted-by": "crossref",
+"first-page": "37",
+"DOI": "10.1016/j.cmpb.2013.08.015",
+"article-title": "Automated pulmonary nodule detection based on three-dimensional shape-based feature descriptor",
+"volume": "113",
+"author": "Choi",
+"year": "2014",
+"journal-title": "Comput. Methods Programs Biomed."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0100",
+"doi-asserted-by": "crossref",
+"first-page": "1160",
+"DOI": "10.1109/TMI.2016.2536809",
+"article-title": "Pulmonary nodule detection in CT images: false positive reduction using multi-view convolutional networks",
+"volume": "35",
+"author": "Setio",
+"year": "2016",
+"journal-title": "IEEE Trans. Med. Imaging"
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0105",
+"doi-asserted-by": "crossref",
+"first-page": "230",
+"DOI": "10.1016/j.compbiomed.2014.08.005",
+"article-title": "Soft computing approach to 3D lung nodule segmentation in CT",
+"volume": "53",
+"author": "Badura",
+"year": "2014",
+"journal-title": "Comput. Biol. Med."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0110",
+"doi-asserted-by": "crossref",
+"DOI": "10.1371/journal.pone.0082919",
+"article-title": "Optimal dose levels in screening chest CT for unimpaired detection and volumetry of lung nodules, with and without computer assisted detection at minimal patient radiation",
+"volume": "8",
+"author": "Christe",
+"year": "2013",
+"journal-title": "PLoS One"
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0115",
+"doi-asserted-by": "crossref",
+"first-page": "1056",
+"DOI": "10.1177/0284185113513258",
+"article-title": "70 kV computed tomography of the thorax: valence for computer-assisted nodule evaluation and radiation dose - first clinical results",
+"volume": "55",
+"author": "Bodelle",
+"year": "2014",
+"journal-title": "Acta. Radiol."
+},
+{
+"issue": "2012",
+"key": "10.1016/j.ejrad.2020.108928_bib0120",
+"doi-asserted-by": "crossref",
+"first-page": "2877",
+"DOI": "10.1016/j.ejrad.2011.09.011",
+"article-title": "Pulmonary nodules: effect of adaptive statistical iterative reconstruction (ASIR) technique on performance of a computer-aided detection (CAD) system-comparison of performance between different-dose CT scans",
+"volume": "81",
+"author": "Yanagawa",
+"year": "2012",
+"journal-title": "Eur. J. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0125",
+"doi-asserted-by": "crossref",
+"first-page": "1056",
+"DOI": "10.1055/s-0028-1109394",
+"article-title": "Computer-aided pulmonary nodule detection - performance of two CAD systems at different CT dose levels",
+"volume": "181",
+"author": "Hein",
+"year": "2009",
+"journal-title": "Rofo."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0130",
+"doi-asserted-by": "crossref",
+"first-page": "95",
+"DOI": "10.3348/kjr.2008.9.2.95",
+"article-title": "Ultra-low-dose MDCT of the chest: influence on automated lung nodule detection",
+"volume": "9",
+"author": "Lee",
+"year": "2008",
+"journal-title": "Korean J. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0135",
+"doi-asserted-by": "crossref",
+"first-page": "185",
+"DOI": "10.1148/radiol.2015150892",
+"article-title": "Quantitative features of liver lesions, lung nodules, and renal stones at multi-detector row CT examinations: dependency on radiation dose and reconstruction algorithm",
+"volume": "279",
+"author": "Solomon",
+"year": "2016",
+"journal-title": "Radiology"
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0140",
+"doi-asserted-by": "crossref",
+"first-page": "124",
+"DOI": "10.1016/j.acra.2016.09.023",
+"article-title": "Effects of iterative reconstruction algorithms on computer-assisted detection (CAD) software for lung nodules in ultra-low-dose CT for lung cancer screening",
+"volume": "24",
+"author": "Nomura",
+"year": "2017",
+"journal-title": "Acad. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0145",
+"doi-asserted-by": "crossref",
+"first-page": "848",
+"DOI": "10.1016/j.ejrad.2014.01.025",
+"article-title": "Influence of radiation dose and iterative reconstruction algorithms for measurement accuracy and reproducibility of pulmonary nodule volumetry: a phantom study",
+"volume": "83",
+"author": "Kim",
+"year": "2014",
+"journal-title": "Eur. J. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0150",
+"doi-asserted-by": "crossref",
+"first-page": "459",
+"DOI": "10.5152/dir.2015.14541",
+"article-title": "Impact of radiation dose and iterative reconstruction on pulmonary nodule measurements at chest CT: a phantom study",
+"volume": "21",
+"author": "Kim",
+"year": "2015",
+"journal-title": "Diagn. Interv. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0155",
+"doi-asserted-by": "crossref",
+"first-page": "1242",
+"DOI": "10.2214/AJR.14.13820",
+"article-title": "Pulmonary nodules with ground-glass opacity can be reliably measured with low-dose techniques regardless of iterative reconstruction: results of a phantom study",
+"volume": "204",
+"author": "Siegelman",
+"year": "2015",
+"journal-title": "Am. J. Roentgenol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0160",
+"article-title": "Reaching for better image quality and lower radiation dose in head and neck CT: advanced modeled and sinogram-affirmed iterative reconstruction in combination with tube voltage adaptation",
+"volume": "46",
+"author": "Schmid",
+"year": "2017",
+"journal-title": "Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2020.108928_bib0165",
+"doi-asserted-by": "crossref",
+"first-page": "1060",
+"DOI": "10.1016/j.crad.2017.07.006",
+"article-title": "Image quality of CT angiography in young children with congenital heart disease: a comparison between the sinogram-affirmed iterative reconstruction (SAFIRE) and advanced modelled iterative reconstruction (ADMIRE) algorithms",
+"volume": "72",
+"author": "Nam",
+"year": "2017",
+"journal-title": "Clin. Radiol."
+}
+],
+"container-title": "European Journal of Radiology",
+"original-title": [],
+"language": "en",
+"link": [
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0720048X20301170?httpAccept=text/xml",
+"content-type": "text/xml",
+"content-version": "vor",
+"intended-application": "text-mining"
+},
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0720048X20301170?httpAccept=text/plain",
+"content-type": "text/plain",
+"content-version": "vor",
+"intended-application": "text-mining"
+}
+],
+"deposited": {
+"date-parts": [
+[
+2025,
+10,
+9
+]
+],
+"date-time": "2025-10-09T07:16:27Z",
+"timestamp": 1759994187000
+},
+"score": 1,
+"resource": {
+"primary": {
+"URL": "https://linkinghub.elsevier.com/retrieve/pii/S0720048X20301170"
+}
+},
+"subtitle": [],
+"short-title": [],
+"issued": {
+"date-parts": [
+[
+2020,
+5
+]
+]
+},
+"references-count": 33,
+"alternative-id": [
+"S0720048X20301170"
+],
+"URL": "http://dx.doi.org/10.1016/j.ejrad.2020.108928",
+"relation": {},
+"ISSN": [
+"0720-048X"
+],
+"subject": [],
+"container-title-short": "European Journal of Radiology",
+"published": {
+"date-parts": [
+[
+2020,
+5
+]
+]
+},
+"assertion": [
+{
+"value": "Elsevier",
+"name": "publisher",
+"label": "This article is maintained by"
+},
+{
+"value": "Influence of CT effective dose and convolution kernel on the detection of pulmonary nodules in different artificial intelligence software systems: A phantom study",
+"name": "articletitle",
+"label": "Article Title"
+},
+{
+"value": "European Journal of Radiology",
+"name": "journaltitle",
+"label": "Journal Title"
+},
+{
+"value": "https://doi.org/10.1016/j.ejrad.2020.108928",
+"name": "articlelink",
+"label": "CrossRef DOI link to publisher maintained version"
+},
+{
+"value": "article",
+"name": "content_type",
+"label": "Content Type"
+},
+{
+"value": "\u00a9 2020 Elsevier B.V. All rights reserved.",
+"name": "copyright",
+"label": "Copyright"
+}
+],
+"article-number": "108928"
+},
+"soo": {
+"indexed": {
+"date-parts": [
+[
+2026,
+11,
+20
+]
+],
+"date-time": "2026-11-20T07:45:45Z",
+"timestamp": 1795160745460,
+"version": "4.10.3"
+},
+"reference-count": 15,
+"publisher": "Elsevier BV",
+"license": [
+{
+"start": {
+"date-parts": [
+[
+2019,
+11,
+1
+]
+],
+"date-time": "2019-11-01T00:00:00Z",
+"timestamp": 1572566400000
+},
+"content-version": "tdm",
+"delay-in-days": 0,
+"URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+},
+{
+"start": {
+"date-parts": [
+[
+2019,
+11,
+1
+]
+],
+"date-time": "2019-11-01T00:00:00Z",
+"timestamp": 1572566400000
+},
+"content-version": "tdm",
+"delay-in-days": 0,
+"URL": "https://www.elsevier.com/legal/tdmrep-license"
+}
+],
+"content-domain": {
+"domain": [
+"clinicalkey.com",
+"clinicalkey.com.au",
+"clinicalkey.es",
+"clinicalkey.fr",
+"clinicalkey.jp",
+"ejradiology.com",
+"elsevier.com",
+"sciencedirect.com"
+],
+"crossmark-restriction": true
+},
+"published-print": {
+"date-parts": [
+[
+2019,
+11
+]
+]
+},
+"DOI": "10.1016/j.ejrad.2019.108646",
+"type": "journal-article",
+"created": {
+"date-parts": [
+[
+2019,
+9,
+8
+]
+],
+"date-time": "2019-09-08T01:08:52Z",
+"timestamp": 1567904932000
+},
+"page": "108646",
+"update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+"source": "Crossref",
+"is-referenced-by-count": 16,
+"special_numbering": "C",
+"title": "Impact of choice of volumetry software and nodule management guidelines on recall rates in lung cancer screening",
+"prefix": "10.1016",
+"volume": "120",
+"author": [
+{
+"given": "E.",
+"family": "Soo",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A.J.",
+"family": "Edey",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "S.M.",
+"family": "Mak",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "J.",
+"family": "Moser",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "S.",
+"family": "Mohammadi",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "T.",
+"family": "Rodrigues",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "S.W.",
+"family": "Duffy",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "J.K.",
+"family": "Field",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "D.R.",
+"family": "Baldwin",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A.",
+"family": "Nair",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A.",
+"family": "Devaraj",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"member": "78",
+"reference": [
+{
+"issue": "5",
+"key": "10.1016/j.ejrad.2019.108646_bib0005",
+"doi-asserted-by": "crossref",
+"first-page": "395",
+"DOI": "10.1056/NEJMoa1102873",
+"article-title": "Reduced lung-cancer mortality with low-dose computed tomographic screening",
+"volume": "365",
+"author": "Aberle",
+"year": "2011",
+"journal-title": "N. Engl. J. Med."
+},
+{
+"issue": "10",
+"key": "10.1016/j.ejrad.2019.108646_bib0010",
+"doi-asserted-by": "crossref",
+"first-page": "S185",
+"DOI": "10.1016/j.jtho.2018.08.012",
+"article-title": "Effects of volume CT lung cancer screening: mortality results of the NELSON randomised-controlled popluation based trial",
+"volume": "13",
+"author": "De Koning",
+"year": "2018",
+"journal-title": "J. Thorac. Oncol."
+},
+{
+"issue": "6",
+"key": "10.1016/j.ejrad.2019.108646_bib0015",
+"doi-asserted-by": "crossref",
+"first-page": "890",
+"DOI": "10.1097/JTO.0000000000000530",
+"article-title": "Randomized study on early detection of lung cancer with MSCT in Germany: results of the first 3 years of follow-up after randomization",
+"volume": "10",
+"author": "Becker",
+"year": "2015",
+"journal-title": "J. Thorac. Oncol."
+},
+{
+"issue": "2",
+"key": "10.1016/j.ejrad.2019.108646_bib0020",
+"doi-asserted-by": "crossref",
+"first-page": "161",
+"DOI": "10.1136/thoraxjnl-2015-207140",
+"article-title": "UK Lung Cancer RCT Pilot Screening Trial: baseline findings from the screening arm provide evidence for the potential implementation of lung cancer screening",
+"volume": "71",
+"author": "Field",
+"year": "2016",
+"journal-title": "Thorax"
+},
+{
+"issue": "2",
+"key": "10.1016/j.ejrad.2019.108646_bib0025",
+"doi-asserted-by": "crossref",
+"first-page": "591",
+"DOI": "10.1148/radiol.14132950",
+"article-title": "CT screening for lung cancer: alternative definitions of positive test result based on the national lung screening trial and international early lung cancer action program databases",
+"volume": "273",
+"author": "Yip",
+"year": "2014",
+"journal-title": "Radiology"
+},
+{
+"issue": "12",
+"key": "10.1016/j.ejrad.2019.108646_bib0030",
+"doi-asserted-by": "crossref",
+"first-page": "e754",
+"DOI": "10.1016/S1470-2045(17)30861-6",
+"article-title": "European position statement on lung cancer screening",
+"volume": "18",
+"author": "Oudkerk",
+"year": "2017",
+"journal-title": "Lancet Oncol."
+},
+{
+"issue": "12",
+"key": "10.1016/j.ejrad.2019.108646_bib0035",
+"doi-asserted-by": "crossref",
+"first-page": "1332",
+"DOI": "10.1016/S1470-2045(14)70389-4",
+"article-title": "Lung cancer probability in patients with CT-detected pulmonary nodules: a prespecified analysis of data from the NELSON trial of low-dose CT screening",
+"volume": "15",
+"author": "Horeweg",
+"year": "2014",
+"journal-title": "Lancet Oncol."
+},
+{
+"issue": "4",
+"key": "10.1016/j.ejrad.2019.108646_bib0040",
+"doi-asserted-by": "crossref",
+"first-page": "800",
+"DOI": "10.1007/s00330-008-1229-x",
+"article-title": "A comparison of six software packages for evaluation of solid lung nodules using semi-automated volumetry: what is the minimum increase in size to detect growth in repeated CT examinations",
+"volume": "19",
+"author": "de",
+"year": "2009",
+"journal-title": "Eur. Radiol."
+},
+{
+"issue": "2",
+"key": "10.1016/j.ejrad.2019.108646_bib0045",
+"doi-asserted-by": "crossref",
+"first-page": "304",
+"DOI": "10.2214/AJR.16.17159",
+"article-title": "Variation in screening CT-detected nodule volumetry as a function of size",
+"volume": "209",
+"author": "Liang",
+"year": "2017",
+"journal-title": "AJR Am. J. Roentgenol."
+},
+{
+"issue": "6",
+"key": "10.1016/j.ejrad.2019.108646_bib0050",
+"doi-asserted-by": "crossref",
+"first-page": "691",
+"DOI": "10.1177/0284185113508177",
+"article-title": "Comparison of three software systems for semi-automatic volumetry of pulmonary nodules on baseline and follow-up CT examinations",
+"volume": "55",
+"author": "Zhao",
+"year": "2014",
+"journal-title": "Acta radiol."
+},
+{
+"issue": "Suppl. 2",
+"key": "10.1016/j.ejrad.2019.108646_bib0055",
+"doi-asserted-by": "crossref",
+"first-page": "ii1",
+"DOI": "10.1136/thoraxjnl-2015-207168",
+"article-title": "British Thoracic Society guidelines for the investigation and management of pulmonary nodules",
+"volume": "70",
+"author": "Callister",
+"year": "2015",
+"journal-title": "Thorax"
+},
+{
+"issue": "23",
+"key": "10.1016/j.ejrad.2019.108646_bib0060",
+"doi-asserted-by": "crossref",
+"first-page": "2221",
+"DOI": "10.1056/NEJMoa0906085",
+"article-title": "Management of lung nodules detected by volume CT scanning",
+"volume": "361",
+"author": "van Klaveren",
+"year": "2009",
+"journal-title": "N. Engl. J. Med."
+},
+{
+"issue": "8476",
+"key": "10.1016/j.ejrad.2019.108646_bib0065",
+"doi-asserted-by": "crossref",
+"first-page": "307",
+"DOI": "10.1016/S0140-6736(86)90837-8",
+"article-title": "Statistical methods for assessing agreement between two methods of clinical measurement",
+"volume": "1",
+"author": "Bland",
+"year": "1986",
+"journal-title": "Lancet"
+},
+{
+"issue": "4",
+"key": "10.1016/j.ejrad.2019.108646_bib0070",
+"doi-asserted-by": "crossref",
+"first-page": "526",
+"DOI": "10.1016/j.clinthera.2018.03.003",
+"article-title": "Benefits and challenges of lung cancer screening in older adults",
+"volume": "40",
+"author": "Fabrikant",
+"year": "2018",
+"journal-title": "Clin. Ther."
+},
+{
+"issue": "2",
+"key": "10.1016/j.ejrad.2019.108646_bib0075",
+"doi-asserted-by": "crossref",
+"first-page": "625",
+"DOI": "10.1148/radiol.2482070957",
+"article-title": "Effect of nodule characteristics on variability of semiautomated volume measurements in pulmonary nodules detected in a lung cancer screening program",
+"volume": "248",
+"author": "Wang",
+"year": "2008",
+"journal-title": "Radiology"
+}
+],
+"container-title": "European Journal of Radiology",
+"original-title": [],
+"language": "en",
+"link": [
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0720048X19302967?httpAccept=text/xml",
+"content-type": "text/xml",
+"content-version": "vor",
+"intended-application": "text-mining"
+},
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0720048X19302967?httpAccept=text/plain",
+"content-type": "text/plain",
+"content-version": "vor",
+"intended-application": "text-mining"
+}
+],
+"deposited": {
+"date-parts": [
+[
+2025,
+10,
+9
+]
+],
+"date-time": "2025-10-09T07:13:39Z",
+"timestamp": 1759994019000
+},
+"score": 1,
+"resource": {
+"primary": {
+"URL": "https://linkinghub.elsevier.com/retrieve/pii/S0720048X19302967"
+}
+},
+"subtitle": [],
+"short-title": [],
+"issued": {
+"date-parts": [
+[
+2019,
+11
+]
+]
+},
+"references-count": 15,
+"alternative-id": [
+"S0720048X19302967"
+],
+"URL": "http://dx.doi.org/10.1016/j.ejrad.2019.108646",
+"relation": {},
+"ISSN": [
+"0720-048X"
+],
+"subject": [],
+"container-title-short": "European Journal of Radiology",
+"published": {
+"date-parts": [
+[
+2019,
+11
+]
+]
+},
+"assertion": [
+{
+"value": "Elsevier",
+"name": "publisher",
+"label": "This article is maintained by"
+},
+{
+"value": "Impact of choice of volumetry software and nodule management guidelines on recall rates in lung cancer screening",
+"name": "articletitle",
+"label": "Article Title"
+},
+{
+"value": "European Journal of Radiology",
+"name": "journaltitle",
+"label": "Journal Title"
+},
+{
+"value": "https://doi.org/10.1016/j.ejrad.2019.108646",
+"name": "articlelink",
+"label": "CrossRef DOI link to publisher maintained version"
+},
+{
+"value": "article",
+"name": "content_type",
+"label": "Content Type"
+},
+{
+"value": "\u00a9 2019 Elsevier B.V. All rights reserved.",
+"name": "copyright",
+"label": "Copyright"
+}
+],
+"article-number": "108646"
+},
+"maoejr": {
+"indexed": {
+"date-parts": [
+[
+2025,
+11,
+16
+]
+],
+"date-time": "2025-11-16T15:51:36Z",
+"timestamp": 1763308296630,
+"version": "3.44.0"
+},
+"reference-count": 25,
+"publisher": "Elsevier BV",
+"license": [
+{
+"start": {
+"date-parts": [
+[
+2025,
+10,
+1
+]
+],
+"date-time": "2025-10-01T00:00:00Z",
+"timestamp": 1759276800000
+},
+"content-version": "tdm",
+"delay-in-days": 0,
+"URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+10,
+1
+]
+],
+"date-time": "2025-10-01T00:00:00Z",
+"timestamp": 1759276800000
+},
+"content-version": "tdm",
+"delay-in-days": 0,
+"URL": "https://www.elsevier.com/legal/tdmrep-license"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+10,
+1
+]
+],
+"date-time": "2025-10-01T00:00:00Z",
+"timestamp": 1759276800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-017"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+10,
+1
+]
+],
+"date-time": "2025-10-01T00:00:00Z",
+"timestamp": 1759276800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-037"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+10,
+1
+]
+],
+"date-time": "2025-10-01T00:00:00Z",
+"timestamp": 1759276800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-012"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+10,
+1
+]
+],
+"date-time": "2025-10-01T00:00:00Z",
+"timestamp": 1759276800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-029"
+},
+{
+"start": {
+"date-parts": [
+[
+2025,
+10,
+1
+]
+],
+"date-time": "2025-10-01T00:00:00Z",
+"timestamp": 1759276800000
+},
+"content-version": "stm-asf",
+"delay-in-days": 0,
+"URL": "https://doi.org/10.15223/policy-004"
+}
+],
+"funder": [
+{
+"DOI": "10.13039/501100001722",
+"name": "Koninklijke Nederlandse Akademie van Wetenschappen",
+"doi-asserted-by": "publisher",
+"award": [
+"PSA_SA_BD_01"
+],
+"award-info": [
+{
+"award-number": [
+"PSA_SA_BD_01"
+]
+}
+],
+"id": [
+{
+"id": "10.13039/501100001722",
+"id-type": "DOI",
+"asserted-by": "publisher"
+}
+]
+},
+{
+"DOI": "10.13039/501100004543",
+"name": "China Scholarship Council",
+"doi-asserted-by": "publisher",
+"award": [
+"202008440409"
+],
+"award-info": [
+{
+"award-number": [
+"202008440409"
+]
+}
+],
+"id": [
+{
+"id": "10.13039/501100004543",
+"id-type": "DOI",
+"asserted-by": "publisher"
+}
+]
+}
+],
+"content-domain": {
+"domain": [
+"clinicalkey.com",
+"clinicalkey.com.au",
+"clinicalkey.es",
+"clinicalkey.fr",
+"clinicalkey.jp",
+"ejradiology.com",
+"elsevier.com",
+"sciencedirect.com"
+],
+"crossmark-restriction": true
+},
+"published-print": {
+"date-parts": [
+[
+2025,
+10
+]
+]
+},
+"DOI": "10.1016/j.ejrad.2025.112290",
+"type": "journal-article",
+"created": {
+"date-parts": [
+[
+2025,
+7,
+5
+]
+],
+"date-time": "2025-07-05T11:15:56Z",
+"timestamp": 1751714156000
+},
+"page": "112290",
+"update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+"source": "Crossref",
+"is-referenced-by-count": 1,
+"special_numbering": "C",
+"title": "Comparison of nodule volumetric classification by using two different nodule segmentation algorithms in an LDCT lung cancer baseline screening dataset",
+"prefix": "10.1016",
+"volume": "191",
+"author": [
+{
+"given": "Yifei",
+"family": "Mao",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Harriet L.",
+"family": "Lancaster",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Marjolein A.",
+"family": "Heuvelmans",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Daiwei",
+"family": "Han",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Donghoon",
+"family": "Yu",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Jaeyoun",
+"family": "Yi",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Jan Willem C.",
+"family": "Gratama",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Geertruida H.",
+"family": "de Bock",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Matthijs",
+"family": "Oudkerk",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Zhaoxiang",
+"family": "Ye",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Monique D.",
+"family": "Dorrius",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"member": "78",
+"reference": [
+{
+"key": "10.1016/j.ejrad.2025.112290_b0005",
+"first-page": "209",
+"article-title": "Global Cancer Statistics 2020: GLOBOCAN estimates of Incidence and Mortality Worldwide for 36 Cancers in 185 Countries",
+"volume": "71",
+"author": "Sung",
+"year": "2021",
+"journal-title": "CA Cancer J. Clin."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0010",
+"doi-asserted-by": "crossref",
+"unstructured": "Team NLSTR, Reduced Lung-Cancer Mortality with Low-Dose Computed Tomographic Screening, New England Journal of Medicine 365 (2011) 395\u2013409. DOI: 10.1056/NEJMoa1102873.",
+"DOI": "10.1056/NEJMoa1102873"
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0015",
+"doi-asserted-by": "crossref",
+"unstructured": "H.J. de Koning, C.M. van der Aalst, P.A. de Jong, E.T. Scholten, K. Nackaerts, M.A. Heuvelmans, J.-W.J. Lammers, C. Weenink, U. Yousaf-Khan, N. Horeweg, S. van \u2019t Westeinde, M. Prokop, W.P. Mali, F.A.A. Mohamed Hoesein, P.M.A. van Ooijen, J.G.J.V. Aerts, M.A. den Bakker, E. Thunnissen, J. Verschakelen, R. Vliegenthart, J.E. Walter, K. ten Haaf, H.J.M. Groen, M. Oudkerk, Reduced Lung-Cancer Mortality with Volume CT Screening in a Randomized Trial, New England Journal of Medicine 382 (2020) 503\u2013513. DOI: 10.1056/NEJMoa1911793.",
+"DOI": "10.1056/NEJMoa1911793"
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0020",
+"doi-asserted-by": "crossref",
+"first-page": "1162",
+"DOI": "10.1093/annonc/mdz117",
+"article-title": "Prolonged lung cancer screening reduced 10-year mortality in the MILD trial: new confirmation of lung cancer screening efficacy",
+"volume": "30",
+"author": "Pastorino",
+"year": "2019",
+"journal-title": "Ann. Oncol."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0025",
+"doi-asserted-by": "crossref",
+"first-page": "2343",
+"DOI": "10.3390/cancers14092343",
+"article-title": "Lung Cancer Screening: New Perspective and challenges in Europe",
+"volume": "14",
+"author": "Van Meerbeeck",
+"year": "2022",
+"journal-title": "Cancers"
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0030",
+"doi-asserted-by": "crossref",
+"first-page": "962",
+"DOI": "10.1001/jama.2021.1117",
+"article-title": "Screening for Lung Cancer: US Preventive Services Task Force Recommendation Statement",
+"author": "US Preventive Services Task Force",
+"year": "2021",
+"journal-title": "JAMA 325"
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0035",
+"unstructured": "Cancer Australia, National Lung Cancer Screening Program. https://www.canceraustralia.gov.au/about-us/lung-cancer-screening, 2024 (accessed August 12, 2024)."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0040",
+"unstructured": "Rotterdam EUMC, 4-IN THE LUNG RUN: towards INdividually tailored INvitations, screening INtervals, and INtegrated co-morbidity reducing strategies in lung cancer screening. https://cordis.europa.eu/project/id/848294, 2024 (accessed August 12, 2024)."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0045",
+"doi-asserted-by": "crossref",
+"first-page": "800",
+"DOI": "10.1007/s00330-008-1229-x",
+"article-title": "A comparison of six software packages for evaluation of solid lung nodules using semi-automated volumetry: what is the minimum increase in size to detect growth in repeated CT examinations",
+"volume": "19",
+"author": "De Hoop",
+"year": "2009",
+"journal-title": "Eur. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0050",
+"doi-asserted-by": "crossref",
+"first-page": "691",
+"DOI": "10.1177/0284185113508177",
+"article-title": "Comparison of three software systems for semi-automatic volumetry of pulmonary nodules on baseline and follow-up CT examinations",
+"volume": "55",
+"author": "Zhao",
+"year": "2014",
+"journal-title": "Acta Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0055",
+"doi-asserted-by": "crossref",
+"DOI": "10.1007/s00330-023-09525-z",
+"article-title": "\u201cWill I change nodule management recommendations if I change my CAD system?\u201d\u2014impact of volumetric deviation between different CAD systems on lesion management",
+"author": "Peters",
+"year": "2023",
+"journal-title": "Eur. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0060",
+"doi-asserted-by": "crossref",
+"first-page": "1093",
+"DOI": "10.1002/mp.12766",
+"article-title": "Semi\u2010automated pulmonary nodule interval segmentation using the NLST data",
+"volume": "45",
+"author": "Balagurunathan",
+"year": "2018",
+"journal-title": "Med. Phys."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0065",
+"doi-asserted-by": "crossref",
+"first-page": "1878",
+"DOI": "10.1007/s00330-010-1749-z",
+"article-title": "Lung nodule volumetry: segmentation algorithms within the same software package cannot be used interchangeably",
+"volume": "20",
+"author": "Ashraf",
+"year": "2010",
+"journal-title": "Eur. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0070",
+"doi-asserted-by": "crossref",
+"unstructured": "D. Yihui, Z. Yingru, S. Grigory, H. de B. Geertruida, C. Xiaonan, H. Yubei, D.D. Monique, R. Mieneke, J.M.G. Harry, A.H. Marjolein, V. Rozemarijn, C. Kexin, X. Xueqian, L. Shiyuan, O. Matthijs, Y. Zhaoxiang, Methods of computed tomography screening and management of lung cancer in Tianjin: design of a population-based cohort study, Cancer Biology & Medicine 16 (2019) 181. DOI: 10.20892/j.issn.2095-3941.2018.0237.",
+"DOI": "10.20892/j.issn.2095-3941.2018.0237"
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0075",
+"doi-asserted-by": "crossref",
+"first-page": "36",
+"DOI": "10.1016/j.acra.2020.01.020",
+"article-title": "Computed Tomography Screening for Early Lung Cancer, COPD and Cardiovascular Disease in Shanghai: Rationale and Design of a Population-based Comparative Study",
+"volume": "28",
+"author": "Du",
+"year": "2021",
+"journal-title": "Acad. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0080",
+"doi-asserted-by": "crossref",
+"first-page": "850",
+"DOI": "10.1148/radiol.2353040737",
+"article-title": "Volumetric Measurement of Synthetic Lung Nodules with Multi\u2013Detector Row CT: effect of Various image Reconstruction Parameters and Segmentation Thresholds on Measurement Accuracy",
+"volume": "235",
+"author": "Goo",
+"year": "2005",
+"journal-title": "Radiology"
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0085",
+"doi-asserted-by": "crossref",
+"first-page": "58",
+"DOI": "10.1016/j.ejrad.2018.01.016",
+"article-title": "Improving the prediction of lung adenocarcinoma invasive component on CT: Value of a vessel removal algorithm during software segmentation of subsolid nodules",
+"volume": "100",
+"author": "Garzelli",
+"year": "2018",
+"journal-title": "Eur. J. Radiol."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0090",
+"doi-asserted-by": "crossref",
+"first-page": "128",
+"DOI": "10.1016/j.compbiomed.2017.11.013",
+"article-title": "Ground-glass nodule segmentation in chest CT images using asymmetric multi-phase deformable model and pulmonary vessel removal",
+"volume": "92",
+"author": "Jung",
+"year": "2018",
+"journal-title": "Comput. Biol. Med."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0095",
+"first-page": "1154",
+"article-title": "Latest CT technologies in lung cancer screening: protocols and radiation dose reduction, Transl Lung",
+"volume": "10",
+"author": "Vonder",
+"year": "2021",
+"journal-title": "Cancer Res."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0100",
+"first-page": "52",
+"article-title": "Volume versus diameter assessment of small pulmonary nodules in CT lung cancer screening, Transl Lung",
+"volume": "6",
+"author": "Han",
+"year": "2017",
+"journal-title": "Cancer Res."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0105",
+"doi-asserted-by": "crossref",
+"first-page": "135",
+"DOI": "10.1038/s41571-020-00432-6",
+"article-title": "Lung cancer LDCT screening and mortality reduction \u2014 evidence, pitfalls and future perspectives",
+"volume": "18",
+"author": "Oudkerk",
+"year": "2021",
+"journal-title": "Nat. Rev. Clin. Oncol."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0110",
+"doi-asserted-by": "crossref",
+"first-page": "1167",
+"DOI": "10.1016/j.theriogenology.2010.01.003",
+"article-title": "Method agreement analysis: a review of correct methodology",
+"volume": "73",
+"author": "Watson",
+"year": "2010",
+"journal-title": "Theriogenology"
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0115",
+"doi-asserted-by": "crossref",
+"first-page": "625",
+"DOI": "10.1148/radiol.2482070957",
+"article-title": "Effect of Nodule Characteristics on Variability of Semiautomated volume Measurements in Pulmonary Nodules Detected in a Lung Cancer Screening Program",
+"volume": "248",
+"author": "Wang",
+"year": "2008",
+"journal-title": "Radiology"
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0120",
+"first-page": "2335",
+"article-title": "Screen-detected solid nodules: from detection of nodule to structured reporting, Transl Lung",
+"volume": "10",
+"author": "Silva",
+"year": "2021",
+"journal-title": "Cancer Res."
+},
+{
+"key": "10.1016/j.ejrad.2025.112290_b0125",
+"first-page": "152",
+"article-title": "Factors influencing the outcome of volumetry tools for pulmonary nodule analysis: a systematic review and attempted meta-analysis, Insights",
+"volume": "14",
+"author": "Guedes Pinto",
+"year": "2023",
+"journal-title": "Imaging"
+}
+],
+"container-title": "European Journal of Radiology",
+"original-title": [],
+"language": "en",
+"link": [
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0720048X25003766?httpAccept=text/xml",
+"content-type": "text/xml",
+"content-version": "vor",
+"intended-application": "text-mining"
+},
+{
+"URL": "https://api.elsevier.com/content/article/PII:S0720048X25003766?httpAccept=text/plain",
+"content-type": "text/plain",
+"content-version": "vor",
+"intended-application": "text-mining"
+}
+],
+"deposited": {
+"date-parts": [
+[
+2025,
+8,
+29
+]
+],
+"date-time": "2025-08-29T18:52:19Z",
+"timestamp": 1756493539000
+},
+"score": 1,
+"resource": {
+"primary": {
+"URL": "https://linkinghub.elsevier.com/retrieve/pii/S0720048X25003766"
+}
+},
+"subtitle": [],
+"short-title": [],
+"issued": {
+"date-parts": [
+[
+2025,
+10
+]
+]
+},
+"references-count": 25,
+"alternative-id": [
+"S0720048X25003766"
+],
+"URL": "http://dx.doi.org/10.1016/j.ejrad.2025.112290",
+"relation": {},
+"ISSN": [
+"0720-048X"
+],
+"subject": [],
+"container-title-short": "European Journal of Radiology",
+"published": {
+"date-parts": [
+[
+2025,
+10
+]
+]
+},
+"assertion": [
+{
+"value": "Elsevier",
+"name": "publisher",
+"label": "This article is maintained by"
+},
+{
+"value": "Comparison of nodule volumetric classification by using two different nodule segmentation algorithms in an LDCT lung cancer baseline screening dataset",
+"name": "articletitle",
+"label": "Article Title"
+},
+{
+"value": "European Journal of Radiology",
+"name": "journaltitle",
+"label": "Journal Title"
+},
+{
+"value": "https://doi.org/10.1016/j.ejrad.2025.112290",
+"name": "articlelink",
+"label": "CrossRef DOI link to publisher maintained version"
+},
+{
+"value": "article",
+"name": "content_type",
+"label": "Content Type"
+},
+{
+"value": "\u00a9 2025 Published by Elsevier B.V.",
+"name": "copyright",
+"label": "Copyright"
+}
+],
+"article-number": "112290"
 }
 }

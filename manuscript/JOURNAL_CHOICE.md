@@ -1,5 +1,28 @@
 # Journal choice – bài 7 (paired-kernel reproducibility of nodule malignancy AI)
 
+**Current decision (01/12/2026, user): European Journal of Radiology (Elsevier, ISSN 0720-048X / 1872-7727), Research article.**
+European Radiology was dropped by the user: paper 1 of the same group is under review there, and the user does not want two papers in one journal.
+EJR was the documented fallback #1 below.
+
+## EJR verification (01/12/2026)
+| Item | Finding | Source / status |
+|---|---|---|
+| Guide for Authors | sciencedirect.com and ejradiology.com return HTTP 403 (Cloudflare) from this server and from the fetch agent; the guide could not be read directly | **Re-read the guide in a browser before submission** |
+| Research paper limits | max 4,000 words including abstract and legends, up to 40 references; abstract ≤ 250 words; highlights 3–5 bullets ≤ 85 characters | Search-engine extracts of the current ScienceDirect guide (two independent searches); not read verbatim |
+| Peer review model | Not confirmed (single vs double anonymized) | Manuscript is anonymized and author details/declarations are on a separate title page, which satisfies either model |
+| Generative-AI statement | Elsevier standard wording, section before the references | Elsevier publishing policy (standard text) |
+| Indexing | SCIE-listed radiology journal (long-standing); third-party JIF 2024 ≈ 3.3 (scijournal.org); quartile not confirmed (likely Q2 in JCR Radiology) | **Check Clarivate MJL / JCR before submission** |
+| Publishing model | Hybrid (subscription route without APC available) | Elsevier journal page (not re-read; 403) |
+| Sister-paper conflict | No other paper of the group at EJR (paper 3 had considered EJR in 10/2026 but went to Radiology/RYAI) | memory notes |
+
+## EJR references (≥ 5, verified via Crossref + PubMed, abstracts read)
+Blazis 2021 (10.1016/j.ejrad.2021.109526), Fu 2020 (10.1016/j.ejrad.2020.108928), Soo 2019 (10.1016/j.ejrad.2019.108646),
+Gimbel 2025 (10.1016/j.ejrad.2025.112253), Mao 2025 (10.1016/j.ejrad.2025.112290). Removed to stay at 40 references: Chetan 2022, Lee 2023,
+Piskorski 2025, Jöbstl 2026 (all Eur Radiol).
+
+---
+## Earlier decision (superseded): European Radiology
+
 Decision (01/12/2026): **European Radiology** (Springer / European Society of Radiology), Original Article,
 section *Imaging Informatics and Artificial Intelligence*.
 

@@ -1,0 +1,83 @@
+{
+ "note": "exploratory, mock review round 2; not prespecified",
+ "crossfit": {
+  "thresholds": {
+   "0": 0.06938440203666688,
+   "1": 0.08348453156650067,
+   "2": 0.07054041251540184,
+   "3": 0.06507162153720857,
+   "4": 0.057331640273332596
+  },
+  "flips": {
+   "n": 58,
+   "N": 1318,
+   "rate": 0.04400606980273141,
+   "ci95": [
+    0.03125,
+    0.05722368388846401
+   ]
+  },
+  "D": {
+   "N": 1318,
+   "D": 0.013657056145675264,
+   "ci95": [
+    -0.002327566689709098,
+    0.027855985528637533
+   ],
+   "mcnemar_discordant_ai_only": 55,
+   "mcnemar_discordant_size_only": 37,
+   "mcnemar_exact_p": 0.07576023576406513,
+   "noninferior_margin_2pp": false,
+   "equivalence_within_2pp": false,
+   "direction": "no significant difference"
+  },
+  "sens_annotated": 0.9331683168316832
+ },
+ "primary_bootstrap_p": {
+  "D": 0.009863429438543243,
+  "p_two_sided": 0.191,
+  "ci_halfwidth_pp": 1.3974034162594862
+ },
+ "discrimination": {
+  "overall": {
+   "cnn": 0.9214501592391185,
+   "diameter": 0.9293511818359079,
+   "n": 1318,
+   "malignant": 404
+  },
+  "by_category": {
+   "<6": {
+    "n": 744,
+    "malignant": 31,
+    "cnn": 0.6840247930145229,
+    "diameter": 0.6500701262272088
+   },
+   "6-<8": {
+    "n": 172,
+    "malignant": 39,
+    "cnn": 0.7071524966261808,
+    "diameter": 0.6118180065548486
+   },
+   "8-<15": {
+    "n": 226,
+    "malignant": 174,
+    "cnn": 0.7316534040671973,
+    "diameter": 0.6087533156498675
+   },
+   ">=15": {
+    "n": 176,
+    "malignant": 160,
+    "cnn": 0.8,
+    "diameter": 0.5576171875
+   }
+  }
+ },
+ "software": {
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "sklearn": "1.9.0",
+  "simpleitk": "2.3.1",
+  "numpy": "1.26.4",
+  "pandas": "2.2.2"
+ }
+}

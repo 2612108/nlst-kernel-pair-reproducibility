@@ -1,5 +1,5 @@
 """Reference database: key -> DOI. fetch() downloads CSL-JSON from doi.org (cached in refs_cache.json) and
-fmt() renders the European Radiology style: up to 6 authors listed, otherwise first 3 + 'et al'; (Year) Title. Journal Vol:pages. DOI."""
+fmt() renders the Elsevier numbered style (EJR): up to 6 authors listed, otherwise first 3 + 'et al'; (Year) Title. Journal Vol:pages. DOI."""
 import json, os, re, time, urllib.request
 
 H = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +18,7 @@ DOI = dict(
     blandaltman="10.1016/S0140-6736(86)90837-8", koo="10.1016/j.jcm.2016.02.012", vovk="10.1007/978-3-031-06649-8",
     angelopoulos="10.1561/2200000101", tta="10.1016/j.neucom.2019.01.103", efron="10.1201/9780429246593",
     lidc="10.1118/1.3528204",
+    fu="10.1016/j.ejrad.2020.108928", soo="10.1016/j.ejrad.2019.108646", gimbel="10.1016/j.ejrad.2025.112253", maoejr="10.1016/j.ejrad.2025.112290",
 )
 CACHE = f"{H}/refs_cache.json"
 
@@ -46,35 +47,44 @@ ABBR = {"Medical Image Analysis": "Med Image Anal", "Radiology: Artificial Intel
         "Journal of Clinical Epidemiology": "J Clin Epidemiol", "Journal of Chiropractic Medicine": "J Chiropr Med", "Neurocomputing": "Neurocomputing",
         "Journal of the American College of Radiology": "J Am Coll Radiol", "European Radiology": "Eur Radiol", "Radiology": "Radiology",
         "FNT in Machine Learning": "Found Trends Mach Learn", "Foundations and Trends® in Machine Learning": "Found Trends Mach Learn", "The Lancet": "Lancet"}
-FIX = {"BAUDOT P": "Baudot P", "VOYTON CM": "Voyton CM", "JWL Aerts H": "Aerts HJWL", "Pastor-Juan MdR": "Pastor-Juan MR"}
+FIX = {"CHIKBOUNI d": "Chikbouni D", "FORIEL T": "Foriel T", "HADDOU Y": "Haddou Y", "BAUDOT P": "Baudot P", "VOYTON CM": "Voyton CM", "JWL Aerts H": "Aerts HJWL", "Pastor-Juan MdR": "Pastor-Juan MR"}
 # registry record with an all-caps title and inverted author names: written from the doi.org record by hand
-OVERRIDE = {"blandaltman": "Bland JM, Altman DG (1986) Statistical methods for assessing agreement between two methods of clinical measurement. Lancet 327:307-310. https://doi.org/10.1016/S0140-6736(86)90837-8"}
+OVERRIDE = {"blandaltman": "J.M. Bland, D.G. Altman, Statistical methods for assessing agreement between two methods of clinical measurement, Lancet 327 (1986) 307–310. https://doi.org/10.1016/S0140-6736(86)90837-8"}
+
+
+def _els(n):
+    """'Prosper AE' -> 'A.E. Prosper' (Elsevier numbered style); group names unchanged."""
+    parts = n.split()
+    if len(parts) >= 2 and parts[-1].isupper() and len(parts[-1]) <= 4 and parts[-1].isalpha():
+        return ".".join(parts[-1]) + ". " + " ".join(parts[:-1])
+    return n
 
 
 def fmt(m, key):
     if key in OVERRIDE: return OVERRIDE[key]
     au = m.get("author", [])
-    names = [FIX.get(_name(a), _name(a)) for a in au]
-    who = ", ".join(names) if len(names) <= 6 else ", ".join(names[:3]) + " et al"
+    names = [_els(FIX.get(_name(a), _name(a))) for a in au]
+    who = ", ".join(names) if len(names) <= 6 else ", ".join(names[:6]) + ", et al."
     if not who: who = m.get("publisher", "")
-    y = (m.get("issued") or m.get("published") or {}).get("date-parts", [[None]])[0][0]
+    ji = m.get("journal-issue") or {}
+    y = (ji.get("published-print") or ji.get("published-online") or m.get("published-print") or m.get("issued") or m.get("published") or {}).get("date-parts", [[None]])[0][0]  # issue year matches the volume
     title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.get("title", ""))).strip().rstrip(".")
     typ = m.get("type", "")
     cont = m.get("container-title-short") or m.get("container-title") or ""
     if isinstance(cont, list): cont = cont[0] if cont else ""
     cont = ABBR.get(cont, cont)
     doi = DOI[key]
+    pg = (m.get("page", "") or m.get("article-number", "")).replace("-", "–")
     if typ in ("dataset",) or doi.startswith(("10.5281", "10.7937")):
-        src = f"[Dataset]. {m.get('publisher', '')}"
+        src = f"[dataset], {m.get('publisher', '')}, {y}"
     elif doi.startswith("10.48550"):
-        src = "arXiv [preprint]"
+        src = f"arXiv [preprint] ({y})"
     elif typ in ("proceedings-article", "paper-conference"):
-        src = f"In: {cont}" + (f", pp {m['page']}" if m.get("page") else "")
+        src = f"in: {cont}, {y}" + (f", pp. {pg}" if pg else "")
     elif typ == "book":
-        src = m.get("publisher", "")
+        src = f"{m.get('publisher', '')}, {y}"
     else:
-        vol = m.get("volume", "") or ("351" if key == "stard" else ""); pg = m.get("page", "") or m.get("article-number", "")
-        src = cont + (f" {vol}" if vol else "") + (f":{pg}" if pg else "")
-        src = src.replace(" :", ":")
+        vol = m.get("volume", "")
+        src = cont + (f" {vol}" if vol else "") + f" ({y})" + (f" {pg}" if pg else "")
     title = title.replace("?.", "?")
-    return f"{who} ({y}) {title}{'' if title.endswith('?') else '.'} {src}. https://doi.org/{doi}"
+    return f"{who}, {title}, {src}. https://doi.org/{doi}"

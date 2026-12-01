@@ -1,4 +1,4 @@
-@TITLE Electronic Supplementary Material
+@TITLE Supplementary material
 
 Stability of AI rule-out decisions for lung nodules across paired CT reconstruction kernels
 
@@ -9,12 +9,14 @@ Amendment 1 (November 29, 2026) was written after the pilot crop and before any 
 
 Amendment 2 (November 30, 2026) defined the fix arm (Methods S5). It was written after the primary result was known and before any fix-arm model was trained or scored. It did not change the primary endpoint, the thresholds or the alignment rule.
 
-The pilot study (129 nodules cropped, 109 analyzed) checked the pipeline and a prespecified go/no-go signal (a flip proportion ≥ 3% or a median absolute logit change > 0.30). Pilot nodules are part of the primary cohort; a sensitivity analysis excludes them.
+The pilot study checked the pipeline and a prespecified go/no-go signal (a flip proportion ≥ 3% or a median absolute logit change > 0.30). Of 129 cropped pilot nodules, 10 second series did not contain the nodule; the remaining 119 were checked, and 10 failed the alignment rule, leaving 109 analyzed. The pilot was scored after Amendment 1, and the go/no-go rule was applied once to these scores. Pilot nodules are part of the primary cohort; a sensitivity analysis excludes them.
+
+Time stamps. Every step was committed to a version-controlled repository before the next step: protocol and frozen thresholds (commit 903877d, November 29, 2026, 13:45 UTC); Amendment 1 (c2f4f30, 14:28 UTC, before any pair was scored); pilot result (6dcbf79, November 30, 03:24 UTC); full primary analysis (a6e0db4, 06:48 UTC); Amendment 2 (533a7e8, 08:34 UTC, before any fix-arm training). The repository is public (link on the title page).
 
 # Methods S2. Pair selection, image processing and alignment check
 Series metadata came from the IDC index (release v25). For each annotated series, a second series qualified if it belonged to the same examination, was axial, came from the same scanner manufacturer and had the same slice thickness, tube voltage and tube current (the same acquisition), but had a different reconstruction kernel. When several series qualified, the series with the same reconstruction field of view was preferred, then a series from the opposite kernel family, then the lowest series identifier. The prespecified kernel families were soft (STANDARD, B30f, B31f, B, C, FC10, FC11, FC01 and FC02) and sharp (BONE, LUNG, B50f, B60f, B70f, B80f, D, FC51, FC30 and FC53). All primary pairs had one soft and one sharp member (Table S1). Before download, 1452 nodules (431 malignant) in 360 participants had a qualifying pair (521 second series, 44.9 GB); these series were streamed from IDC, cropped and deleted.
 
-The annotated member was the archived 64 × 128 × 128-voxel block (z, y, x) at native spacing, centered on the annotation point in patient coordinates and padded with −1024 HU. The second member was cut from its DICOM series with the same function and the same reader, around the same point. The two members share a frame of reference, so the block centers describe the same physical point. Model inputs were derived from the blocks with identical code for both members. The CNN input was resampled to 1-mm voxels and windowed to −1000 to 400 HU, and the network used the central 32-mm cube. FMCIB used a 50-mm cube at 1 mm, and CT-FM a 64-mm cube at 1 mm in raw HU. The segmentation network used a 64^{3} grid at 0.7 mm centered on the same point (linear interpolation).
+The annotated member was the archived 64 × 128 × 128-voxel block (z, y, x) at native spacing, centered on the annotation point in patient coordinates and padded with −1024 Hounsfield units (HU). The second member was cut from its DICOM series with the same function and the same reader, around the same point. The two members share a frame of reference, so the block centers describe the same physical point. Model inputs were derived from the blocks with identical code for both members. The CNN input was resampled to 1-mm voxels and windowed to −1000 to 400 HU, and the network used the central 32-mm cube. FMCIB used a 50-mm cube at 1 mm, and CT-FM a 64-mm cube at 1 mm in raw HU. The segmentation network used a 64^{3} grid at 0.7 mm centered on the same point (linear interpolation).
 
 Alignment check (Amendment 1). Both members were resampled to the common 0.7-mm grid. A pair was analyzed only if the second series contained the nodule location, the normalized cross-correlation of the two members was at least 0.80, and the best integer shift within ±3 voxels was 0 in every axis. The check used images only, before any score or label was joined. In the primary cohort, 36 nodules failed the coverage rule and 98 nodules in 27 series failed the alignment rule.
 
@@ -57,6 +59,35 @@ Thresholds. Each arm receives its own threshold by the same rule (5th percentile
 
 Endpoints. E1: the change in flip proportion against A0 on the 1318 primary pairs, with a participant-level bootstrap CI and the exact McNemar test; fewer flips require an upper 95% bound below 0 and a Holm-adjusted *p* < 0.05 across the three arms. E2: the change in AUC against A0, with a non-inferiority margin of 0.01 (lower 95% bound above −0.01), on the 2613 independent NLST nodules and on the pooled out-of-fold LUNA25 predictions. A fix succeeds only if E1 and both E2 tests hold. Secondary, descriptive endpoints are the flip change on out-of-fold LUNA25 pairs, D against the size decision, sensitivity and specificity by kernel family, and logit agreement.
 
+Thresholds obtained. Applied to the re-scored frozen CNN on the 2613 in-volume nodules (741 malignant), the rule gave 0.068; as prespecified, A0 kept its frozen threshold of 0.069 (set on all 2617 nodules, 745 malignant). The re-scored A0 probabilities on the primary pairs matched the primary run (largest difference < 0.001). The thresholds were 0.075 (A1), 0.064 (A2) and 0.298 (A3).
+
+Training outcome. The A3 checkpoint was the first epoch in 10 of 15 models and the A2 checkpoint in 3 of 15 models.
+
+Descriptive extras (computed after the fix-arm result, not prespecified). Because fine-tuning can change the score scale, logit differences between kernels are not comparable across arms. We therefore report the standard deviation (SD) of the logits of both members pooled, and the ratio of the SD of the sharp-minus-soft logit difference to that SD. The logit SD was 2.33 (A0), 2.04 (A1), 2.33 (A2) and 1.00 (A3); the ratio was 0.15, 0.14, 0.10 and 0.11. Flips in malignant nodules were 7 of 404 (A0), 4 of 404 (A1), 4 of 404 (A2) and 5 of 404 (A3); in benign nodules, 46 of 914, 39 of 914, 40 of 914 and 33 of 914. Of the 53 A0 flips, 16 also flipped with A3 and 37 did not; A3 had 22 flips that A0 did not have.
+
 @TABLE S8
+
+# Methods S6. Exploratory analyses added before submission
+These analyses were not prespecified. They were added after an internal review and used only existing scores, except that the 15 frozen fold models were re-run (on a CPU) to obtain single-model scores. Confidence intervals and tests follow the main analysis.
+
+Size strata and malignant flips. Flips were compared in nodules with a mean diameter ≥ 6 mm on the annotated member (574 nodules, 373 malignant), where a rule-out could change management: CNN 18 of 574 (3.1%), size 12 of 574 (2.1%) (D, +1.05 pp; 95% CI: −0.68, 2.73; *p* = 0.34). Of the 7 malignant CNN flips, 5 were ruled out on the soft member only and 2 on the sharp member only; 1 had no segmented diameter, and the size decision flipped in 0 of them (Table S9c).
+
+Operating points. For size cut-offs of 4 to 10 mm, the CNN threshold was set to the quantile that gave the same positive rate on the annotated members. Flips of both rules were then compared (Table S9a). Thresholds were also set outside the NLST test population, as the 5th percentile of malignant out-of-fold LUNA25 scores of each arm. The same LUNA25-derived threshold was applied to the LUNA25 pairs (Table S9b). In a cross-fitted variant, participants of the 2613 independent NLST nodules were split into five folds, and each primary pair received the threshold computed from malignant nodules of the other four folds: sensitivity 93.3%, flips 4.4%, D +1.37 pp; 95% CI: −0.23, 2.79.
+
+Cluster-aware test. A participant-level bootstrap test of the primary D (2000 resamples) gave *p* = 0.19; the half-width of the 95% CI was 1.4 pp.
+
+Discrimination of the diameter. On the annotated members of the primary pairs, the AUC was 0.921 for the CNN and 0.929 for the mean diameter. Within the four size categories (744, 172, 226 and 176 nodules), the AUC ranged from 0.68 to 0.80 for the CNN and from 0.56 to 0.65 for the diameter (no confidence intervals; exploratory). The pooled AUC on the annotated members is lower than the AUC within each kernel family because the annotated members mix soft and sharp reconstructions, whose scores are shifted (mean sharp-minus-soft logit difference, +0.13).
+
+Single models. Each of the 15 fold models and each of the three per-seed ensembles received its own threshold by the 95%-sensitivity rule on the 2613 in-volume independent NLST nodules (Table S10).
+
+LUNA25 pair composition. In LUNA25, a pair with one soft and one sharp member was preferred; 17 of 3633 pairs had another combination, including 13 annotated members with a kernel outside the prespecified lists (Table S1). With only soft–sharp pairs (3616), D was +3.01 pp; 95% CI: 1.98, 4.07; *p* < 0.001.
+
+Size comparator against radiologists. For the 303 nodules linked to the NLST radiologist record, the automatic long axis agreed moderately with the recorded diameter (ICC, 0.69; median absolute difference, 1.6 mm; mean difference, +2.1 mm), and the ≥ 6 mm decision agreed in 85.5%.
+
+Logit distance. The 914 nodules with a CNN logit more than 1 from the threshold were 368 malignant and 546 benign; the equality of this count with the number of benign nodules is a coincidence. The median distance was 3.63 for malignant and 1.19 for benign nodules.
+
+@TABLE S9
+
+@TABLE S10
 
 # References

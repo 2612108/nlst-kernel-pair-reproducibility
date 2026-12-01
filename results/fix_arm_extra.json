@@ -1,0 +1,79 @@
+{
+ "note": "descriptive, computed after the fix-arm result; not prespecified",
+ "threshold_set": {
+  "n": 2613,
+  "n_malignant": 741
+ },
+ "arms": {
+  "A0": {
+   "logit_sd": 2.327181577682495,
+   "sd_diff_over_sd_logit": 0.14572107791900635,
+   "median_prob": 0.06940656155347824,
+   "flips_malignant": [
+    7,
+    404
+   ],
+   "flips_benign": [
+    46,
+    914
+   ]
+  },
+  "A1": {
+   "logit_sd": 2.040541887283325,
+   "sd_diff_over_sd_logit": 0.13688762485980988,
+   "median_prob": 0.08598759770393372,
+   "flips_malignant": [
+    4,
+    404
+   ],
+   "flips_benign": [
+    39,
+    914
+   ],
+   "mcnemar_unadjusted_p": 0.2288055412343561,
+   "flip_both": 20,
+   "flip_A0_only": 33,
+   "flip_arm_only": 23
+  },
+  "A2": {
+   "logit_sd": 2.3343541622161865,
+   "sd_diff_over_sd_logit": 0.10286175459623337,
+   "median_prob": 0.06783454120159149,
+   "flips_malignant": [
+    4,
+    404
+   ],
+   "flips_benign": [
+    40,
+    914
+   ],
+   "n_models": 15,
+   "best_epoch_first": 3,
+   "best_epoch_median": 3.0,
+   "mcnemar_unadjusted_p": 0.24296021728332556,
+   "flip_both": 25,
+   "flip_A0_only": 28,
+   "flip_arm_only": 19
+  },
+  "A3": {
+   "logit_sd": 1.002804160118103,
+   "sd_diff_over_sd_logit": 0.10776343941688538,
+   "median_prob": 0.3037393093109131,
+   "flips_malignant": [
+    5,
+    404
+   ],
+   "flips_benign": [
+    33,
+    914
+   ],
+   "n_models": 15,
+   "best_epoch_first": 10,
+   "best_epoch_median": 0.0,
+   "mcnemar_unadjusted_p": 0.06744461190078899,
+   "flip_both": 16,
+   "flip_A0_only": 37,
+   "flip_arm_only": 22
+  }
+ }
+}

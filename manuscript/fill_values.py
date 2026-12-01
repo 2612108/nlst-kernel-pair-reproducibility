@@ -24,6 +24,8 @@ def f3(x): return m(f"{x:.3f}")
 def ci_pc(c, d=1): return f"95% CI: {m(f'{100 * c[0]:.{d}f}')}, {m(f'{100 * c[1]:.{d}f}')}"
 def ci_pp(c): return f"95% CI: {ppn(c[0], sign=False)}, {ppn(c[1], sign=False)}"
 def ci3(c): return f"95% CI: {f3(c[0])}, {f3(c[1])}"
+def f3s(x): return m(f"{x:.4f}") if 0 < abs(x) < 0.0005 else f3(x)  # small AUC changes: keep the sign visible
+def ci3s(c): return f"95% CI: {f3s(c[0])}, {f3s(c[1])}"
 def pfmt(p):
     if p < 0.001: return "*p* < 0.001"
     if p < 0.01 or 0.045 <= p <= 0.055: return f"*p* = {p:.3f}"
@@ -108,7 +110,7 @@ far = FP["cnn_flip_far_from_threshold"]; V["far"] = rate(far); V["far_N"] = far[
 near = fb["cnn_logit_distance_from_threshold"]["<=1"]; V["near"] = f"{near['cnn']} of {near['N']} ({pc(near['cnn'] / near['N'])})"
 V["near_share"] = pc(near["cnn"] / pr["F_CNN"]["n"], 0)
 dr = FP["cnn_flip_direction"]; V["dir_soft"] = dr["ruled_out_on_soft_only"]; V["dir_sharp"] = dr["ruled_out_on_sharp_only"]
-fl_lab = FP["cnn_flip_label"]; V["flip_mal"] = rate(fl_lab["malignant"]); V["l_flip_mal_n"] = f"{LU['cnn_flip_label']['malignant']['n']} of {LU['cnn_flip_label']['malignant']['N']}"; V["t_flip_mal_n"] = f"{TH['cnn_flip_label']['malignant']['n']} of {TH['cnn_flip_label']['malignant']['N']}"; V["flip_ben"] = rate(fl_lab["benign"])
+fl_lab = FP["cnn_flip_label"]; V["flip_mal"] = rate(fl_lab["malignant"]); V["l_flip_mal_n"] = f"{LU['cnn_flip_label']['malignant']['n']} of {LU['cnn_flip_label']['malignant']['N']}"; V["t_flip_mal_n"] = f"{TH['cnn_flip_label']['malignant']['n']} of {TH['cnn_flip_label']['malignant']['N']}"; V["flip_ben"] = rate(fl_lab["benign"]); V["flip_ben_pc"] = pc(fl_lab["benign"]["rate"])
 lrl = FP["lr6_flip_label"]; V["lr6_flip_mal"] = rate(lrl["malignant"]); V["lr6_flip_ben"] = rate(lrl["benign"])
 szc = fb["size_category_original"]
 V["sz2"] = f"{szc['2 (<6 mm)']['cnn']} of {szc['2 (<6 mm)']['N']}"; V["sz3"] = f"{szc['3 (6-<8)']['cnn']} of {szc['3 (6-<8)']['N']}"
@@ -183,8 +185,12 @@ if FX:
             continue
         e1, e2, s = FX["E1_dF_T1_vs_A0"][a], FX["E2_dAUC_vs_A0"][a], FX["secondary"][a]
         FIXV[f"FIX_{a}_F"] = rate(s["F_T1"]); FIXV[f"FIX_{a}_DF"] = f"{dshort(e1)}; Holm-adjusted {pfmt(e1['holm_p'])}"
-        FIXV[f"FIX_{a}_AUCN"] = f3(e2["nlst"]["auc_2"]); FIXV[f"FIX_{a}_DAUCN"] = f"{f3(e2['nlst']['dauc_2_minus_1'])}; {ci3(e2['nlst']['ci95'])}"
-        FIXV[f"FIX_{a}_AUCL"] = f3(e2["luna25_oof"]["auc_2"]); FIXV[f"FIX_{a}_DAUCL"] = f"{f3(e2['luna25_oof']['dauc_2_minus_1'])}; {ci3(e2['luna25_oof']['ci95'])}"
+        FIXV[f"FIX_{a}_AUCN"] = f3(e2["nlst"]["auc_2"]); FIXV[f"FIX_{a}_DAUCN"] = f"{f3s(e2['nlst']['dauc_2_minus_1'])}; {ci3s(e2['nlst']['ci95'])}"
+        FIXV[f"FIX_{a}_AUCL"] = f3(e2["luna25_oof"]["auc_2"]); FIXV[f"FIX_{a}_DAUCL"] = f"{f3s(e2['luna25_oof']['dauc_2_minus_1'])}; {ci3s(e2['luna25_oof']['ci95'])}"
+        FIXV[f"FIX_{a}_DF_TAB"] = f"{ppn(e1['D'])} ({ppn(e1['ci95'][0], sign=False)}, {ppn(e1['ci95'][1], sign=False)})"
+        FIXV[f"FIX_{a}_HOLM_TAB"] = f"{e1['holm_p']:.2f}"
+        for k_, key in (("nlst", "N"), ("luna25_oof", "L")):
+            r_ = e2[k_]; FIXV[f"FIX_{a}_DAUC{key}_TAB"] = f"{f3s(r_['dauc_2_minus_1'])} ({f3s(r_['ci95'][0])}, {f3s(r_['ci95'][1])})"
         FIXV[f"FIX_{a}_H5"] = "met" if FX["H5_met"][a] else "not met"
         FIXV[f"FIX_{a}_F_T2"] = rate(s["F_T2"]) if "F_T2" in s else "not available"
         FIXV[f"FIX_{a}_DF_T2"] = dshort(s["dF_T2_vs_A0"]) if "dF_T2_vs_A0" in s else "not available"
@@ -204,6 +210,70 @@ if FX:
                       "None of three prespecified fixes met the criteria for fewer flips without loss of discrimination.")
     FIXV["FIX_CONC"] = ("Kernel-robust fine-tuning or test-time augmentation reduced flips under prespecified criteria." if met else
                         "Three prespecified fixes did not meet the criteria for fewer flips without loss of discrimination.")
+    # hand-written fix-arm text (Results/Discussion/Conclusion) uses these values; descriptive extras from src/fix_arm_extra.py
+    FIXV["FIX_A0_THR"] = f"{FX['threshold_used']['A0']:.3f}"; FIXV["FIX_A0_THR_RULE"] = f"{FX['thresholds_paper4_rule']['A0']:.3f}"
+    for a in run:
+        e1 = FX["E1_dF_T1_vs_A0"][a]; s = FX["secondary"][a]
+        FIXV[f"FIX_{a}_P_UNADJ"] = pfmt(e1["mcnemar_exact_p"]); FIXV[f"FIX_{a}_PC"] = pc(s["F_T1"]["rate"])
+        FIXV[f"FIX_{a}_SENS"] = f"{pc(s['sens_soft'])} and {pc(s['sens_sharp'])}"; FIXV[f"FIX_{a}_SPEC"] = f"{pc(s['spec_soft'])} and {pc(s['spec_sharp'])}"
+        if "dF_T2_vs_A0" in s: FIXV[f"FIX_{a}_DF_T2P"] = dp(s["dF_T2_vs_A0"]); FIXV[f"FIX_{a}_PC_T2"] = pc(s["F_T2"]["rate"])
+        FIXV[f"FIX_{a}_DAUCL_LO"] = f3(FX["E2_dAUC_vs_A0"][a]["luna25_oof"]["ci95"][0])
+    for a in ["A0"] + run:
+        s = FX["secondary"][a]
+        FIXV[f"FIX_{a}_SENS"] = f"{pc(s['sens_soft'])} and {pc(s['sens_sharp'])}"; FIXV[f"FIX_{a}_SPEC"] = f"{pc(s['spec_soft'])} and {pc(s['spec_sharp'])}"
+        FIXV[f"FIX_{a}_ICC"] = f"{s['agreement_T1_sharp_minus_soft']['icc21']:.3f}"
+    FIXV["FIX_A0_PC"] = pc(FX["secondary"]["A0"]["F_T1"]["rate"])
+    FIXV["FIX_A0_PC_T2"] = pc(FX["secondary"]["A0"]["F_T2"]["rate"])
+    FIXV["FIX_AUC_ALL_NI"] = "all" if all(FX["E2_dAUC_vs_A0"][a][s_]["noninferior_0.01"] for a in run for s_ in ("nlst", "luna25_oof")) else "not all"
+    XP = f"{R}/fix_arm_extra.json"
+    if os.path.exists(XP):
+        XJ = json.load(open(XP)); XA = XJ["arms"]; FIXV["FIX_THR_NMAL"] = str(XJ["threshold_set"]["n_malignant"])
+        for a, r in XA.items():
+            FIXV[f"FIX_{a}_LSD"] = f2(r["logit_sd"]); FIXV[f"FIX_{a}_REL"] = f2(r["sd_diff_over_sd_logit"])
+            FIXV[f"FIX_{a}_MAL"] = f"{r['flips_malignant'][0]} of {r['flips_malignant'][1]}"; FIXV[f"FIX_{a}_BEN"] = f"{r['flips_benign'][0]} of {r['flips_benign'][1]}"
+            if a != "A0":
+                FIXV[f"FIX_{a}_GONE"] = str(r["flip_A0_only"]); FIXV[f"FIX_{a}_NEW"] = str(r["flip_arm_only"]); FIXV[f"FIX_{a}_BOTH"] = str(r["flip_both"])
+                if "n_models" in r: FIXV[f"FIX_{a}_EP0"] = f"{r['best_epoch_first']} of {r['n_models']}"
+        FIXV["FIX_A0_NFLIP"] = str(XA["A0"]["flips_malignant"][0] + XA["A0"]["flips_benign"][0])
+
+# ---------------- exploratory analyses added after the mock review (src/review_extra.py) ----------------
+RX = J("review_extra.json") if os.path.exists(f"{R}/review_extra.json") else None
+if RX:
+    g = RX["size_ge6_annotated"]; V.update(ge6_N=g["cnn"]["N"], ge6_mal=g["malignant"], ge6_cnn=rate(g["cnn"]), ge6_size=rate(g["size"]), ge6_D=dshort(g["D"]), ge6_p=pfmt(g["D"]["mcnemar_exact_p"]))
+    op = {o["size_mm"]: o for o in RX["operating_point_matched"]}
+    V.update(op6_thr=f3(op[6]["cnn_threshold"]), op6_cnn=pc(op[6]["cnn"]["rate"]), op6_size=pc(op[6]["size"]["rate"]), op6_D=dshort(op[6]["D"]),
+             op10_cnn=pc(op[10]["cnn"]["rate"]), op10_size=pc(op[10]["size"]["rate"]), op10_D=dshort(op[10]["D"]))
+    lt = RX["luna25_threshold"]
+    V.update(lthr_cnn=f3(lt["A0"]["threshold"]), lthr_sens=pc(lt["A0"]["sens_nlst"]), lthr_F=rate(lt["A0"]["flips"]), lthr_pc=pc(lt["A0"]["flips"]["rate"]), lthr_D=dshort(lt["A0"]["D_vs_size"]))
+    for a in ("A1", "A2", "A3"):
+        if a in lt: V[f"lthr_{a}_dF"] = dshort(lt[a]["dF_vs_A0"]); V[f"lthr_{a}_F"] = pc(lt[a]["flips"]["rate"]); V[f"lthr_{a}_p"] = pfmt(lt[a]["dF_vs_A0"]["mcnemar_exact_p"])
+    lp = RX["luna25_pairs"]
+    V.update(lp_sens_frozen=pc(lp["sens_frozen_threshold"]), lp_sens_l=pc(lp["sens_luna25_threshold"]), lp_F=pc(lp["luna25_threshold"]["cnn"]["rate"]),
+             lp_size=pc(lp["luna25_threshold"]["size"]["rate"]), lp_D=dp(lp["luna25_threshold"]["D"]), opp_n=lp["soft_sharp_only"]["n"],
+             opp_nonopp=lp["n"] - lp["soft_sharp_only"]["n"], opp_D=dp(lp["soft_sharp_only"]["D"]),
+             l_other=lp["annotated_family_counts"].get("other", 0))
+    mf = RX["malignant_flips"]
+    V.update(mf_n=mf["n"], mf_soft=mf["ruled_out_on_soft_only"], mf_sharp=mf["ruled_out_on_sharp_only"], mf_lt6=mf["size_category"].get("<6", 0),
+             mf_6to8=mf["size_category"].get("6-<8", 0), mf_8to15=mf["size_category"].get("8-<15", 0), mf_ge15=mf["size_category"].get(">=15", 0),
+             mf_noseg=sum(1 for x in mf["mean_diameter_mm"] if x == 0), mf_size_also=mf["size_decision_also_flipped"])
+    sr = [v["flips"]["rate"] for v in RX["per_seed"].values()]; sm = RX["single_model"]
+    V.update(seed_min=pc(min(sr)), seed_max=pc(max(sr)), single_min=pc(sm["rate_min"]), single_med=pc(sm["rate_median"]), single_max=pc(sm["rate_max"]),
+             single_above=f"{sm['n_models_rate_above_size']} of {len(sm['models'])}", single_n=len(sm["models"]))
+    sv = RX["size_vs_reference"]["radiologist_long_axis"]
+    V.update(sv_n=sv["n"], sv_icc=f2(sv["icc21"]), sv_mad=f"{sv['median_abs_diff']:.1f}", sv_bias=m(f"{sv['mean_diff_2_minus_1']:+.1f}"),
+             sv_agree6=pc(RX["size_vs_reference"]["radiologist_ge6_agreement"]))
+    ld = RX["logit_distance"]; V.update(ld_mal=ld["gt1_malignant"], ld_ben=ld["gt1_benign"], ld_med_mal=f2(ld["median_malignant"]), ld_med_ben=f2(ld["median_benign"]))
+RX2 = J("review_extra2.json") if os.path.exists(f"{R}/review_extra2.json") else None
+if RX2:
+    c = RX2["crossfit"]; V.update(cf_F=pc(c["flips"]["rate"]), cf_D=dshort(c["D"]), cf_sens=pc(c["sens_annotated"]),
+                                 bp_p=pfmt(RX2["primary_bootstrap_p"]["p_two_sided"]), bp_hw=f"{RX2['primary_bootstrap_p']['ci_halfwidth_pp']:.1f}")
+    dz = RX2["discrimination"]; bc = dz["by_category"]
+    V.update(auc_cnn_all=f3(dz["overall"]["cnn"]), auc_diam_all=f3(dz["overall"]["diameter"]),
+             auc_cnn_cat=f"{f2(min(v['cnn'] for v in bc.values()))} to {f2(max(v['cnn'] for v in bc.values()))}",
+             auc_diam_cat=f"{f2(min(v['diameter'] for v in bc.values()))} to {f2(max(v['diameter'] for v in bc.values()))}")
+    V["cat_ns"] = ", ".join(str(v["n"]) for v in list(bc.values())[:3]) + f" and {list(bc.values())[3]['n']}"
+    sw = RX2["software"]; V["sw"] = f"Python {sw['python']}, PyTorch {sw['torch'].split('+')[0]}, scikit-learn {sw['sklearn']} and SimpleITK {sw['simpleitk']}"
+if RX: V["mf_per1000"] = f"{1000 * RX['malignant_flips']['n'] / FP['cnn_flip_label']['malignant']['N']:.0f}"
 V["fix_ready"] = "yes" if FX else "no"
 
 
